@@ -1,0 +1,12 @@
+ClinicalTrials.gov Database Skill Attribution & Terms Notice
+Recorded: 2026-12-29T23:19:10Z
+
+Please review the official terms and information at ClinicalTrials.gov:
+- https://clinicaltrials.gov/
+
+Retrieved ClinicalTrials.gov study IDs referenced for study environment and learning ergonomics:
+- https://clinicaltrials.gov/study/NCT07896395
+- https://clinicaltrials.gov/study/NCT07340359
+- https://clinicaltrials.gov/study/NCT07706231
+- https://clinicaltrials.gov/study/NCT05512000
+- https://clinicaltrials.gov/study/NCT05829174

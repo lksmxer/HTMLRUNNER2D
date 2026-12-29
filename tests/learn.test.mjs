@@ -177,11 +177,26 @@ test('gradeAnswer and computeStats return accurate results', () => {
   assert.equal(stats.unseenCount, 1);
 });
 
-test('repo satisfies cleanup, heading, Material You themes, attribution, and PubMed license checks', () => {
+test('shouldSuggestEyeBreak respects the 20-minute interval and enabled flag', () => {
+  const start = 1_700_000_000_000;
+  assert.equal(LearnCore.EYE_BREAK_MS, 20 * 60 * 1000);
+  assert.equal(LearnCore.shouldSuggestEyeBreak(start, start + 19 * 60 * 1000, true), false);
+  assert.equal(LearnCore.shouldSuggestEyeBreak(start, start + 20 * 60 * 1000, true), true);
+  assert.equal(LearnCore.shouldSuggestEyeBreak(start, start + 30 * 60 * 1000, false), false);
+  assert.equal(LearnCore.shouldSuggestEyeBreak(NaN, start + 30 * 60 * 1000, true), false);
+});
+
+test('repo satisfies cleanup, heading, Material You themes, attribution, and scientific database license checks', () => {
   for (const removed of ['RUNNER.html', 'game.js', '359fdd4591021fa0e6aa9521810b42a2.gif', 'donne.gif']) {
     assert.equal(fs.existsSync(path.join(repoRoot, removed)), false, `runner artifact still exists: ${removed}`);
   }
-  assert.equal(fs.existsSync(path.join(repoRoot, '.licenses', 'pubmed_database_LICENSE.txt')), true);
+  for (const licenseFile of [
+    'pubmed_database_LICENSE.txt',
+    'clinical_trials_database_LICENSE.txt',
+    'literature_search_europepmc_LICENSE.txt',
+  ]) {
+    assert.equal(fs.existsSync(path.join(repoRoot, '.licenses', licenseFile)), true, `missing .licenses/${licenseFile}`);
+  }
 
   const files = ['index.html', 'styles.css', 'theme.js', 'learn.js', 'questions.js', 'README.md', 'DESIGN.md'];
   for (const name of files) {
@@ -201,6 +216,11 @@ test('repo satisfies cleanup, heading, Material You themes, attribution, and Pub
   assert.ok(indexContent.includes('Erdővölgyi Bendegúz'));
   const h1Matches = indexContent.match(/<h1\b/gi) || [];
   assert.equal(h1Matches.length, 1, `expected strictly 1 <h1> in index.html, got ${h1Matches.length}`);
+  assert.ok(indexContent.includes('class="light" data-accent="sage"'), 'default light sage study theme missing');
+  assert.ok(indexContent.includes('<meta name="color-scheme"'), 'color-scheme meta tag missing');
+  assert.ok(indexContent.includes('id="focusToggleBtn"'), 'focus toggle button missing');
+  assert.ok(indexContent.includes('id="eyeBreakBanner"'), 'eye break banner missing');
+  assert.ok(indexContent.includes('id="breakCueToggle"'), 'break cue toggle missing');
   assert.ok(indexContent.includes('data-theme-toggle'), 'theme toggle missing');
   assert.ok(indexContent.includes('Plus+Jakarta+Sans'), 'Plus Jakarta Sans font missing');
   assert.ok(indexContent.includes('Roboto+Flex'), 'Roboto Flex font missing');

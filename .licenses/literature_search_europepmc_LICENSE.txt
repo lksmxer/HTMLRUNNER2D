@@ -1,0 +1,18 @@
+Europe PMC Literature Search Skill Attribution & Terms Notice
+Recorded: 2026-12-29T23:19:10Z
+
+Please review the official terms and policies at Europe PMC:
+- https://europepmc.org/
+
+Always check the individual license of each open-access paper retrieved through Europe PMC for reuse or redistribution restrictions.
+
+Retrieved Europe PMC open-access articles referenced for study environment ergonomics:
+- https://europepmc.org/article/PMC/PMC6925951
+- https://europepmc.org/article/PMC/PMC10512131
+- https://europepmc.org/article/PMC/PMC12027292
+- https://europepmc.org/article/PMC/PMC4975689
+- https://europepmc.org/article/PMC/PMC4603793
+- https://europepmc.org/article/PMC/PMC5132380
+- https://europepmc.org/article/PMC/PMC4456454
+- https://europepmc.org/article/PMC/PMC11868410
+- https://europepmc.org/article/PMC/PMC7720185
