@@ -3,17 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="light dark">
-  <script>
-    try {
-      const saved = localStorage.getItem('color-scheme');
-      if (saved === 'light' || saved === 'dark') {
-        document.querySelector('meta[name="color-scheme"]').content = saved;
-      }
-    } catch {}
-  </script>
+  <meta name="color-scheme" content="dark">
   <title>Szakma Sztár Gyakorló | Infokommunikációs hálózatépítő és -üzemeltető</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d4ed8'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-size='15' font-weight='700' fill='%23ffffff'%3ESZ%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%231ed760'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='Helvetica Neue,Arial,sans-serif' font-size='13' font-weight='700' fill='%23000000'%3ESZ%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
   <script src="theme.js" defer></script>
   <script src="questions.js" defer></script>
@@ -22,193 +14,249 @@
 <body>
   <a href="#main-content" class="skip-link">Ugrás a kérdéshez</a>
 
-  <header class="site-header">
-    <div class="header-inner">
-      <div class="header-brand">
-        <h1 class="page-title">Szakma Sztár Gyakorló</h1>
-        <p class="page-subtitle">Infokommunikációs hálózatépítő és -üzemeltető (2016-2026 + 2027+)</p>
-      </div>
-      <div class="header-actions">
-        <button type="button" class="btn btn-subtle" command="show-modal" commandfor="methodDialog">Tanulási módszer</button>
-        <button type="button" class="btn btn-subtle" command="show-modal" commandfor="creditsDialog">Készítők</button>
-        <button type="button" class="btn btn-subtle theme-toggle" data-theme-toggle>
-          <svg class="btn-icon theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-          </svg>
-          <svg class="btn-icon theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"/>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-          </svg>
-          <span class="theme-label-dark">Sötét mód</span>
-          <span class="theme-label-light">Világos mód</span>
-        </button>
-      </div>
+  <header class="mobile-topbar">
+    <button type="button" id="mobileMenuBtn" class="btn-pill btn-surface mobile-menu-btn" aria-expanded="false" aria-controls="appSidebar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16"/>
+      </svg>
+      <span>Menü</span>
+    </button>
+    <div class="mobile-brand">
+      <span class="brand-monogram brand-monogram-sm" aria-hidden="true">SZ</span>
+      <span class="mobile-brand-title">Szakma Sztár Gyakorló</span>
     </div>
   </header>
 
-  <main id="main-content" class="page-main" tabindex="-1">
-    <dl class="telemetry-grid" aria-label="Tanulási mutatók">
-      <div class="telemetry-cell">
-        <dt class="telemetry-label">Elsajátítva</dt>
-        <dd id="statMastered" class="telemetry-value">0 / 0</dd>
-      </div>
-      <div class="telemetry-cell">
-        <dt class="telemetry-label">Ismétlésre vár</dt>
-        <dd id="statDue" class="telemetry-value telemetry-accent">0</dd>
-      </div>
-      <div class="telemetry-cell">
-        <dt class="telemetry-label">Mai válaszok</dt>
-        <dd id="statSession" class="telemetry-value">0</dd>
-      </div>
-      <div class="telemetry-cell">
-        <dt class="telemetry-label">Pontosság</dt>
-        <dd id="statAccuracy" class="telemetry-value">0%</dd>
-      </div>
-    </dl>
+  <div id="sidebarBackdrop" class="sidebar-backdrop" hidden></div>
 
-    <section class="filter-bar" aria-label="Tanulási beállítások">
-      <div class="field-group">
-        <label for="modeFilter" class="field-label">Tanulási mód</label>
-        <select id="modeFilter" class="select-input">
-          <option value="interleaved">Vegyes gyorsítás (ajánlott)</option>
-          <option value="weak">Gyenge pontok (hibák és bizonytalanok)</option>
-          <option value="recent">Új KKK fókusz (2025-2027+)</option>
-          <option value="topic">Témakör blokk</option>
-        </select>
-      </div>
-
-      <div class="field-group">
-        <label for="topicFilter" class="field-label">Témakör</label>
-        <select id="topicFilter" class="select-input">
-          <option value="all">Összes témakör</option>
-        </select>
-      </div>
-
-      <div class="field-group">
-        <label for="sourceFilter" class="field-label">Forrás</label>
-        <select id="sourceFilter" class="select-input">
-          <option value="all">Összes kérdés</option>
-          <option value="exam">Korábbi vizsgák (2016-2026)</option>
-          <option value="recent">Új KKK vizsgák (2025-2026)</option>
-          <option value="archive">Korábbi vizsgák (2016-2024)</option>
-          <option value="predicted">Várható kérdések (2027+)</option>
-        </select>
-      </div>
-    </section>
-
-    <p id="deckStatus" class="deck-status">Kérdésbank betöltése...</p>
-
-    <div id="emptyBanner" class="state-banner" role="status" hidden>
-      <p id="emptyBannerText"></p>
-      <button type="button" id="emptyActionBtn" class="btn btn-primary">Váltás Vegyes gyorsításra</button>
-    </div>
-
-    <section id="quizCard" class="quiz-card" aria-labelledby="quizPrompt">
-      <form id="quizForm" novalidate>
-        <div class="quiz-card-head">
-          <div id="quizMeta" class="meta-tags"></div>
-          <h2 id="quizPrompt" class="quiz-prompt">Kérdés betöltése...</h2>
+  <div id="appShell" class="app-shell">
+    <aside id="appSidebar" class="sidebar" aria-label="Tanulási menü">
+      <div class="sidebar-head">
+        <span class="brand-monogram" aria-hidden="true">SZ</span>
+        <div class="brand-text">
+          <h1 class="brand-title">Szakma Sztár Gyakorló</h1>
+          <p class="brand-subtitle">Infokommunikációs hálózatépítő</p>
         </div>
+        <button type="button" id="mobileCloseBtn" class="btn-circle mobile-only" aria-label="Menü bezárása">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
 
-        <fieldset id="quizOptions" class="options-fieldset">
-          <legend class="visually-hidden">Válaszlehetőségek</legend>
-        </fieldset>
-
-        <div id="quizFeedback" class="quiz-feedback" aria-live="polite" hidden>
-          <p id="quizFeedbackTitle" class="quiz-feedback-title"></p>
-          <p id="quizFeedbackDetail" class="quiz-feedback-detail" hidden></p>
-          <p id="quizFeedbackSchedule" class="quiz-feedback-schedule" hidden></p>
-        </div>
-
-        <div class="quiz-actions">
-          <button type="submit" id="btnSubmitHigh" class="btn btn-primary">Ellenőrzés (Biztos)</button>
-          <button type="button" id="btnSubmitLow" class="btn">Ellenőrzés (Bizonytalan)</button>
-          <button type="button" id="btnDontKnow" class="btn btn-subtle">Nem tudom (Mutasd a választ)</button>
-          <button type="button" id="btnNextQuestion" class="btn btn-primary" hidden>Következő kérdés</button>
-        </div>
-      </form>
-
-      <p class="controls-hint">
-        Billentyűk: <kbd>1</kbd>-<kbd>6</kbd> válasz, <kbd>Enter</kbd> ellenőrzés (biztos) vagy tovább, <kbd>U</kbd> bizonytalan, <kbd>0</kbd> nem tudom, <kbd>N</kbd> következő.
-      </p>
-    </section>
-
-    <details class="mastery-panel">
-      <summary class="mastery-summary">Témakörönkénti haladás és mentés</summary>
-      <div class="mastery-content">
-        <ul id="topicProgressList" class="topic-progress-list"></ul>
-        <div class="progress-tools">
-          <button type="button" id="exportProgressBtn" class="btn">Haladás exportálása (JSON)</button>
-          <button type="button" class="btn btn-danger" command="show-modal" commandfor="resetDialog">Haladás törlése</button>
+      <div class="sidebar-search">
+        <label for="searchInput" class="sidebar-label">Keresés a kérdésekben</label>
+        <div class="search-wrap">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5"/>
+          </svg>
+          <input type="search" id="searchInput" class="search-input" placeholder="Pl. OSPF, VLAN, dióda..." autocomplete="off" spellcheck="false">
+          <button type="button" id="clearSearchBtn" class="search-clear" aria-label="Keresés törlése" hidden>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12"/>
+            </svg>
+          </button>
         </div>
       </div>
-    </details>
 
-    <div id="liveAnnouncer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
-  </main>
+      <nav class="sidebar-section" aria-label="Tanulási módok">
+        <h2 class="sidebar-heading">Gyakorlás</h2>
+        <div class="mode-list">
+          <button type="button" class="mode-btn" data-mode="interleaved" aria-current="true">
+            <span class="mode-btn-label">Vegyes gyakorlás</span>
+            <span class="mode-tag">Ajánlott</span>
+          </button>
+          <button type="button" class="mode-btn" data-mode="weak">
+            <span class="mode-btn-label">Gyenge pontok</span>
+            <span id="weakCountBadge" class="mode-count">0</span>
+          </button>
+          <button type="button" class="mode-btn" data-mode="recent">
+            <span class="mode-btn-label">Friss kérdések</span>
+            <span class="mode-tag">2025-2027+</span>
+          </button>
+        </div>
+      </nav>
 
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <span>Készítette: Erdővölgyi Bendegúz</span>
-      <div class="footer-links">
-        <a href="https://szakmasztar.hu/szakmai-versenyek/feladatok" target="_blank" rel="noopener noreferrer">Szakma Sztár feladatok</a>
-        <a href="https://github.com/lksmxer/HTMLRUNNER2D" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <div class="sidebar-section" role="group" aria-label="Kérdések forrása">
+        <h2 class="sidebar-heading">Forrás</h2>
+        <div class="source-pills">
+          <button type="button" class="source-pill" data-source="all" aria-pressed="true">Összes</button>
+          <button type="button" class="source-pill" data-source="exam" aria-pressed="false">Vizsgák</button>
+          <button type="button" class="source-pill" data-source="recent" aria-pressed="false">2025-2026</button>
+          <button type="button" class="source-pill" data-source="predicted" aria-pressed="false">Várható</button>
+        </div>
       </div>
-    </div>
-  </footer>
+
+      <nav class="sidebar-section sidebar-topics" aria-label="Témakörök">
+        <div class="sidebar-section-head">
+          <h2 class="sidebar-heading">Témakörök</h2>
+          <button type="button" id="topicAllBtn" class="btn-link" hidden>Összes</button>
+        </div>
+        <ul id="topicNavList" class="topic-nav-list"></ul>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="sidebar-foot-row">
+          <button type="button" class="btn-pill btn-surface btn-sm" command="show-modal" commandfor="methodDialog">Tanulási módszer</button>
+          <button type="button" class="btn-pill btn-surface btn-sm" command="show-modal" commandfor="creditsDialog">Készítők</button>
+        </div>
+        <div class="sidebar-foot-row sidebar-foot-backup">
+          <button type="button" id="exportProgressBtn" class="btn-pill btn-outline btn-sm">Export</button>
+          <button type="button" id="importProgressBtn" class="btn-pill btn-outline btn-sm">Import</button>
+          <button type="button" class="btn-pill btn-danger-ghost btn-sm" command="show-modal" commandfor="resetDialog">Törlés</button>
+          <input type="file" id="importFileInput" accept="application/json,.json" hidden>
+        </div>
+      </div>
+    </aside>
+
+    <main id="main-content" class="workspace" tabindex="-1">
+      <div class="workspace-bar">
+        <button type="button" id="focusToggleBtn" class="btn-pill btn-surface desktop-only" aria-expanded="true" aria-controls="appSidebar">
+          Fókusz mód
+        </button>
+
+        <dl class="stats-strip" aria-label="Tanulási mutatók">
+          <div class="stat-item">
+            <dt class="stat-label">Elsajátítva</dt>
+            <dd id="statMastered" class="stat-value">0 / 0</dd>
+          </div>
+          <div class="stat-item">
+            <dt class="stat-label">Esedékes</dt>
+            <dd id="statDue" class="stat-value stat-warn">0</dd>
+          </div>
+          <div class="stat-item">
+            <dt class="stat-label">Ma</dt>
+            <dd id="statSession" class="stat-value">0</dd>
+          </div>
+          <div class="stat-item">
+            <dt class="stat-label">Pontosság</dt>
+            <dd id="statAccuracy" class="stat-value">0%</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div id="starterTip" class="starter-tip" role="note">
+        <p>Válaszd ki a helyes megoldást, majd kattints az Ellenőrzésre. Ha rontasz, rögtön megkapod a magyarázatot, és a program később újra kikérdezi.</p>
+        <button type="button" id="dismissTipBtn" class="btn-pill btn-ghost btn-sm">Rendben</button>
+      </div>
+
+      <div class="deck-row">
+        <p id="deckStatus" class="deck-status">Kérdésbank betöltése...</p>
+        <button type="button" id="resetFiltersBtn" class="btn-pill btn-ghost btn-sm" hidden>Szűrők törlése</button>
+      </div>
+
+      <div id="statusNotice" class="status-notice" role="status" aria-live="polite" hidden></div>
+
+      <div id="emptyBanner" class="state-banner" role="status" hidden>
+        <p id="emptyBannerText"></p>
+        <button type="button" id="emptyActionBtn" class="btn-pill btn-primary">Váltás Vegyes gyakorlásra</button>
+      </div>
+
+      <section id="quizCard" class="quiz-card" aria-labelledby="quizPrompt">
+        <form id="quizForm" novalidate>
+          <div class="quiz-card-head">
+            <div id="quizMeta" class="meta-tags"></div>
+            <h2 id="quizPrompt" class="quiz-prompt">Kérdés betöltése...</h2>
+          </div>
+
+          <fieldset id="quizOptions" class="options-fieldset">
+            <legend class="visually-hidden">Válaszlehetőségek</legend>
+          </fieldset>
+
+          <div id="quizFeedback" class="quiz-feedback" aria-live="polite" hidden>
+            <p id="quizFeedbackTitle" class="quiz-feedback-title"></p>
+
+            <div id="quizExplanationBox" class="explanation-box" hidden>
+              <p class="explanation-heading">Miért ez a helyes válasz?</p>
+              <p id="quizExplanationText" class="explanation-text"></p>
+            </div>
+
+            <details id="quizExplanationDetails" class="explanation-details" hidden>
+              <summary class="explanation-summary">Miért ez a helyes válasz?</summary>
+              <p id="quizExplanationDetailsText" class="explanation-text"></p>
+            </details>
+
+            <p id="quizFeedbackSchedule" class="quiz-feedback-schedule" hidden></p>
+          </div>
+
+          <div class="quiz-actions">
+            <button type="submit" id="btnSubmitHigh" class="btn-pill btn-primary">Ellenőrzés</button>
+            <button type="button" id="btnSubmitLow" class="btn-pill btn-outline">Csak tippelek</button>
+            <button type="button" id="btnDontKnow" class="btn-pill btn-ghost">Nem tudom</button>
+            <button type="button" id="btnNextQuestion" class="btn-pill btn-primary" hidden>Következő kérdés</button>
+          </div>
+        </form>
+
+        <p class="controls-hint">
+          Billentyűk: <kbd>1</kbd>-<kbd>6</kbd> válasz, <kbd>Enter</kbd> ellenőrzés / tovább, <kbd>U</kbd> csak tippelek, <kbd>0</kbd> nem tudom, <kbd>N</kbd> következő.
+        </p>
+      </section>
+
+      <footer class="site-footer">
+        <span>Készítette: Erdővölgyi Bendegúz</span>
+        <div class="footer-links">
+          <a href="https://szakmasztar.hu/szakmai-versenyek/feladatok" target="_blank" rel="noopener noreferrer">Szakma Sztár feladatok</a>
+          <a href="https://github.com/lksmxer/HTMLRUNNER2D" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </footer>
+
+      <div id="liveAnnouncer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+    </main>
+  </div>
 
   <dialog id="methodDialog" closedby="any" aria-labelledby="methodDialogTitle">
     <div class="dialog-head">
-      <h1 id="methodDialogTitle" class="dialog-title">Tudományos tanulási módszer (PubMed)</h1>
+      <h2 id="methodDialogTitle" class="dialog-title">Tudományos tanulási módszer (PubMed)</h2>
     </div>
     <div class="dialog-body">
-      <p>Az alkalmazás működése szakirodalmi (PubMed) vizsgálatokra épül a leggyorsabb és legtartósabb vizsgafelkészülés érdekében:</p>
+      <p>Az alkalmazás működése PubMed-en dokumentált kutatásokra épül, hogy a legkevesebb idő alatt rögzüljön a vizsgaanyag:</p>
       <ul>
         <li>
-          <strong>Aktív felidézés (Testing effect):</strong> A saját válaszadás előhívása, akár találgatással is, erősebb memórianyomot épít, mint az anyag passzív újraolvasása (<a href="https://pubmed.ncbi.nlm.nih.gov/25150680/" target="_blank" rel="noopener noreferrer">PMID 25150680</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/34634998/" target="_blank" rel="noopener noreferrer">PMID 34634998</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/24910566/" target="_blank" rel="noopener noreferrer">PMID 24910566</a>).
+          <strong>Aktív felidézés (Testing effect):</strong> A saját válasz előhívása, akár tippeléssel is, erősebb memórianyomot épít, mint a passzív újraolvasás (<a href="https://pubmed.ncbi.nlm.nih.gov/25150680/" target="_blank" rel="noopener noreferrer">PMID 25150680</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/34634998/" target="_blank" rel="noopener noreferrer">PMID 34634998</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/24910566/" target="_blank" rel="noopener noreferrer">PMID 24910566</a>).
         </li>
         <li>
-          <strong>Időzített ismétlés + magabiztossági korrekció:</strong> Randomizált vizsgálatban (n = 26 258) a közbeiktatott ismétlés jelentősen javította a megtartást (d = 0,62), és a magas magabiztossággal elrontott kérdések kiemelt újratesztelése gyorsítja a hibák javítását (<a href="https://pubmed.ncbi.nlm.nih.gov/39250798/" target="_blank" rel="noopener noreferrer">PMID 39250798</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/28671026/" target="_blank" rel="noopener noreferrer">PMID 28671026</a>).
+          <strong>Időzített ismétlés és hibajavítás:</strong> Nagy elemszámú vizsgálatban (n = 26 258) a közbeiktatott ismétlés javította a megtartást (d = 0,62), a magabiztosan elrontott válaszok azonnali magyarázata és korai újratesztelése pedig gyorsítja a javítást (<a href="https://pubmed.ncbi.nlm.nih.gov/39250798/" target="_blank" rel="noopener noreferrer">PMID 39250798</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/28671026/" target="_blank" rel="noopener noreferrer">PMID 28671026</a>).
         </li>
         <li>
-          <strong>Kevert gyakorlás (Interleaving):</strong> Az összetéveszthető műszaki témakörök (pl. egyen- és váltakozóáram, BJT/FET, hálózati protokollok) kevert gyakorlása javítja a megkülönböztető képességet (metaanalízis, 59 tanulmány, Hedges' g = 0,42; <a href="https://pubmed.ncbi.nlm.nih.gov/31556629/" target="_blank" rel="noopener noreferrer">PMID 31556629</a>).
+          <strong>Kevert gyakorlás (Interleaving):</strong> Az összetéveszthető műszaki témák (pl. egyen- és váltakozóáram, BJT/FET, hálózati protokollok) váltogatása javítja a megkülönböztető képességet (59 tanulmány metaanalízise, Hedges' g = 0,42; <a href="https://pubmed.ncbi.nlm.nih.gov/31556629/" target="_blank" rel="noopener noreferrer">PMID 31556629</a>).
         </li>
       </ul>
       <p>PubMed felhasználási feltételek: <a href="https://pubmed.ncbi.nlm.nih.gov/disclaimer/" target="_blank" rel="noopener noreferrer">NCBI Disclaimer</a> és <a href="https://www.ncbi.nlm.nih.gov/home/about/policies/" target="_blank" rel="noopener noreferrer">NCBI Policies</a>.</p>
     </div>
     <div class="dialog-foot">
       <form method="dialog">
-        <button type="submit" class="btn btn-primary" autofocus>Bezárás</button>
+        <button type="submit" class="btn-pill btn-primary" autofocus>Bezárás</button>
       </form>
     </div>
   </dialog>
 
   <dialog id="creditsDialog" closedby="any" aria-labelledby="creditsDialogTitle">
     <div class="dialog-head">
-      <h1 id="creditsDialogTitle" class="dialog-title">Készítők</h1>
+      <h2 id="creditsDialogTitle" class="dialog-title">Készítők</h2>
     </div>
     <div class="dialog-body">
       <p>Erdővölgyi Bendegúz</p>
     </div>
     <div class="dialog-foot">
       <form method="dialog">
-        <button type="submit" class="btn btn-primary" autofocus>Bezárás</button>
+        <button type="submit" class="btn-pill btn-primary" autofocus>Bezárás</button>
       </form>
     </div>
   </dialog>
 
   <dialog id="resetDialog" closedby="any" aria-labelledby="resetDialogTitle">
     <div class="dialog-head">
-      <h1 id="resetDialogTitle" class="dialog-title">Törlöd a tanulási haladást?</h1>
+      <h2 id="resetDialogTitle" class="dialog-title">Törlöd a tanulási haladást?</h2>
     </div>
     <div class="dialog-body">
-      <p>Minden elmentett ismétlési időzítés és hibastatisztika törlődik ebből a böngészőből. Ez a művelet nem vonható vissza.</p>
+      <p>Minden elmentett ismétlési időzítés és hibastatisztika törlődik ebből a böngészőből. Ha később vissza szeretnéd tölteni, előbb használd az Export gombot.</p>
     </div>
     <div class="dialog-foot">
       <form method="dialog">
-        <button type="submit" class="btn" autofocus>Mégse</button>
+        <button type="submit" class="btn-pill btn-outline" autofocus>Mégse</button>
       </form>
-      <button type="button" id="confirmResetBtn" class="btn btn-danger">Törlés véglegesítése</button>
+      <button type="button" id="confirmResetBtn" class="btn-pill btn-danger">Törlés véglegesítése</button>
     </div>
   </dialog>
 </body>

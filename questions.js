@@ -19,7 +19,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A feszültségosztó képlet alapján U₂ = U · R₂ / (R₁ + R₂) = 12 V · 1 kΩ / (3 kΩ + 1 kΩ) = 3 V. A maradék 9 V a nagyobb (3 kΩ-os) ellenálláson esik."
   },
   {
     "id": "osz-2026-2",
@@ -39,7 +40,8 @@
       1,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "Maximális teljesítményátadás (teljesítményillesztés) akkor valósul meg, ha Rt = Rb. Ilyenkor a feszültség fele a belső ellenálláson esik, ezért a hatásfok nem 100%, hanem pontosan 50%."
   },
   {
     "id": "osz-2026-3",
@@ -58,7 +60,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Kirchhoff I. (csomóponti) törvénye szerint a befolyó és kifolyó áramok összege megegyezik: 5 A + 3 A = 2 A + I₂, amiből a másik ágon kifolyó áram I₂ = 8 A - 2 A = 6 A."
   },
   {
     "id": "osz-2026-4",
@@ -78,7 +81,8 @@
       0,
       2
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A Thevenin-modell soros ellenállású feszültséggenerátor, és helyettesítő ellenállása megegyezik a Norton-modellével (RTh = RN). A Norton-modellben azonban az ellenállás párhuzamos, a két alak pedig UTh = IN·R alapján átváltható."
   },
   {
     "id": "osz-2026-5",
@@ -97,7 +101,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A disszipált teljesítmény P = U² / R = 10² / 5 = 20 W, így 10 másodperc alatt W = P·t = 20 W · 10 s = 200 Ws (200 J) energia szabadul fel."
   },
   {
     "id": "osz-2026-6",
@@ -117,7 +122,8 @@
       1,
       2
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "Lineáris körökben a részhatások előjelesen összegezhetők: egyszerre egy független forrást hagyunk aktívan, a többi feszültségforrást rövidre zárjuk (U = 0), az áramforrásokat szakadással (I = 0) helyettesítjük. Vegyes és vezérelt források esetén is működik."
   },
   {
     "id": "osz-2026-1_2",
@@ -136,7 +142,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A sorosan kötött ohmos ellenállás és ideális tekercs 90°-os fáziskülönbsége miatt a vektoros összeg Z = √(R² + XL²) = √(30² + 40²) = 50 Ω. A 70 Ω a hibás számtani összeadás lenne."
   },
   {
     "id": "osz-2026-2_2",
@@ -156,7 +163,8 @@
       0,
       1
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A hatásos teljesítmény (W) tényleges munkát végez, a meddő (var) pedig az L és C elemek energiatárolásához kötődik. A látszólagos teljesítmény vektoriális összeg (S = √(P² + Q²)), a fázisjavítás pedig csökkenti a meddő teljesítményt."
   },
   {
     "id": "osz-2026-3_2",
@@ -175,7 +183,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Soros RLC körben rezonancián XL és XC kioltja egymást (X = 0), így az impedancia kizárólag az ohmos ellenállásból áll: Z = R = 50 Ω."
   },
   {
     "id": "osz-2026-4_2",
@@ -195,7 +204,8 @@
       0,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A rezonanciafrekvencia felett XL = 2πfL nő, míg XC = 1/(2πfC) csökken, így XL > XC és a soros kör induktív jellegű lesz. Induktív áramkörben az áram késik a feszültséghez képest."
   },
   {
     "id": "osz-2026-5_2",
@@ -214,7 +224,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A teljesítményháromszögből P = √(S² − Q²) = √(100² − 60²) = 80 W, így a teljesítménytényező cos φ = P/S = 80/100 = 0,8. A 0,6-os érték a sin φ lenne."
   },
   {
     "id": "osz-2026-6_2",
@@ -234,7 +245,8 @@
       1,
       2
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A dielektrikum szivárgását párhuzamos ellenállás modellezi, a veszteségeket pedig a tgδ veszteségi tényező jellemzi (egyenáramon a kondenzátor szakadás, nem rövidzár). A kulcs ezt a modellt fogadja el, bár nagy frekvencián a soros ESR modell is használatos."
   },
   {
     "id": "osz-2026-1_3",
@@ -253,7 +265,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A „zárt” kapcsoló áramkörileg bekapcsolt, vezető állapotot jelent (nem tévesztendő össze a „lezárt” tranzisztorral!). Ekkor a tranzisztor telítéses (szaturációs) tartományban van, ahol UCE minimális (kb. 0,1-0,3 V) és IC maximális."
   },
   {
     "id": "osz-2026-2_3",
@@ -273,7 +286,8 @@
       1,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "Negatív visszacsatoláskor a kimeneti jel ellenfázisú részét visszavezetjük a bemenetre, ami csökkenti az erősítést, cserébe stabilizálja a munkapontot, növeli a sávszélességet és csökkenti a nemlineáris torzítást."
   },
   {
     "id": "osz-2026-3_3",
@@ -292,7 +306,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Földelt (közös) bázisú kapcsolásban az emitteráram a bemenet és a kollektoráram a kimenet, így Ai = α = IC/IE < 1. Jellemzői továbbá a nagy (fázisban maradó) feszültségerősítés, a kicsi bemeneti és a nagy kimeneti ellenállás."
   },
   {
     "id": "osz-2026-4_3",
@@ -311,7 +326,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A kondenzátor impedanciája XC = 1 / (2πfC), így egyenáramra (f = 0 Hz) szakadásként viselkedve elválasztja a fokozatok DC munkapontjait, míg a váltakozó áramú hasznos jelet kis veszteséggel átengedi."
   },
   {
     "id": "osz-2026-5_3",
@@ -331,7 +347,8 @@
       1,
       2
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A Barkhausen-kritérium szerint önrezgéshez pozitív visszacsatolás kell: a hurok teljes fázistolása φ = k·2π (k·360°), a hurokerősítés abszolút értéke pedig |A·β| = 1 az állandósult rezgéshez (beinduláshoz gyakorlatban |A·β| ≥ 1)."
   },
   {
     "id": "osz-2026-6_3",
@@ -351,7 +368,8 @@
       0,
       1
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A nagyfrekvenciás kapcsolóüzem miatt kisebb transzformátor és kevesebb hűtőborda kell (jobb hatásfok, kisebb méret és tömeg). Hátrányuk épp a meredek kapcsolási élekből eredő nagyobb EMI-zavar és nagyobb kimeneti hullámosság."
   },
   {
     "id": "osz-2026-1_4",
@@ -370,7 +388,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Nem-invertáló műveleti erősítőnél a feszültségerősítés Au = 1 + Rf / R₁ = 1 + 40 kΩ / 10 kΩ = 5. A 4 és −4 értékekből hiányzik az 1-es tag, a negatív előjel pedig csak invertáló kapcsolásra jellemző."
   },
   {
     "id": "osz-2026-2_4",
@@ -390,7 +409,8 @@
       1,
       2
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "Nagy frekvencián a véges GBP csökkenti az elérhető sávszélességet, a véges Slew Rate (maximális feszültségváltozási sebesség) pedig nagy amplitúdójú jeleknél torzítást okoz. Az ofszetfeszültség egyenáramú hiba, a végtelen CMRR pedig ideális jellemző."
   },
   {
     "id": "osz-2026-3_4",
@@ -410,7 +430,8 @@
       0,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A Schmitt-trigger pozitív visszacsatolással hiszterézist (két eltérő billenési küszöböt) hoz létre, ezért javítja a zajtűrést és megakadályozza a kimenet oszcillálását a küszöb környékén. Emiatt a fel- és lefutó jelekre nem azonos szintnél vált át."
   },
   {
     "id": "osz-2026-4_4",
@@ -429,7 +450,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az invertáló összeadó kimeneti feszültsége Uki = −Rf · (U₁/R₁ + U₂/R₂). Behelyettesítve: Uki = −10 kΩ · (1 V/10 kΩ + 1,5 V/10 kΩ) = −(1 + 1,5) V = −2,5 V; az invertáló bemenet miatt a kimenet negatív."
   },
   {
     "id": "osz-2026-5_4",
@@ -448,7 +470,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A nagy nyílt hurkú erősítés és a negatív visszacsatolás közel 0 V-ra szabályozza a két bemenet közti feszültségkülönbséget. Mivel a nem-invertáló bemenet földelve van, az invertáló bemenet is közel 0 V-on marad, fizikai földelés nélkül."
   },
   {
     "id": "osz-2026-6_4",
@@ -467,7 +490,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Állandó erősítés-sávszélesség szorzat mellett BW = GBP / Au. Behelyettesítve: BW = 1 000 000 Hz / 100 = 10 000 Hz, azaz 10 kHz sávszélesség marad 100-szoros erősítésnél."
   },
   {
     "id": "osz-2026-1_5",
@@ -486,7 +510,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Hexadecimális számrendszerben A = 10₁₀, a helyiértékek pedig 16 hatványai. Így 2A₁₆ = 2·16¹ + 10·16⁰ = 32 + 10 = 42₁₀."
   },
   {
     "id": "osz-2026-2_5",
@@ -505,7 +530,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A Gray-kód nem súlyozott, hanem egységnyi Hamming-távolságú kód: bármely két szomszédos értéke csak egyetlen bitben tér el. Pozícióérzékelőkben (enkóderekben) ezzel csökkenthető a hibás köztes állapotok beolvasásának esélye."
   },
   {
     "id": "osz-2026-3_5",
@@ -526,7 +552,8 @@
       2,
       4
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A NAND és a NOR kapu egyaránt funkcionálisan teljes (univerzális): önmagukból előállítható a NOT, az AND és az OR művelet is. Az AND, XOR és NOT kapu önmagában nem teljes bázis."
   },
   {
     "id": "osz-2026-4_5",
@@ -545,7 +572,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Egy bit 2 állapotot vehet fel, ezért n bittel 2ⁿ különböző állapot ábrázolható. Öt bit esetén ez 2⁵ = 32 megkülönböztethető kombinációt (például 0-tól 31-ig) jelent."
   },
   {
     "id": "osz-2026-5_5",
@@ -565,7 +593,8 @@
       0,
       1
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "Az aszinkron hálózatokban nincs közös órajel, a bemenetváltozás azonnal elindítja az állapotváltást, így akár gyorsabbak is lehetnek. A kapukésleltetések miatti versenyhelyzetek és hazárdok viszont megnehezítik a tervezésüket és rontják a megbízhatóságot."
   },
   {
     "id": "osz-2026-6_5",
@@ -584,7 +613,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Egy n bites bináris számláló MSB kimenete 2ⁿ-nel osztja le az órajel frekvenciáját. Négy bit esetén f_MSB = f_clk / 2⁴ = 8 MHz / 16 = 0,5 MHz."
   },
   {
     "id": "osz-2026-7",
@@ -604,7 +634,8 @@
       1,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A De Morgan-azonosságok a teljes bal oldal negálására vonatkoznak: ¬(A·B) = Ā + B̄ és ¬(A + B) = Ā·B̄. A többi kifejezés a disztributivitás és az egységelem-tulajdonság."
   },
   {
     "id": "osz-2026-8",
@@ -624,7 +655,8 @@
       1,
       2
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A Karnaugh-tábla cellái Gray-kód szerint szomszédosak, így összevonáskor változók esnek ki. A 2ᵏ méretű csoportok adják a legegyszerűbb alakot, és a módszer akár 4–6 változóig is jól használható."
   },
   {
     "id": "osz-2026-9",
@@ -644,7 +676,8 @@
       0,
       1
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A JK flip-flop megszünteti az SR tároló tiltott (1,1) állapotát: J = 1, K = 1 esetén minden aktív órajelélre billen (Q → Q̄). Ezzel szemben J = 0, K = 0 esetén változatlanul tárolja a korábbi értékét."
   },
   {
     "id": "osz-2026-10",
@@ -664,7 +697,8 @@
       0,
       1
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A TTL bipoláris, a CMOS komplementer MOS tranzisztorokra épül, utóbbi nyugalomban elhanyagolható áramot vesz fel (sokkal kisebb statikus teljesítmény). Emellett a CMOS zajtűrése nagyobb, míg a hagyományos TTL jellemzően gyorsabb."
   },
   {
     "id": "osz-2026-11",
@@ -684,7 +718,8 @@
       0,
       1
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A fél-összeadó csak két bitet (A, B), a teljes-összeadó az átvitelbemenettel (carry-in) együtt hármat ad össze, ezért fűzhető több bitessé. Mindkettőnek két kimenete (összeg, átvitel) van, és teljes-összeadóhoz két fél-összeadó mellett VAGY kapu kell, nem ÉS."
   },
   {
     "id": "osz-2026-12",
@@ -704,7 +739,8 @@
       0,
       1
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A tri-state kapu a 0 és 1 mellett nagy impedanciájú (Hi-Z) állapottal bír, így több kimenet rövidzárlat nélkül köthető közös digitális buszra. A lebegő állapotot az engedélyező (OE) bemenet kapcsolja be, nem a táp elvétele."
   },
   {
     "id": "osz-2026-1_6",
@@ -723,7 +759,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A 16-QAM moduláció szimbólumonként log₂(16) = 4 bitet továbbít. A bitsebesség: R = 2000 baud · 4 bit/szimbólum = 8000 bit/s = 8 kbps."
   },
   {
     "id": "osz-2026-2_6",
@@ -743,7 +780,8 @@
       1,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A Nyquist-Shannon tétel szerint fₛ ≥ 2·fₘₐₓ kell; ennél lassabb mintavételezésnél a magasabb frekvenciájú összetevők hamis alacsony frekvenciákként jelentkeznek (aliasing). Ez megfelelő sávhatároló (anti-aliasing) aluláteresztő szűrővel előzhető meg."
   },
   {
     "id": "osz-2026-3_6",
@@ -762,7 +800,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A szakasz csillapítása a = 10·lg(Pbe/Pki) = 10·lg(10 mW / 5 mW) = 10·lg(2) ≈ 3,01 dB, kerekítve 3 dB. A csillapítás definíció szerint pozitív érték; a -3 dB a teljesítmény feleződését mint erősítést (szintváltozást) jelölné."
   },
   {
     "id": "osz-2026-4_6",
@@ -782,7 +821,8 @@
       0,
       1
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A HDB3 az AMI kiterjesztése: a 0000 szekvenciákat B00V vagy 000V mintával (bipoláris szabálysértéssel) helyettesíti, biztosítva az órajel-visszaállítást és a nulla DC-komponenst. A le/felfutó élkódolás és a dupla sávszélesség a Manchesterre igaz."
   },
   {
     "id": "osz-2026-5_6",
@@ -801,7 +841,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A várható hibás bitek száma a bithibaarány és az átvitt bitszám szorzata: 10⁻⁶ · 10⁹ bit = 10³ = 1000 hibás bit."
   },
   {
     "id": "osz-2026-6_6",
@@ -821,7 +862,8 @@
       1,
       2
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A TDM rövid időszeletekre bontja az átvitelt, így mindegyik csatorna a teljes sávszélességet használja a saját idejében (főleg digitális rendszerekben). Az FDM külön frekvenciasávokat ad, amelyeket a csatornák folyamatosan használnak."
   },
   {
     "id": "osz-2026-7_2",
@@ -841,7 +883,8 @@
       1,
       2
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A kromatikus diszperzió az anyagi diszperzióból (a törésmutató hullámhossz-függése) és a hullámvezető-diszperzióból (a szálgeometriából eredő sebességeltérés) tevődik össze. A módusdiszperzió és a PMD külön diszperziótípusok."
   },
   {
     "id": "osz-2026-8_2",
@@ -861,7 +904,8 @@
       0,
       1
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A C = B·log₂(1 + S/N) képlet szerint rögzített S/N mellett C arányos B-vel, és nő az S/N javításával. Végtelen sávszélességnél azonban a zajteljesítmény (N = N₀·B) is nő, ezért a kapacitás véges határértékhez (≈ 1,44·S/N₀) tart."
   },
   {
     "id": "osz-2026-9_2",
@@ -881,7 +925,8 @@
       1,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "Az ISI során a korlátozott sávszélesség miatt egy szimbólum időben belefolyik a következőbe, megnehezítve a detektálást. Emellett a közegből érkező késleltetett jelvisszaverődések is okoznak ISI-t; az áthallás és a nemlinearitás más hiba."
   },
   {
     "id": "osz-2026-10_2",
@@ -901,7 +946,8 @@
       0,
       1
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A négypólus egy bemeneti és egy kimeneti kapupárból áll (4 csatlakozó), jellemzői pedig a bemeneti/kimeneti impedancia és a frekvenciafüggő átviteli függvények (pl. erősítés, csillapítás). Aktív elem (erősítő) is lehet, és AC-vel mérik."
   },
   {
     "id": "osz-2026-11_2",
@@ -921,7 +967,8 @@
       0,
       2
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "Szimmetrikus tápvonalnál a két ér a földhöz képest ellentétes, azonos nagyságú potenciálon van, így jobban elnyomja a közös módusú zavarokat. A koaxiális kábel aszimmetrikus, mivel külső árnyékolása földpotenciálon áll."
   },
   {
     "id": "osz-2026-12_2",
@@ -940,7 +987,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A csatornakódolási redundancia ellenőrző bitek (pl. paritás, CRC, FEC) hozzáadásával teszi lehetővé a hibák észlelését és/vagy javítását. A tömörítés éppen a redundancia csökkentésére szolgál."
   },
   {
     "id": "osz-2026-1_7",
@@ -959,7 +1007,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Egy E1 keret 32 · 8 = 256 bit hosszú, ezért 8000 keret/s sebességgel R = 256 · 8000 = 2 048 000 bit/s = 2,048 Mbit/s. Az 1,920 Mbit/s csak a 30 hasznos csatorna rátája, az 1,544 Mbit/s pedig a T1 szabvány."
   },
   {
     "id": "osz-2026-2_7",
@@ -979,7 +1028,8 @@
       0,
       1
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "Az OFDM sok keskeny, ortogonális segédvivőre osztja a sávot (nagy spektrális hatékonysággal), a hosszú szimbólumidő és a ciklikus prefixum révén pedig jól tűri a többutas terjedést és az ISI-t. Megvalósításához azonban FFT/IFFT szükséges."
   },
   {
     "id": "osz-2026-3_7",
@@ -998,7 +1048,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A teljes csillapítás a szál és a két csatlakozó veszteségének összege: a = 100 km · 0,2 dB/km + 2 · 0,5 dB = 20 dB + 1 dB = 21 dB."
   },
   {
     "id": "osz-2026-4_7",
@@ -1018,7 +1069,8 @@
       0,
       1
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "Az OSPF link-state alapú belső átjáró protokoll (IGP), amely sávszélességalapú költséggel irányít egy AS-en belül. A BGP útvonalvektor-alapú (path-vector) külső átjáró protokoll (EGP), amely autonóm rendszerek között működik."
   },
   {
     "id": "osz-2026-5_7",
@@ -1037,7 +1089,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Minden VLAN külön szórási tartomány, így 5 VLAN esetén 5 szórási tartomány keletkezik. Egy switch minden portja külön ütközési tartomány, ezért az 5 · 24 = 120 foglalt port összesen 120 ütközési tartományt alkot."
   },
   {
     "id": "osz-2026-6_7",
@@ -1057,7 +1110,8 @@
       0,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A VTP szerver-kliens módban automatikusan szinkronizálja a VLAN-információkat a switchek között, de egy téves, magasabb revíziószámú üzenet felülírhatja a hálózatot. Transzparens módban a switch csak továbbítja a hirdetést, a saját adatbázisát nem módosítja."
   },
   {
     "id": "osz-2026-7_3",
@@ -1077,7 +1131,8 @@
       1,
       2
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "Az SDH keret mutatója (pointer) kijelöli a hasznos teher (virtuális konténer) kezdőpozícióját a kereten belül. Ezzel rugalmasan illeszthetők be a pleziokron, enyhe órajel-eltérésű jelek újramultiplexelés nélkül."
   },
   {
     "id": "osz-2026-8_3",
@@ -1097,7 +1152,8 @@
       0,
       1
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A DWDM a CWDM 20 nm-es kiosztásához képest jóval sűrűbb (tipikusan 0,4–0,8 nm) csatornakiosztást használ, így nagyobb kapacitást nyújt egy szálon. Hőmérséklet-stabilizált lézereket igényel, és főleg nagy távolságokra alkalmazzák."
   },
   {
     "id": "osz-2026-9_3",
@@ -1117,7 +1173,8 @@
       2,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "Az EDFA 980 vagy 1480 nm-es pumpalézerrel gerjesztett erbium-adalékolt szálban, O/E/O átalakítás nélkül erősíti közvetlenül a fényjelet. Erősítése az 1550 nm körüli C- (és L-) hullámhossztartományban a leghatékonyabb."
   },
   {
     "id": "osz-2026-10_3",
@@ -1137,7 +1194,8 @@
       1,
       2
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A HFC hálózat aszimmetrikus: a downstream a fejállomástól az előfizető felé tartó nagyobb sávszélességű, magasabb frekvenciájú irány. Az upstream az ellenkező irányú, szűkebb sávú és a visszirányú összegződő zaj miatt zajosabb ág."
   },
   {
     "id": "osz-2026-11_3",
@@ -1157,7 +1215,8 @@
       1,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "Az OLT (Optical Line Terminal) a szolgáltató központjában levő aktív berendezés, amely vezérli és menedzseli a PON-t. Upstream irányban az OLT osztja ki a TDMA időszeleteket az ONT/ONU egységek között az ütközések elkerülésére."
   },
   {
     "id": "osz-2026-12_3",
@@ -1176,7 +1235,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A handover (hívásátadás) során az aktív kapcsolat megszakítás nélkül átkerül az egyik cella bázisállomásáról a másikra. A roaming idegen szolgáltató hálózatában való működést jelenti."
   },
   {
     "id": "osz-2025-1",
@@ -1195,7 +1255,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A műszer belső ellenállása Rb = Ub / Ib = 0,1 V / 100 µA = 1000 Ω, a söntáram pedig Is = 1 A - 0,0001 A = 0,9999 A. Így Rs = Ub / Is = 0,1 / 0,9999 ≈ 0,10001 Ω ≈ 100 mΩ (tehát nem 99 mΩ)."
   },
   {
     "id": "osz-2025-2",
@@ -1214,7 +1275,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A vezetékpár teljes ellenállása (oda-vissza) Rvez = 2·1 Ω = 2 Ω, az eredő ellenállás 8 + 2 = 10 Ω. Soros körben a hatásfok η = Rf / (Rf + Rvez) = 8 / 10 = 0,8 = 80% (egyetlen vezetékkel számolva tévesen ~90% adódna)."
   },
   {
     "id": "osz-2025-5",
@@ -1233,7 +1295,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Rövidzárban Uü = Irz·Rb = 10·Rb, terhelve pedig Uü = I·(Rt + Rb) = 2·(20 + Rb). Egyenlőségből 10·Rb = 40 + 2·Rb, így Rb = 5 Ω, amiből Uü = 10 A · 5 Ω = 50 V."
   },
   {
     "id": "osz-2025-7",
@@ -1252,7 +1315,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Soros kapcsolásban a nagyobb (800 Ω-os) ellenállás melegszik jobban (P = I²·R), így ez éri el előbb a 2 W-ot: Imax = √(2 / 800) = 0,05 A. A teljes ellenálláson (1000 Ω) így Umax = 0,05 A · 1000 Ω = 50 V."
   },
   {
     "id": "osz-2025-8",
@@ -1271,7 +1335,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A terhelés felől nézve (a feszültségforrást rövidzárral helyettesítve) a Thevenin-féle belső ellenállás Rb = 150 Ω || 75 Ω = (150·75) / (150+75) = 50 Ω. Teljesítményillesztéshez Rt = Rb = 50 Ω kell."
   },
   {
     "id": "osz-2025-1_2",
@@ -1290,7 +1355,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Soros körben az eredő reaktancia X = XL + XC = 50 − 80 = −30 Ω; a negatív előjel kapacitív jelleget jelent. Az impedancia nagysága Z = √(R² + X²) = √(40² + (−30)²) = 50 Ω."
   },
   {
     "id": "osz-2025-2_2",
@@ -1309,7 +1375,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Valóságos tekercs jósági tényezője a reaktancia és a soros veszteségi ellenállás mértékegység nélküli hányadosa: Q = XL / Rs = 200 Ω / 5 Ω = 40."
   },
   {
     "id": "osz-2025-3",
@@ -1328,7 +1395,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Soros és párhuzamos veszteségi modell átszámításánál Rp = Rs·(1 + Q²). Behelyettesítve: Rp = 10 · (1 + 100²) = 100 010 Ω ≈ 100 kΩ (nagy Q esetén Rp ≈ Q²·Rs)."
   },
   {
     "id": "osz-2025-4",
@@ -1347,7 +1415,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Rezonancián a párhuzamos rezgőkörben XL = XC = 1/(2πf₀C). Behelyettesítve: 1 / (2π · 4,5·10⁶ · 100·10⁻¹²) ≈ 353,7 Ω ≈ 354 Ω; az induktív reaktancia előjele pozitív."
   },
   {
     "id": "osz-2025-5_2",
@@ -1366,7 +1435,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "50 Hz-en XL = 2π·50·3 ≈ 942,5 Ω és XC = 1/(2π·50·15·10⁻⁶) ≈ 212,2 Ω, így Z = √(30² + (942,5 − 212,2)²) ≈ 730,9 Ω. Innen a kapcsolás feszültsége U = I·Z = 0,8 · 730,9 ≈ 584,7 V ≈ 585 V."
   },
   {
     "id": "osz-2025-6",
@@ -1385,7 +1455,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A motor meddő teljesítménye Q₁ = P·tg(arccos 0,8) = 440·0,75 = 330 var, a 8 µF-os kondenzátoré QC = U²·2πfC = 220²·2π·50·8·10⁻⁶ ≈ 121,6 var. A maradék Q₂ ≈ 208,4 var, így cos φ₂ = 440 / √(440² + 208,4²) ≈ 0,904 ≈ 0,9."
   },
   {
     "id": "osz-2025-7_2",
@@ -1402,7 +1473,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Párhuzamos RLC körben rezonancián az impedancia maximális (Z = R, veszteségmentes esetben ideális szakadás), nem rövidzár. A minimális impedancia és ideális rövidzár a soros RLC rezonanciájára jellemző."
   },
   {
     "id": "osz-2025-8_2",
@@ -1419,7 +1491,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Adott P = U·I·cos φ átvitt teljesítménynél a feszültség feltranszformálása csökkenti a vezetékben folyó áramot (I). Mivel a vezeték Joule-vesztesége Pv = I²·Rv, az áram csökkenése négyzetesen mérsékli a szállítási veszteséget."
   },
   {
     "id": "osz-2025-1_3",
@@ -1439,7 +1512,8 @@
       1,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A közös kollektoros kapcsolás másik neve emitterkövető, mert a kimenet az emitteren van, így feszültségerősítése kissé 1 alatti (20·lg(Au) < 0 dB). Aktív tartományban működik; a végtelen nyílt hurkú erősítés a műveleti erősítő sajátja."
   },
   {
     "id": "osz-2025-2_3",
@@ -1456,7 +1530,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Közös bázisú kapcsolásban a földelt bázis miatt nem lép fel jelentős Miller-effektus (a bemenet és kimenet között nincs visszaható parazita kapacitás), ezért igen magas a felső határfrekvencia és nagy a sávszélesség."
   },
   {
     "id": "osz-2025-4_2",
@@ -1473,7 +1548,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az állítás hamis: a negatív visszacsatolás csökkenti és stabilizálja az erősítést (A / (1 + A·β)). A komparátor visszacsatolás nélkül vagy hiszterézishez pozitív visszacsatolással (Schmitt-trigger) működik."
   },
   {
     "id": "osz-2025-7_3",
@@ -1493,7 +1569,8 @@
       0,
       1
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A Graetz-híd négy diódás, egyfázisú kétutas kétütemű (1F2U2Ü) egyenirányító, amely mindkét félperiódust azonos polaritással adja a terhelésre (középértéke 2·Ucs/π ≠ 0). A csúcsérték-csökkenést főként a két dióda nyitófeszültsége (≈ 1,4 V) okozza. (Az ábra hiányzik.)"
   },
   {
     "id": "osz-2025-8_3",
@@ -1510,7 +1587,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az állítás igaz: a kapcsolóüzemű tápokban a tranzisztor záró- vagy telítéses üzemben működik (kisebb hőveszteség, jellemzően 80-95% hatásfok), a nagyfrekvenciás (kHz-es) transzformátor pedig sokkal kisebb az 50 Hz-es vasmagosnál."
   },
   {
     "id": "osz-2025-1_4",
@@ -1530,7 +1608,8 @@
       0,
       2
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "Az ideális műveleti erősítő nyílt hurkú erősítése és bemeneti ellenállása végtelen (bemeneti árama zérus), kimeneti ellenállása pedig zérus. A zérus bemeneti ellenállás és a bemeneti áramok összegével egyenlő kimenet ellentmond az ideális modellnek."
   },
   {
     "id": "osz-2025-3_2",
@@ -1547,7 +1626,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Negatív visszacsatolásnál a zárt hurkú erősítés Au = A₀ / (1 + A₀·β), ahol 1 + A₀·β > 1, így az erősítés mindig kisebb a nyílt hurkú A₀ értéknél. Cserébe nő a sávszélesség, valamint javul a stabilitás és a linearitás."
   },
   {
     "id": "osz-2025-4_3",
@@ -1566,7 +1646,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az erősítés-sávszélesség szorzat állandó: 100 dB = 10⁵, így GBW = 10⁵ · 10 Hz = 1 000 000 Hz. A 26 dB lineárisan 10^(26/20) ≈ 20-szoros erősítés, ezért az új határfrekvencia f_f = 1 000 000 / 20 = 50 000 Hz."
   },
   {
     "id": "osz-2025-5_3",
@@ -1585,7 +1666,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Sávközépi frekvencián a csatoló- és söntkondenzátorok hatása elhanyagolható, így az R₂ / R₁ = 150 kΩ / 30 kΩ = 5 ellenállásarány adja az 5-szörös erősítést. A −5 invertáló fázist, az 1 + R₂ / R₁ = 6 pedig feszültségosztás nélküli nem-invertáló erősítést jelentene."
   },
   {
     "id": "osz-2025-1_5",
@@ -1604,7 +1686,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A Boole-algebrában a VAGY disztributív az ÉS-re: A + (B·C) = (A + B)·(A + C), nem pedig (B + C)·(A + C). Ellenpéldával: A = 1, B = 0, C = 0 esetén a bal oldal 1, míg a jobb oldal 0."
   },
   {
     "id": "osz-2025-2_4",
@@ -1624,7 +1707,8 @@
       0,
       2
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A De Morgan-azonosságok (a negálásjelet a teljes bal oldalra értve): ¬(A·B) = Ā + B̄ és ¬(A + B) = Ā·B̄. Negáláskor tehát az ÉS és a VAGY művelet felcserélődik, a tagok pedig külön-külön negálódnak."
   },
   {
     "id": "osz-2025-3_3",
@@ -1643,7 +1727,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A 192₁₀ felbontható 128 + 64 = 2⁷ + 2⁶ összegre, ami binárisan 11000000₂, két vezető nullával (10 biten) 0011000000₂. A többi bitminta rendre 769₁₀, 48₁₀ és 81₁₀."
   },
   {
     "id": "osz-2025-4_4",
@@ -1662,7 +1747,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A kettes komplemens ábrázolásban egyetlen nulla létezik, és a kivonás (A − B = A + (−B)) azonos összeadó áramkörrel, külön előjelkezelés nélkül elvégezhető. Az előjelbites és az egyes komplemens (inverziós) módnál két nulla (+0, −0) adódik."
   },
   {
     "id": "osz-2025-5_4",
@@ -1681,7 +1767,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A Gray-kód szomszédos (és körbeforduló) kódszavai pontosan egyetlen bitben térnek el egymástól, így egységnyi a Hamming-távolsága. Ezzel az átmeneteknél elkerülhetők a több bit eltérő idejű váltásából adódó hibás állapotok."
   },
   {
     "id": "osz-2025-6_2",
@@ -1698,7 +1785,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Minden logikai függvény egyértelműen felírható kanonikus diszjunktív (mintermek összege) és konjunktív (maxtermek szorzata) alakban is. De Morgan-törvényekkel és disztributivitással e két alak veszteség nélkül egymásba vihető."
   },
   {
     "id": "osz-2025-8_4",
@@ -1717,7 +1805,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az első négy tag minden (x, y) kombinációt lefed z̅ mellett, így z̅-re egyszerűsödik. Ezután az A + Ā·B = A + B azonossággal z̅ + x·y·z = x·y + z̅ adódik."
   },
   {
     "id": "osz-2025-9",
@@ -1737,7 +1826,8 @@
       2,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "Dinamikus hazárdhoz legalább három logikai szint (eltérő késleltetésű jelutak) kell, kritikus versenyhelyzet pedig csak visszacsatolt szekvenciális hálózatban lép fel. Kétszintű kombinációs hálózatban statikus és funkcionális hazárd azonban előfordulhat."
   },
   {
     "id": "osz-2025-10",
@@ -1757,7 +1847,8 @@
       1,
       2
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A Veitch-Karnaugh-módszer (grafikus) és a Quine-McCluskey-algoritmus (táblázatos) kombinációs logikai függvények minimalizálására szolgál. A Paul-Unger- és a lépcsős tábla eljárás szekvenciális hálózatok állapotminimalizálásához tartozik."
   },
   {
     "id": "osz-2025-1_6",
@@ -1777,7 +1868,8 @@
       1,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A Fourier-sorfejtés szerint a periodikus jelek spektruma diszkrét (vonalas), csak az alapfrekvencia többszörösein jelennek meg komponensek. A Fourier-transzformáció alapján az aperiodikus jelek spektruma folytonos."
   },
   {
     "id": "osz-2025-2_5",
@@ -1796,7 +1888,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Bipoláris ±5 V négyszögjelnél a jel négyzete a teljes periódus alatt u²(t) = 25 V² függetlenül a kitöltési tényezőtől, így Ueff = √(0,75·25 + 0,25·25) = 5 V. A 4,33 V csak 0 és 5 V közötti unipoláris jelre lenne igaz."
   },
   {
     "id": "osz-2025-3_4",
@@ -1816,7 +1909,8 @@
       0,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "Az elsődleges vezetékparaméterek a fajlagos R, L, G, C jellemzők (pl. hurokellenállás, induktivitás). A belőlük származtatott másodlagos paraméterek a hullámimpedancia (Z₀ = √((R+jωL)/(G+jωC))) és a terjedési állandó (γ = √((R+jωL)(G+jωC)))."
   },
   {
     "id": "osz-2025-4_5",
@@ -1835,7 +1929,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Reflexiómentes átvitel csak illesztett lezáráskor (Zₜ = Z₀) valósul meg, amikor r = (Zₜ - Z₀)/(Zₜ + Z₀) = 0. Szakadásnál és rövidzárnál teljes a visszaverődés, az 50 Ω pedig csak 50 Ω-os tápvonalon ad illesztést."
   },
   {
     "id": "osz-2025-5_5",
@@ -1854,7 +1949,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Egy esemény öninformációja I = -log₂(p) = log₂(1/p). Behelyettesítve p = 0,1073 valószínűséget: I = -log₂(0,1073) = log₂(9,32) ≈ 3,22 bit."
   },
   {
     "id": "osz-2025-6_3",
@@ -1873,7 +1969,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A 40-szeres teljesítményerősítés decibelben G = 10·lg(40) ≈ 16 dB. A szintek és csillapítások dB-ben összegezhetők, így a mért teljesítmény: 10 dBm + 16 dB - 6 dB = 20 dBm."
   },
   {
     "id": "osz-2025-7_4",
@@ -1893,7 +1990,8 @@
       1,
       2
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A RAR és a ZIP veszteségmentes archívum-tömörítők, így a kibontott adat bitről bitre az eredetivel azonos. A JPEG és az MP3 veszteséges kodekek, amelyek észlelési szempontból elhanyagolható részleteket dobnak el."
   },
   {
     "id": "osz-2025-8_5",
@@ -1912,7 +2010,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Veszteségmentes (ideális) távvezeték hullámimpedanciája Z₀ = √(L'/C'). Behelyettesítve: √(2,2·10⁻³ H/km / 6·10⁻⁹ F/km) = √366 667 ≈ 605,5 Ω, ami kerekítve 600 Ω."
   },
   {
     "id": "osz-2025-9_2",
@@ -1931,7 +2030,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A dBu feszültségszint viszonyítási alapja (0 dBu) az a 775 mV effektív feszültség, amely 600 Ω-os ellenálláson 1 mW teljesítményt ad le: U₀ = √(0,001 W · 600 Ω) ≈ 0,775 V."
   },
   {
     "id": "osz-2025-1_7",
@@ -1951,7 +2051,8 @@
       1,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A jitter (késleltetés-ingadozás) a valós idejű, interaktív alkalmazásokat sújtja leginkább, ahol nem alkalmazható nagy puffer. A VoIP és az online játék ezért különösen érzékeny rá, míg a videóstream puffereléssel tolerálja."
   },
   {
     "id": "osz-2025-2_6",
@@ -1970,7 +2071,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A Reed-Solomon-kód egy előre mutató hibajavító (FEC) blokk-kód, amely hibák észlelésére és javítására egyaránt képes. A paritásbit csak páratlan számú bithibát jelez, a Gray- és Johnson-kód pedig nem hibajavító."
   },
   {
     "id": "osz-2025-3_5",
@@ -1990,7 +2092,8 @@
       0,
       2
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "Az IS-IS és az OSPF kapcsolatállapot-alapú (link-state) IGP protokollok, amelyek a teljes topológiát ismerve Dijkstra algoritmussal számítják a legrövidebb utat. A RIP és az IGRP távolságvektor-alapú (distance-vector) protokoll."
   },
   {
     "id": "osz-2025-4_6",
@@ -2010,7 +2113,8 @@
       1,
       2
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "IPv4-ben a 169.254.0.0/16 (RFC 3927, APIPA), IPv6-ban az fe80::/10 (RFC 4291) a link-local tartomány (a feladatban az fe80:20:2/10 helyesen fe80::20:2/10 lenne). A 10.0.5.10/8 privát IPv4-cím, a ::1/128 pedig IPv6 loopback."
   },
   {
     "id": "osz-2025-5_6",
@@ -2029,7 +2133,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A CWDM a Coarse Wavelength Division Multiplexing (durva hullámhossz-osztásos multiplexelés) rövidítése. Az ITU-T G.694.2 szabvány 20 nm-es kiosztással legfeljebb 18 csatornát definiál a 1271–1611 nm tartományban."
   },
   {
     "id": "osz-2025-6_4",
@@ -2048,7 +2153,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A Shannon-Hartley tétel szerint C = B·log₂(1 + S/N). A 30 dB jel-zaj viszony lineárisan S/N = 10³ = 1000, tehát C = 3000 Hz · log₂(1001) ≈ 3000 · 9,97 ≈ 30 kbit/s."
   },
   {
     "id": "osz-2025-7_5",
@@ -2068,7 +2174,8 @@
       1,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "Az európai PCM-30 (E1) keret 32 időréséből 30 hordoz beszéd- vagy adatcsatornát, kettő pedig speciális: a TS0 a keretszinkronizációs időrés, a TS16 pedig a jelzési időrés."
   },
   {
     "id": "osz-2025-8_6",
@@ -2088,7 +2195,8 @@
       0,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A PPP (Point-to-Point Protocol) két szabványos hitelesítési eljárása a nyílt szövegű jelszót küldő PAP és a kihívás-válasz (challenge-response) elvű CHAP. A WPA2 vezeték nélküli biztonsági szabvány, az AES pedig blokktitkosító."
   },
   {
     "id": "osz-2025-9_3",
@@ -2108,7 +2216,8 @@
       1,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A szövevényes (mesh) hálózatban több párhuzamos útvonal köti össze a csomópontokat, így redundáns és vonalhiba esetén tartalékolási lehetőséget ad. Hátránya a magasabb kiépítési költség és a bonyolultabb vezérlés."
   },
   {
     "id": "osz-2025-10_2",
@@ -2128,7 +2237,8 @@
       0,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A lépcsős profilú optikai szál numerikus apertúrája NA = √(n₁² - n₂²), ahol n₁ a mag, n₂ a köpeny törésmutatója. A fénybefogadási képességet ezért kizárólag ez a két törésmutató határozza meg."
   },
   {
     "id": "osz-2024-2",
@@ -2147,7 +2257,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A PROM (Programmable ROM) üresen készül, és speciális programozóval csak egyszer égethető be (általában belső biztosítékok átégetésével). A sima ROM gyárilag végleges, az EPROM UV-fénnyel, az EEPROM pedig elektromosan többször törölhető."
   },
   {
     "id": "osz-2024-3",
@@ -2166,7 +2277,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az üzem közbeni csere (hot-swap) lehetővé teszi a meghajtó csatlakoztatását vagy eltávolítását bekapcsolt állapotban, újraindítás nélkül (pl. USB, eSATA, szerverekben SATA/SAS keretek). Az ilyen meghajtó is igényel tápellátást és termel hőt."
   },
   {
     "id": "osz-2024-4",
@@ -2185,7 +2297,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Windowsban a Lemezkezelés (diskmgmt.msc) szolgál új partíciók létrehozására, átméretezésére és törlésére. A Format csak meglévő partíciót formáz, a Chkdsk hibát ellenőriz, a Defrag pedig töredezettségmentesít."
   },
   {
     "id": "osz-2024-5",
@@ -2204,7 +2317,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az IEEE 1394 (FireWire) szabvány 6 bites fizikai azonosítót használ, amely 2⁶ = 64 címből a broadcast-cím fenntartása után legfeljebb 63 eszköz kezelését teszi lehetővé egy buszon (porton)."
   },
   {
     "id": "osz-2024-6",
@@ -2224,7 +2338,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A SODIMM (Small Outline DIMM) a hagyományos asztali DIMM-nél jóval kompaktabb memóriamodul, kifejezetten laptopokhoz és mini PC-khez tervezve. Az SRAM gyorsítótárban használt memóriatípus, a SIMM pedig elavult egyoldalas modul."
   },
   {
     "id": "osz-2024-7",
@@ -2243,7 +2358,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A modern Windows rendszerek a felhasználói és rendszerbeállításokat a rendszerleíró adatbázisban (Registry) tárolják kulcs-érték szerkezetben. A Vezérlőpult csak kezelőfelület, a boot.ini és a win.ini pedig régi, örökölt fájlok."
   },
   {
     "id": "osz-2024-8",
@@ -2262,7 +2378,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A megadott opciók közül szabványos 100 m-es szakaszon a Cat6 kábel 1 Gbps (1000BASE-T) sebességet biztosít 250 MHz sávszélesség mellett. Rövidebb távon (legfeljebb 55 m) valójában 10 Gbps-re is képes, de ez nem szerepelt a válaszok között."
   },
   {
     "id": "osz-2024-9",
@@ -2281,7 +2398,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A LAN (Local Area Network, helyi hálózat) egy épületen vagy telephelyen belül kapcsol össze eszközöket közös irányítás alatt. A PAN személyes, a MAN városi, a WAN pedig nagy földrajzi kiterjedésű hálózat."
   },
   {
     "id": "osz-2024-10",
@@ -2301,7 +2419,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Teljes szövevényes (full mesh) topológiában minden csomópont közvetlenül kapcsolódik az összes többihez, ezért a linkek száma n·(n - 1)/2. Négy router esetén ez 4·3/2 = 6 közvetlen összeköttetés."
   },
   {
     "id": "osz-2024-11",
@@ -2321,7 +2440,8 @@
       0,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "Az SFTP (SSH fájlátvitel, TCP 22) és az IMAP (levelezés elérése, TCP 143/993) egyaránt az OSI 7., alkalmazási rétegében működnek. Az UDP szállítási (4.), az ICMP pedig hálózati (3.) rétegbeli protokoll."
   },
   {
     "id": "osz-2024-12",
@@ -2340,7 +2460,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A Bluetooth teljesítményosztályok közül a legelterjedtebb Class 2 legfeljebb 2,5 mW-os adóteljesítménnyel nagyjából 10 m-es hatótávolságot biztosít. A Class 1 kb. 100 m-ig, a Class 3 pedig nagyjából 1 m-ig működik."
   },
   {
     "id": "osz-2024-13",
@@ -2360,7 +2481,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az üzleti laptopok moduláris bővítőhelyén lévő optikai meghajtó gyakran üzem közben is cserélhető (hot-swappable) megfelelő leválasztás után. A CPU, a RAM és az LCD-kijelző cseréjéhez mindenképp áramtalanítani és szétszerelni kell a gépet."
   },
   {
     "id": "osz-2024-14",
@@ -2380,7 +2502,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A repülő mód letiltja a készülék rádiós adó-vevőit (mobilhálózat, Wi-Fi, Bluetooth), hogy ne zavarják a fedélzeti műszereket és ne keressenek bázisállomást. A biztonsági zároláshoz, a barangoláshoz és a némításhoz nincs köze."
   },
   {
     "id": "osz-2024-15",
@@ -2400,7 +2523,8 @@
       1,
       2
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "Az infravörös kapcsolat kis teljesítményű, rövid hatótávú, közvetlen rálátást igénylő (szilárd tárgyon át nem hatoló) vezeték nélküli átvitel, ahol LED küldi és fotodióda fogadja a jelet. A vizsgakulcs nem szabványosítottnak tekinti, bár a gyakorlatban létezik az IrDA szabvány."
   },
   {
     "id": "osz-2024-16",
@@ -2421,7 +2545,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A dpi (dots per inch, képpont per hüvelyk) azt mutatja meg, hány festékpontot helyez el a nyomtató egy hüvelyk (2,54 cm) hosszon, így a felbontást és a nyomtatási minőséget méri. A sebességet ppm-ben (lap/perc) adják meg."
   },
   {
     "id": "osz-2024-17",
@@ -2441,7 +2566,8 @@
       0,
       1
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "Az operációs rendszer hidat képez a hardver és a programok között: szabályozza a hardvereszközök elérését, valamint ütemezi és vezérli a futó alkalmazásokat. A forráskód fordítása fordítóprogram, a folyamatábra-rajzolás pedig felhasználói alkalmazás feladata."
   },
   {
     "id": "osz-2024-18",
@@ -2461,7 +2587,8 @@
       2,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A hardveres nyomtatószerver önálló hálózati eszközként osztja meg a nyomtatót a kliensek között, és sorban tárolja (puffereli) a nyomtatási feladatokat, amíg az eszköz fogadni tudja őket. Nem archivál másolatokat és nem nyújt szünetmentes tápellátást."
   },
   {
     "id": "osz-2024-19",
@@ -2480,7 +2607,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A DDoS (Distributed Denial of Service) támadás során számos, földrajzilag szétszórt, gyakran botnetbe szervezett gép egyszerre árasztja el kérésekkel a célszervert a szolgáltatás megbénításáért. A féreg és a vírus kártevőtípus, az adathalászat megtévesztés."
   },
   {
     "id": "osz-2024-20",
@@ -2500,7 +2628,8 @@
       1,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A DNS-mérgezés (cache poisoning) meghamisítja a gyorsítótárba mentett tartománynév-IP leképezéseket, így a gyanútlan felhasználó a valódi helyett hamis szerverre kerül. A forgalom lehallgatása MitM-támadás, a kérésekkel való túlterhelés pedig DoS/DDoS."
   },
   {
     "id": "osz-2024-1",
@@ -2519,7 +2648,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az IPv6 helyi kapcsolatú (link-local) egyedi címeinek tartománya az FE80::/10, ezért a fe80::3 ilyen cím. A ::1 a loopback cím, az FF02::1 és FF02::2 pedig link-local multicast címek (minden csomópont, illetve minden router)."
   },
   {
     "id": "osz-2024-2_2",
@@ -2538,7 +2668,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A konvergens hálózat egységes IP-alapú infrastruktúraként hang-, videó- és adatforgalmat is szállít ugyanazon a csatornán (jellemzően QoS-szel). Az extranet partneri hálózat, a SAN pedig adattároló hálózat."
   },
   {
     "id": "osz-2024-3_2",
@@ -2557,7 +2688,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A cél IP-cím logikai cím, amely változatlanul végigkíséri a csomagot a távoli hálózat célállomásáig, és ez alapján döntenek a routerek a továbbításról. A MAC-címek fizikai címek, amelyek minden ugráson lecserélődnek."
   },
   {
     "id": "osz-2024-4_2",
@@ -2576,7 +2708,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A Cisco IOS copy parancsa mindig a forrástól a cél felé másol: a startup-config az NVRAM-ban mentett, a running-config pedig a RAM-ban futó konfiguráció, így a parancs az NVRAM-ból a RAM-ba másolja (beolvasztja) a mentést."
   },
   {
     "id": "osz-2024-5_2",
@@ -2596,7 +2729,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "ARP-kéréskor a küldő még nem ismeri a cél MAC-címét, ezért adatkapcsolati szórási (broadcast) keretet küld csupa 1-es bittel. Az Ethernet szórási MAC-cím valójában 48 bites (FF-FF-FF-FF-FF-FF), a kérdésben elírással 16 hex jegy szerepel."
   },
   {
     "id": "osz-2024-6_2",
@@ -2616,7 +2750,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A socket az IP-cím és a portszám kettőse kettősponttal elválasztva; a 100.34.54.200:21 egy IPv4-címet és a 21-es (FTP) portot jelöl. A 8080 önmagában csak portszám, az AA-BB-CC-DD pedig MAC-cím."
   },
   {
     "id": "osz-2024-7_2",
@@ -2636,7 +2771,8 @@
       2,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A sávon belüli (in-band) felügyelet működő hálózati kapcsolaton át zajlik, ide tartozik a Telnet (TCP 23, titkosítatlan) és az SSH (TCP 22, titkosított). A Console és az AUX port sávon kívüli (out-of-band) helyi hozzáférést ad."
   },
   {
     "id": "osz-2024-8_2",
@@ -2655,7 +2791,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A /25-ös maszk (255.255.255.128) 128-as blokkméretet ad (2⁷ = 128), ezért a 192.168.192.128/25 alhálózat a .128 hálózati címtől a .255 szórási címig tart. Az utolsó kiosztható állomáscím a 192.168.192.254."
   },
   {
     "id": "osz-2024-9_2",
@@ -2675,7 +2812,8 @@
       0,
       2
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A Cisco router indításkor a teljes IOS-képfájlt alapértelmezetten a Flash memóriából, vagy hálózaton át TFTP-szerverről tölti be. Az NVRAM a startup-configot, a ROM pedig a POST-ot és a bootstrap/ROMMON kódot tárolja."
   },
   {
     "id": "osz-2024-10_2",
@@ -2694,7 +2832,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A 172.16.0.1 első cím és a 172.16.3.255 szórási cím 172.16.0.0/22 hálózatot jelent (10 állomásbit, 2¹⁰ = 1024 cím). A hálózati és a szórási cím levonásával 1024 - 2 = 1022 kiosztható állomáscím marad."
   },
   {
     "id": "osz-2024-11_2",
@@ -2714,7 +2853,8 @@
       1,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "Az osztályalapú címzésben a C osztályú IPv4-címek (192-223 első oktett) első három oktettje (24 bit) a hálózati rész, az utolsó az állomásrész. Alapértelmezett maszkjuk a 255.255.255.0 (/24); a 255.255.0.0 a B osztályé."
   },
   {
     "id": "osz-2024-12_2",
@@ -2734,7 +2874,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A DHCP IPv4-címkiosztás négy lépése (DORA): a kliens szervert keres (DHCPDISCOVER), a szerver címet ajánl (DHCPOFFER), a kliens igényli azt (DHCPREQUEST), végül a szerver nyugtázza a bérletet (DHCPACK)."
   },
   {
     "id": "osz-2024-13_2",
@@ -2753,7 +2894,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az nslookup parancs manuális lekérdezést küld a DNS-szervernek egy állomásnév IP-címének feloldására. Az ipconfig /displaydns csak a helyi gyorsítótárat mutatja, a ping és a tracert elérhetőséget és útvonalat vizsgál."
   },
   {
     "id": "osz-2024-14_2",
@@ -2772,7 +2914,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az SMTP (TCP 25, 587 vagy 465 port) szolgál e-mailek elküldésére és szerverek közti továbbítására. A POP és az IMAP levelek letöltésére vagy szinkronizálására, az SNMP pedig hálózati eszközök felügyeletére való."
   },
   {
     "id": "osz-2024-15_2",
@@ -2791,7 +2934,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Rekurzív statikus útvonalnál csak a következő ugrás IP-címét adjuk meg, ezért a routernek egy második kereséssel kell kikeresnie a kimenő interfészt. Csak interfésznél közvetlenül csatlakoztatott, mindkettőnél teljesen meghatározott útvonal."
   },
   {
     "id": "osz-2024-16_2",
@@ -2811,7 +2955,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A szuperhálózat-képzés (supernetting, CIDR útvonalösszegzés) több szomszédos osztályalapú hálózatot von össze egyetlen rövidebb prefixű tartományba (pl. négy /24-est egy /22-esbe), csökkentve az irányítótábla méretét."
   },
   {
     "id": "osz-2024-17_2",
@@ -2832,7 +2977,8 @@
       0,
       2
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "Az OSPF osztály nélküli, link-state alapú protokoll, amely multicast címeken (224.0.0.5, 224.0.0.6) küldi a frissítéseket. A távolságvektor alapú, sűrűn periodikusan frissítő protokollokkal (pl. RIP) szemben változáskor küld LSA-t."
   },
   {
     "id": "osz-2024-18_2",
@@ -2852,7 +2998,8 @@
       0,
       2
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A dinamikus forgalomirányító protokollok automatikusan felderítik a távoli hálózatokat, kiválasztják a legjobb utat és karbantartják az irányítótáblát. A kézi útvonalmegadás statikus, a dinamikus protokollok pedig extra erőforrást igényelnek."
   },
   {
     "id": "osz-2024-19_2",
@@ -2872,7 +3019,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A PAT több belső állomást fordít egy nyilvános IP-címre egyedi külső portszámokkal. Visszaérkező csomagnál a router a TCP vagy UDP célportszám alapján keresi ki a fordítási táblából a megfelelő belső IP-címet és portot."
   },
   {
     "id": "osz-2024-20_2",
@@ -2891,7 +3039,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A statikus irányítás nem futtat útválasztó algoritmust és nem cserél hálózati frissítőüzeneteket, ezért lényegesen kevesebb CPU-, RAM- és sávszélesség-erőforrást igényel. Hátránya, hogy kieséskor nem keres automatikusan új utat."
   },
   {
     "id": "osz-2024-1_2",
@@ -2910,7 +3059,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Feszültségosztóként az 5 kΩ-os ág sorosan áll a 4 kΩ-os (szabályozható) és 1 kΩ-os taggal (összesen 10 kΩ). A teljes 4 kΩ + 1 kΩ = 5 kΩ-os szakaszon eső maximális feszültség U₂ = 48 V · 5 / (5+5) = 24 V. (Az ábra hiányzik.)"
   },
   {
     "id": "osz-2024-4_3",
@@ -2929,7 +3079,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A méréshatár-szorzó n = U / Ub = 100 V / 0,1 V = 1000. A soros előtétellenállás Re = Rb·(n - 1) = 50 Ω · (1000 - 1) = 49 950 Ω ≈ 50 kΩ."
   },
   {
     "id": "osz-2024-8_3",
@@ -2948,7 +3099,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A látszólagos teljesítmény S = U²/Z = 12² / 100 = 1,44 VA. A hatásos teljesítményhez a fázisszög koszinusza is kell: P = S·cos(60°) = 1,44 · 0,5 = 0,72 W."
   },
   {
     "id": "osz-2024-9_3",
@@ -2967,7 +3119,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Kétutas egyenirányításnál a pillanatérték négyzete ugyanaz marad, mint a szinuszjelé, így Ieff = Imax/√2 = 40/√2 mA. Ezért P = Ieff²·R = (0,04² / 2) · 5000 = 4 W; a 8 W a csúcsérték hibás használata lenne."
   },
   {
     "id": "osz-2024-10_3",
@@ -2987,7 +3140,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az effektív (RMS) érték definíció szerint a hőhatás-egyenértékű egyenáramot jelenti (P = Ieff²·R). Az időben azonos töltésmennyiséget szállító egyenáram az egyenirányított középérték, nem az effektív érték."
   },
   {
     "id": "osz-2024-13_3",
@@ -3006,7 +3160,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Párhuzamos rezonanciakor XL = XC (BL = BC), így az induktív és kapacitív meddő áramok kioltják egymást, ezért csak ohmos hatás marad. Ilyenkor az impedancia maximális, a nagyobb veszteség pedig csökkenti a Q jósági tényezőt."
   },
   {
     "id": "osz-2024-14_3",
@@ -3026,7 +3181,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Félvezetőkben a vegyérték- és a vezetési sáv közötti tiltott sáv keskeny (pl. Si-nál kb. 1,1 eV), ezért hő vagy fény formájában közölt energiával elektronok jutnak a vezetési sávba, és az anyag vezetővé válik."
   },
   {
     "id": "osz-2024-19_3",
@@ -3045,7 +3201,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A kifejezésből az OCR elhagyta a felülvonásokat és a „+” jeleket. A teljes diszjunktív normál alak tagjai az A = 1 melletti összes lehetséges B, C értékkombinációt lefedik, így B és C kiejtése után Y = A marad."
   },
   {
     "id": "osz-2024-20_3",
@@ -3066,7 +3223,8 @@
       1,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A feladatból hiányzik a Veitch-Karnaugh tábla, az opciókból pedig az OCR elhagyta a felülvonásokat (és helyenként a „+” jeleket). Egy V-K tábla több ekvivalens egyszerűsített alakot (pl. különböző lefedéseket) is leírhat, ezért igaz mindkét megjelölt forma."
   },
   {
     "id": "osz-2024-1_3",
@@ -3085,7 +3243,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az OPGW (Optical Ground Wire) nagyfeszültségű távvezetékek oszlopain feszített, optikai szálakat tartalmazó villámvédő vezető. Egyszerre biztosít villámvédelmet és nagy megbízhatóságú távközlési adatátvitelt."
   },
   {
     "id": "osz-2024-2_3",
@@ -3106,7 +3265,8 @@
       1,
       4
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "Az OTDR visszaszórt és visszavert fényimpulzusokból méri az optikai szál jellemzőit, így a reflexiós csillapítást és a kötések veszteségét is. Réz (szimmetrikus vagy koax) hálózaton TDR kell, a diszperzió mérésére pedig külön műszer szolgál."
   },
   {
     "id": "osz-2024-3_3",
@@ -3125,7 +3285,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Egyenletes 1:4 arányú osztásnál minden kimenetre a bemenő teljesítmény negyede jut. Az ideális osztási csillapítás a = 10·lg(4) ≈ 6,02 dB, azaz közelítőleg 6 dB (két egymás utáni 3 dB-es felezés összege)."
   },
   {
     "id": "osz-2024-4_4",
@@ -3144,7 +3305,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A levágási hullámhossz (λc) az a legkisebb hullámhossz, amely felett az optikai szálban már csak az alapmódus (LP₀₁) terjedhet, vagyis a szál egymódusúan viselkedik. Alatta több módus is megjelenik."
   },
   {
     "id": "osz-2024-5_3",
@@ -3163,7 +3325,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Illesztett lezárásnál a terhelés megegyezik a távvezeték hullámellenállásával (Zₜ = Z₀). Ekkor a reflexiós tényező r = (Zₜ - Z₀)/(Zₜ + Z₀) = 0, így nincs visszaverődés, és a jel teljes energiája a terhelésbe jut."
   },
   {
     "id": "osz-2024-6_3",
@@ -3182,7 +3345,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A feszültség-reflexiós tényező r = (Rₜ - Z₀)/(Rₜ + Z₀). Behelyettesítve: r = (200 - 300)/(200 + 300) = -100/500 = -0,2; a negatív előjel 180°-os fázisfordulást jelez a visszavert hullámnál."
   },
   {
     "id": "osz-2024-8_4",
@@ -3203,7 +3367,8 @@
       1,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A vonali kódolás elegendő szintváltást ad a vevőoldali órajel kinyeréséhez, és javítja a jel statisztikai, spektrális tulajdonságait (pl. egyensúlyban tartja az 1-esek és 0-sok arányát) a minél jobb átviteli minőségért. A regenerátorokat nem váltja ki."
   },
   {
     "id": "osz-2024-9_4",
@@ -3224,7 +3389,8 @@
       0,
       4
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A CMI-ben a 0 félbites váltást, az 1 teljes bites váltakozó szintet ad, ezért kétfrekvenciás kód; a 2B1Q pedig két bitet négyállapotú bipoláris szimbólummá kódol. Az AMI háromszintű, a HDB3 négy nullát helyettesít, az RZ nem 100%-os kitöltésű."
   },
   {
     "id": "osz-2024-10_4",
@@ -3243,7 +3409,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az 1 előjelbit (1) és az első 1-es utáni 4 mantisszabit (0111) mellett 3 szegmensbit áll a kódban. Szabványos G.711 A-törvény szerint 1 001 0111 1001 kódja 1 101 0111 (XOR 0x55 után 1 000 0010), ám a válaszokból csak a 1 011 0111 őrzi meg az 1 előjelet és a 0111 mantisszát."
   },
   {
     "id": "osz-2024-11_3",
@@ -3262,7 +3429,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A spektrum a jel frekvenciatartománybeli leírása, azaz a jel összetevőinek amplitúdó- és fáziseloszlása a frekvencia függvényében. A legkisebb és legnagyobb frekvencia különbsége a sávszélesség."
   },
   {
     "id": "osz-2024-12_3",
@@ -3281,7 +3449,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az emberi fül hallástartománya nagyjából 20–30 Hz-től 20 000 Hz-ig (20 kHz) terjed. A 300–3400 Hz csak a beszédátvitelre használt telefonos hangcsatorna sávszélessége."
   },
   {
     "id": "osz-2024-14_4",
@@ -3302,7 +3471,8 @@
       2,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A hagyományos hierarchikus távközlési hálózatban a gerinchálózatot a primer és szekunder központok alkotják. A helyi központ, a tandemközpont és a kihelyezett fokozat az alsóbb (helyi/hozzáférési) szinthez tartoznak."
   },
   {
     "id": "osz-2024-15_3",
@@ -3321,7 +3491,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az FTTC (Fiber To The Curb) architektúrában az optikai szál az épület előtti járdaszegélyi elosztópontig tart, onnan pedig rövidebb réz- vagy koaxszakasz viszi tovább a jelet. A szekrényig tartó kiépítés az FTTCab."
   },
   {
     "id": "osz-2024-16_3",
@@ -3340,7 +3511,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az aktív optikai hálózatban (AON) a két végpont között tápellátást igénylő aktív eszközök (pl. Ethernet switchek, routerek) továbbítják a jelet. A passzív optikai hálózat (PON) ezzel szemben csak passzív osztókat (splittereket) használ."
   },
   {
     "id": "osz-2024-17_3",
@@ -3359,7 +3531,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A DWDM rendszerek az alacsony csillapítású S-, C- és L-sávokban (1460–1625 nm, főleg a 1530–1625 nm-es C- és L-sávban) működnek, ahol az EDFA erősítők is használhatók. A 1260–1625 nm a teljes CWDM-tartományt fedi le."
   },
   {
     "id": "osz-2024-18_3",
@@ -3380,7 +3553,8 @@
       0,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A G.654 eltolt levágási hullámhosszú egymódusú szál levágási értéke ~1530 nm, így 1300 nm-en még többmódusú és nem használható. A G.651 multimódusú szálat a vizsgakulcs a 850 nm-es ablakhoz köti (bár az ITU-T G.651.1 szerint 1300 nm-en is működik)."
   },
   {
     "id": "osz-2024-19_4",
@@ -3399,7 +3573,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Szelektív erősítésnél az optikai erősítő a multiplexált csatornák közül minden átküldött jelet külön-külön erősít fel, nem egy közös sávként. Így csatornánként szabályozható a jelszint és kiegyenlíthető az eltérő csillapítás."
   },
   {
     "id": "osz-2024-20_4",
@@ -3418,7 +3593,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A GPON egyetlen egymódusú optikai szálon működik hullámhossz-osztással (WDM): a letöltés 1490 nm-en, a feltöltés 1310 nm-en fut, és 1550 nm-en KTV-jel is átvihető rajta. Kétirányú kapcsolathoz ezért nem szükséges 2 szál."
   },
   {
     "id": "osz-2023-2",
@@ -3438,7 +3614,8 @@
       0,
       1
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A monitor vizuális, a fejhallgató pedig hangkimenetet ad a számítógépből a felhasználó felé, ezért kimeneti (output) eszközök. Az ujjlenyomat-olvasó és a mikrofon adatot visznek be a rendszerbe, így bemeneti (input) perifériák."
   },
   {
     "id": "osz-2023-3",
@@ -3457,7 +3634,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A DDR3 asztali DIMM modul 240 érintkezővel rendelkezik, és a népszerű DDR3-1600 változat I/O busz órajele 800 MHz (a duplázott adatátvitel miatt 1600 MT/s). A többi opció a DIP-tokozást, a régi 30/72 tűs SIMM-et, illetve a grafikus GDDR memóriát írja le."
   },
   {
     "id": "osz-2023-4",
@@ -3476,7 +3654,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A HDMI (High-Definition Multimedia Interface) digitális csatlakozót kifejezetten a nagy felbontású televíziókhoz (HDTV) fejlesztették ki, mert egyetlen kábelen visz át tömörítetlen kép- és hangjelet. A VGA analóg, az USB és a FireWire pedig adatátviteli interfész."
   },
   {
     "id": "osz-2023-5",
@@ -3495,7 +3674,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A törésgátló (strain relief boot) rugalmas perselyként megakadályozza, hogy az RJ-45 dugóból kilépő UTP-kábel éles szögben megtörjön és sérüljenek az erek vagy a préskötés. Bár egyes kialakítások a rögzítőfület is védik, alapfeladata a kábelhajlítás korlátozása."
   },
   {
     "id": "osz-2023-6",
@@ -3514,7 +3694,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az érpárok közötti áthallást (crosstalk) a mérés helyétől függően közelvégi (NEXT, Near-End Crosstalk) vagy távolvégi áthallásnak (FEXT, Far-End Crosstalk) nevezzük. Az EMI és RFI külső forrású zavarok, az MRI pedig orvosi képalkotó eljárás."
   },
   {
     "id": "osz-2023-7",
@@ -3533,7 +3714,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A CR2032 alaplapi gombelem a kikapcsolt gépben is táplálja a valós idejű órát (RTC) és a BIOS beállításait megőrző CMOS-memóriát. A gyorsítótár (cache) és a DRAM csak működés közben kap tápot, a ROM pedig tápellátás nélkül is megőrzi tartalmát."
   },
   {
     "id": "osz-2023-8",
@@ -3552,7 +3734,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A piezo (piezoelektromos) elem tintasugaras nyomtatókban feszültség hatására hajolva löki ki a tintacseppeket a fúvókából. A lézernyomtató fényérzékeny dobegységgel, tonerrel és száraz festékporral dolgozik."
   },
   {
     "id": "osz-2023-9",
@@ -3571,7 +3754,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A Hyper-Threading (SMT) minden fizikai processzormagot 2 logikai szállá oszt, így 2 × 2 = 4 végrehajtási szál kezelhető párhuzamosan. Ezért az operációs rendszer 4 logikai processzort lát."
   },
   {
     "id": "osz-2023-10",
@@ -3590,7 +3774,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A rögzített, egyforma utasításhossz a RISC architektúra sajátossága, ami egyszerűsíti a dekódolást és gyorsítja a végrehajtást. A CISC összetett, változó hosszúságú utasításkészletet használ, ami kényelmesebb programozást és kevesebb lépést ad, de több tárat igényel."
   },
   {
     "id": "osz-2023-11",
@@ -3609,7 +3794,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az egymódusú (SMF) optikai szál vékony (~9 µm-es) üvegmagja és lézerfényforrása minimalizálja a szóródást, így jelerősítő nélkül akár 100 km is áthidalható. A 62,5 µm-es magátmérő, a LED és a műanyag szál a többmódusú (MMF) vagy POF megoldások jellemzői."
   },
   {
     "id": "osz-2023-12",
@@ -3628,7 +3814,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Indításkor a BIOS lefuttatja a POST (Power-On Self-Test) öntesztet, amellyel ellenőrzi a belső hardverkomponensek épségét, majd betölti az operációs rendszert. A hálózati kapcsolat a NIC, az átmeneti tárolás a RAM, a grafika a GPU feladata."
   },
   {
     "id": "osz-2023-13",
@@ -3647,7 +3834,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A felsoroltak közül kizárólag az UDP működik a szállítási rétegben (a másik klasszikus szállítási protokoll a TCP, amely itt nem szerepel). A HTTP és az FTP alkalmazási rétegbeli, az ICMP pedig internet rétegbeli protokoll."
   },
   {
     "id": "osz-2023-14",
@@ -3666,7 +3854,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A DHCP (Dynamic Host Configuration Protocol, UDP 67/68) automatikusan osztja ki a klienseknek az IP-címet, az alhálózati maszkot, az átjárót és a DNS-szervert. A DNS nevet old fel, az FTP fájlt visz át, az ICMP hibát és elérhetőséget jelez."
   },
   {
     "id": "osz-2023-15",
@@ -3686,7 +3875,8 @@
       0,
       1
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A PoE (Power over Ethernet) kis fogyasztású végponti hálózati eszközök, főként Wi-Fi hozzáférési pontok (AP), IP-telefonok és IP-kamerák Ethernet-kábelen át történő táplálására szolgál. A moduláris kapcsolók és routerek saját hálózati tápellátást igényelnek."
   },
   {
     "id": "osz-2023-16",
@@ -3706,7 +3896,8 @@
       0,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "Az STP (Shielded Twisted Pair) kábel fémárnyékolása a sodráson felül extra védelmet nyújt a külső elektromágneses (EMI) és rádiófrekvenciás (RFI) zavarok ellen. A fehérzaj alapvető termikus zaj, az MDF pedig egy fő elosztókeret, nem zavartípus."
   },
   {
     "id": "osz-2023-17",
@@ -3725,7 +3916,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A hagyományos telefonvonalakhoz és analóg modemekhez a keskenyebb, jellemzően 4 vagy 2 eres bekötésű RJ-11 (6P2C/6P4C) csatlakozót használják. Az RJ-45 Ethernethez, a BNC koaxhoz, az ST pedig optikai kábelhez való."
   },
   {
     "id": "osz-2023-18",
@@ -3745,7 +3937,8 @@
       0,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "Az ipconfig /all parancs Windows alatt részletesen kiírja a hálózati adapterek IP-beállításait, köztük az alhálózati maszkot és az alapértelmezett átjárót (emellett az állomásnevet és a MAC-címet is)."
   },
   {
     "id": "osz-2023-19",
@@ -3765,7 +3958,8 @@
       0,
       1
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A nyomtatószerver megosztja a nyomtatót a hálózati kliensekkel, és puffereli (spool) a beérkező feladatokat, amíg az eszköz szabaddá nem válik. Dokumentumok tartós másolását vagy kliens-illesztőprogramok automatikus frissítését alapból nem végzi."
   },
   {
     "id": "osz-2023-20",
@@ -3784,7 +3978,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az IMT-2020 (5G) szabvány elméleti letöltési csúcssebessége eléri a 20 Gbps-ot, jóval meghaladva a 4G/LTE (~1 Gbps) képességeit. A Z-Wave és a Zigbee kis fogyasztású, rövid távú IoT-protokollok néhány száz kbps sebességgel."
   },
   {
     "id": "osz-2023-1",
@@ -3803,7 +3998,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A 100BASE-T (IEEE 802.3u, 100BASE-TX) Fast Ethernet szabvány sodrott érpárú kábelen (legalább Cat5 UTP) legfeljebb 100 m távolságot enged meg két aktív eszköz között, a jelcsillapítás és az ütközéstartomány időkorlátja miatt."
   },
   {
     "id": "osz-2023-2_2",
@@ -3822,7 +4018,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A 802.11g (Wi-Fi 3) kizárólag a 2,4 GHz-es sávban működik, a 802.11ac (Wi-Fi 5) viszont csak az 5 GHz-es sávot használja, ezért nem kompatibilis vele. A 802.11ax (Wi-Fi 6) a 2,4 és 5 GHz-es sávot is támogatja."
   },
   {
     "id": "osz-2023-3_2",
@@ -3841,7 +4038,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A 12 bites bináris szám helyiértékeit összegezve: 100011100010₂ = 2¹¹ + 2⁷ + 2⁶ + 2⁵ + 2¹ = 2048 + 128 + 64 + 32 + 2 = 2274₁₀ (hexadecimálisan 8E2₁₆)."
   },
   {
     "id": "osz-2023-4_2",
@@ -3860,7 +4058,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az IS-IS egy autonóm rendszeren belüli, link-state alapú belső forgalomirányító protokoll (IGP). A BGP külső (EGP) protokoll, az ICMP hiba- és vezérlőüzeneteket küld, az „OSP” pedig elírás (a valós protokoll az OSPF)."
   },
   {
     "id": "osz-2023-5_2",
@@ -3879,7 +4078,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A /27-es maszk (255.255.255.224) a negyedik oktettben 32-es blokkméretet ad (256 - 224 = 32). A 107 a 96-127 blokkba esik (3 × 32 = 96), így a hálózati cím a 126.82.10.96, a .97 pedig már az első állomáscím."
   },
   {
     "id": "osz-2023-6_2",
@@ -3898,7 +4098,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A lehetőségek közül az AES (CCMP-vel) nyújtja a legerősebb titkosítást, ezt használja a WPA2 és a WPA3 is. A WEP és a TKIP elavult és törhető, a WPA2 pedig maga a biztonsági szabvány, nem önálló titkosító algoritmus."
   },
   {
     "id": "osz-2023-7_2",
@@ -3918,7 +4119,8 @@
       2,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A router a célhálózat alapján dönt a továbbításról, ezért a táblázat a célhálózat IP-címét és alhálózati maszkját, valamint a következő ugrás IP-címét (és a kimenő interfészt) tárolja. A forráscím és a bejövő interfész nem szerepel benne."
   },
   {
     "id": "osz-2023-8_2",
@@ -3937,7 +4139,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A négyrétegű TCP/IP modell hálózatelérési rétege az OSI modell alsó két rétegét, a fizikai (1.) és az adatkapcsolati (2.) réteget egyesíti. Az OSI felső három rétege az alkalmazási rétegbe olvad össze."
   },
   {
     "id": "osz-2023-9_2",
@@ -3956,7 +4159,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A szegmentálás az OSI 4., szállítási rétegének feladata: a TCP és az UDP az alkalmazástól kapott adatokat kisebb szegmensekre bontja, és szállítási fejléccel (pl. forrás- és célportszámmal) látja el."
   },
   {
     "id": "osz-2023-10_2",
@@ -3976,7 +4180,8 @@
       1,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "Cisco kapcsolón az alapértelmezett VLAN a VLAN 1 (nem VLAN 0), és egy másik VLAN törlésekor a portjai nem kerülnek vissza automatikusan, hanem inaktívvá válnak. A másik két állítás igaz: a VLAN 1 nem törölhető, és alapértelmezésben natív VLAN."
   },
   {
     "id": "osz-2023-11_2",
@@ -3996,7 +4201,8 @@
       0,
       1
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "Az osztály nélküli (classless) protokollok továbbítják az alhálózati maszkot a frissítésekben, így támogatják a VLSM-et és a CIDR-t; ilyen az EIGRP és az IS-IS. A RIPv1 és az IGRP elavult, osztályalapú protokollok."
   },
   {
     "id": "osz-2023-12_2",
@@ -4016,7 +4222,8 @@
       0,
       2
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A D osztályú IPv4 csoportos (multicast) címekhez nem tartozik alhálózati maszk (a 255.255.255.255 állomásmaszk), és nem mindenkinek, csak a csoporttagoknak szólnak. A 224.0.0.0-239.255.255.255 tartomány és a maszk hiánya igaz."
   },
   {
     "id": "osz-2023-13_2",
@@ -4035,7 +4242,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A Cisco IOS show ip route bejegyzéseinek sorrendje: típuskód, célhálózat/maszk, [AD/metrika], következő ugrás IP-címe, útvonal kora, és legvégén a kimenő interfész azonosítója (pl. GigabitEthernet0/0 vagy Serial0/0/0)."
   },
   {
     "id": "osz-2023-14_2",
@@ -4055,7 +4263,8 @@
       1,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A POP (POP3) az alkalmazási rétegben működik (TCP 110-es port), az ARP pedig az adatkapcsolati réteghez kapcsolódva old fel IPv4-címet MAC-címre. Az ICMP (IP 1) és az EIGRP (IP 88) hálózati rétegbeli protokollok."
   },
   {
     "id": "osz-2023-15_2",
@@ -4074,7 +4283,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Mind a TCP, mind az UDP kisebb egységekre (szegmensekre/datagramokra) bontja az alkalmazási rétegtől kapott adatokat, és portszámokkal jelöli a végpontokat. A megbízhatóság, a sorszámozás és a sorrendezés csak a TCP jellemzője."
   },
   {
     "id": "osz-2023-16_2",
@@ -4093,7 +4303,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az IP kapcsolatmentes, legjobb szándékú (best-effort) kézbesítést nyújtó hálózati rétegbeli protokoll, vagyis nem garantálja a célba érést, a hibamentességet vagy a sorrendiséget. Ezt felsőbb rétegek (pl. TCP) biztosítják."
   },
   {
     "id": "osz-2023-17_2",
@@ -4112,7 +4323,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az alapértelmezett útvonal (0.0.0.0/0, illetve ::/0) az utolsó menedék átjárója: minden olyan csomag erre illeszkedik, amelynek célja nem szerepel pontosabban a táblában. A lebegő útvonal kiesés esetére szolgáló tartalék."
   },
   {
     "id": "osz-2023-18_2",
@@ -4131,7 +4343,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A 255.255.254.0 maszk /23 prefixet jelent, így 32 - 23 = 9 állomásbit marad. A kiosztható címek száma 2⁹ - 2 = 512 - 2 = 510, mivel a hálózati (10.10.0.0) és a szórási cím (10.10.1.255) nem adható ki állomásoknak."
   },
   {
     "id": "osz-2023-19_2",
@@ -4150,7 +4363,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A MAC-címek csak a helyi szegmensben érvényesek. Távoli cél esetén az IP-fejlécben a távoli állomás címe marad, de a 2. rétegbeli keret cél MAC-címe a helyi hálózaton lévő alapértelmezett átjáró (router) interfészének címe lesz."
   },
   {
     "id": "osz-2023-20_2",
@@ -4169,7 +4383,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az OSI modell rétegeinek adategységei (PDU): a fizikai rétegben bit, az adatkapcsolati rétegben keret (frame), a hálózati rétegben csomag (packet), a szállítási rétegben szegmens (TCP) vagy datagram (UDP)."
   },
   {
     "id": "osz-2023-II/1",
@@ -4190,7 +4405,8 @@
       1,
       2
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A sorosan kötött előtétellenálláson feszültség esik, ezért feszültségcsökkentésre (kisebb feszültségű fogyasztó táplálására) és feszültségmérő méréshatár-kiterjesztésére használják. Árammérőnél párhuzamos söntellenállás kell."
   },
   {
     "id": "osz-2023-II/2",
@@ -4211,7 +4427,8 @@
       0,
       2
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A váltakozó áram effektív értéke a négyzetes középérték (RMS), vagyis az az egyenáramú érték, amely ugyanazon ellenálláson azonos idő alatt ugyanannyi hőt fejleszt. A szállított töltésmennyiség a középértékhez kapcsolódik."
   },
   {
     "id": "osz-2023-II/3",
@@ -4230,7 +4447,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Kétutasan egyenirányított szinuszjel számtani középértéke U_k = (2 / π)·U_max. Behelyettesítve: U_k = (2 / 3,1416)·10 V ≈ 6,37 V ≈ 6,4 V (egyutasnál U_max / π ≈ 3,2 V lenne)."
   },
   {
     "id": "osz-2023-II/5",
@@ -4249,7 +4467,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Soros RL kör határfrekvenciája f_h = R / (2·π·L) = 3140 Ω / (2·3,1416·0,002 H) ≈ 249 873 Hz ≈ 250 kHz. A hivatalos kulcsban szereplő 250 Hz ezerszeres elírás (250 Hz csak R = 3,14 Ω vagy L = 2 H esetén adódna)."
   },
   {
     "id": "osz-2023-II/6",
@@ -4268,7 +4487,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Rezonanciafrekvencián (f₀ = 1 / (2·π·√(L·C))) az induktív és kapacitív reaktancia nagysága megegyezik (X_L = X_C), ellentétes fázisuk miatt kioltják egymást, így eredő reaktáns hatásuk nulla."
   },
   {
     "id": "osz-2023-II/7",
@@ -4289,7 +4509,8 @@
       1,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A váltakozó áramú impedancia komplex mennyiség (Z = |Z|·e^(jφ)), amelyet poláris alakban a nagysága (abszolút értéke, ohmban) és a fázisszöge (fokban vagy radiánban) ír le."
   },
   {
     "id": "osz-2023-II/8",
@@ -4310,7 +4531,8 @@
       0,
       1
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "Egy tekercs induktivitása L = μ₀·μᵣ·N²·A / l, így a vasmag permeabilitásától, a menetszám négyzetétől és a geometriától függ. A dielektromos állandó a kondenzátort jellemzi, a feszültség pedig nem befolyásolja L értékét."
   },
   {
     "id": "osz-2023-III/1",
@@ -4329,7 +4551,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A kapacitív reaktancia X_C = 1 / (2·π·f·C) = 1 / (2·3,1416·50·3,2·10⁻⁶) ≈ 995 Ω ≈ 1 kΩ. A 1,4 kΩ a soros kör teljes impedanciája (|Z| = √(R² + X_C²) ≈ 1,41 kΩ), nem a reaktancia."
   },
   {
     "id": "osz-2023-1_2",
@@ -4348,7 +4571,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A fa (hierarchikus) topológia egyszerű, olcsó és jól vezérelhető, viszont hurokmentes kialakítása miatt nincs benne alternatív útvonal. Emiatt a tartalékolás (redundancia) lehetősége erősen korlátozott, ami a struktúra fő hátránya."
   },
   {
     "id": "osz-2023-2_3",
@@ -4367,7 +4591,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az overlay (átfedő) hálózat egy már meglévő hálózat mellett vagy fölött párhuzamosan kialakított rendszer. Segítségével új technológia vagy szolgáltatás vezethető be a régi infrastruktúra teljes cseréje nélkül."
   },
   {
     "id": "osz-2023-3_3",
@@ -4387,7 +4612,8 @@
       1,
       2
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A hierarchikus távközlési hálózat gerinchálózata a nagy kapacitású primer és szekunder hálózati síkokat foglalja magában. A helyi központok és az access (hozzáférési) sík az előfizetők felé eső alsóbb szintekhez tartoznak."
   },
   {
     "id": "osz-2023-4_3",
@@ -4406,7 +4632,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A HFC (Hybrid Fiber-Coaxial) hálózat a gerinc- és elosztószakaszon optikai szálat, az előfizetői szakaszon pedig koaxiális rézkábelt használ. Ezért hibrid optikai-elektromos (jellemzően kábeltévés/DOCSIS) hálózatnak nevezzük."
   },
   {
     "id": "osz-2023-5_3",
@@ -4426,7 +4653,8 @@
       0,
       2
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A GPON egyszálas, hullámhossz-osztású (1490 nm le, 1310 nm fel, videóhoz 1550 nm) működése miatt illeszthető meglévő kábeltévés optikai hálózatra, és a kevesebb szál miatt gyorsabb kiépítést tesz lehetővé."
   },
   {
     "id": "osz-2023-6_3",
@@ -4445,7 +4673,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az ITU-T G.651 grádiens törésmutatójú multimódusú szál (MM-GI), amelynek nagy módusdiszperziója és csillapítása korlátozza a hatótávot. A G.652, G.653 és G.654 mind nagytávolságú egymódusú szálak."
   },
   {
     "id": "osz-2023-7_3",
@@ -4464,7 +4693,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Multimódusú szálakban a különböző módusok eltérő úthosszon és eltérő terjedési idővel haladnak, ezért a módusdiszperzió nagyságrendekkel nagyobb jelkiszélesedést okoz (akár ns/km), mint a kromatikus vagy a polarizációs módus diszperzió."
   },
   {
     "id": "osz-2023-8_3",
@@ -4483,7 +4713,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A standard egymódusú (G.652) optikai szál csillapítása 1300/1310 nm-en kb. 0,35–0,36 dB/km. A 0,24 dB/km a 1550 nm-es tartományra, az 1,2–2,5 dB/km pedig inkább rövidebb hullámhosszokra (pl. 850 nm) jellemző."
   },
   {
     "id": "osz-2023-9_3",
@@ -4502,7 +4733,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A „8”-as önhordó légkábel keresztmetszete nyolcas alakú, mivel egy közös műanyag köpeny fogja össze a felső acél tartósodronyt és az alatta futó optikai vagy réz kábelmagot."
   },
   {
     "id": "osz-2023-10_3",
@@ -4522,7 +4754,8 @@
       1,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A multimódusú szálban a nagyobb magátmérő miatt több módus terjed, ami módusdiszperziót okoz és rövid szakaszokra (LAN) korlátozza az alkalmazását. Tipikusan a 850 nm-es első optikai ablakban használják (emellett 1300 nm is előfordul)."
   },
   {
     "id": "osz-2023-11_3",
@@ -4543,7 +4776,8 @@
       0,
       2
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A numerikus apertúra az optikai szál fénybefogadó képességét jellemzi: NA = sin(θ_max) = √(n₁² − n₂²). A θ_max a maximális belépési (akceptancia) félkúpszög, amely alatt a fény teljes visszaverődéssel a magban marad, így mindkét megfogalmazás ugyanazt jelenti."
   },
   {
     "id": "osz-2023-12_3",
@@ -4562,7 +4796,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A behúzó (alépítményi) kábel nem rendelkezik külső tartósodronnyal vagy páncélvédelemmel, ezért védőcsőben (alépítményben) kell elhelyezni. A „8”-as és az OPGW légkábel, a páncélos kábel pedig közvetlenül földbe fektethető."
   },
   {
     "id": "osz-2023-13_3",
@@ -4581,7 +4816,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az S/FTP kábel külső fonott árnyékolást (S) és érpáronkénti fémfólia-árnyékolást (F) is tartalmaz a jobb zavarvédelemért. Az UTP teljesen árnyékolatlan, az FTP és az F-UTP csak fóliaárnyékolással készül."
   },
   {
     "id": "osz-2023-14_3",
@@ -4600,7 +4836,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A Jokari kés a kábelek külső műanyag köpenyének körkörös és hosszanti felmetszésére, eltávolítására szolgáló szerszám. Állítható pengehossza megvédi a belső ereket vagy optikai pászmákat a sérüléstől."
   },
   {
     "id": "osz-2023-15_3",
@@ -4620,7 +4857,8 @@
       0,
       2
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A hőlégfúvót a hőre zsugorodó kötési és hegesztésvédő hüvelyek rázsugorítására, valamint a feltekert, merev optikai pászmák óvatos melegítésére és kiegyenesítésére használják a szerelés során."
   },
   {
     "id": "osz-2023-16_3",
@@ -4639,7 +4877,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az OTDR előtét szál (launch fiber) a műszer saját csatlakozójának holtzónáján kívülre viszi a mért szakasz kezdetét, és lecsengeti a csatoláskor gerjedő, köpenyben terjedő zavaró módusokat, hogy ne torzítsák a mérést."
   },
   {
     "id": "osz-2023-17_3",
@@ -4658,7 +4897,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az OTDR a Rayleigh-visszaszórásból és Fresnel-reflexióból szakasz- és kötéscsillapítást, reflexiót és hibahelyet mér. A diszperzió (CD, PMD) meghatározására nem alkalmas, ahhoz külön diszperziómérő műszer szükséges."
   },
   {
     "id": "osz-2023-18_3",
@@ -4677,7 +4917,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Ideális, egyenlő arányú 1:4 optikai osztásnál minden kimenetre a bemenő teljesítmény negyede jut. Az osztási csillapítás a = 10·log₁₀(4) ≈ 6,02 dB ≈ 6 dB (két 1:2-es, egyenként 3 dB-es osztóval egyenértékű)."
   },
   {
     "id": "osz-2023-19_3",
@@ -4696,7 +4937,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A GRIN (GRadient INdex) lencse törésmutatója a sugár irányában folyamatosan változik a középponttól a széléig. Ennek köszönhetően sík végfelületek mellett is képes a fénysugarak fókuszálására és kollimálására."
   },
   {
     "id": "osz-2023-20_3",
@@ -4715,7 +4957,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A csupaszított, majd ívhegesztéssel egyesített optikai szál törékeny kötési pontjára merevítőtüskés zsugorhüvelyt húznak és rámelegítenek. Ez állítja helyre a primer védelmet és a mechanikai szilárdságot."
   },
   {
     "id": "osz-2022-2",
@@ -4734,7 +4977,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az UVEPROM (UV-törölhető EPROM) kvarcablakkal rendelkezik, és ultraibolya fénnyel törölve elektronikusan újraprogramozható. Ezzel szemben az EEPROM elektromos jellel törölhető, a PROM pedig csak egyszer írható."
   },
   {
     "id": "osz-2022-3",
@@ -4753,7 +4997,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A processzor (CPU) tartalmazza az ALU-t (aritmetikai-logikai egység), amely az összes számítási és logikai műveletet végrehajtja. A RAM, a ROM és a merevlemez kizárólag adatok és programok tárolására szolgálnak."
   },
   {
     "id": "osz-2022-4",
@@ -4772,7 +5017,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A hot-swappable (üzem közben cserélhető) meghajtók futó rendszer mellett, leállítás és áramtalanítás nélkül csatlakoztathatók vagy cserélhetők ki. Ez főként szervereknél és RAID-tömböknél csökkenti a kiesési időt."
   },
   {
     "id": "osz-2022-5",
@@ -4792,7 +5038,8 @@
       0,
       1
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A 802.11b a 2,4 GHz-es sávban legfeljebb 11 Mbps sebességet tud, míg a 802.11a az 5 GHz-es sávot használja (max. 54 Mbps). A 802.11n akár 600 Mbps-re is képes, a WEP pedig gyenge, statikus kulcsot alkalmaz."
   },
   {
     "id": "osz-2022-7",
@@ -4811,7 +5058,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A forgalomirányító (router) az OSI 3., hálózati rétegében működik, és az útválasztó táblája segítségével a cél IP-cím alapján dönt a továbbításról. A kapcsoló MAC-címeket vizsgál, a hub és a jelismétlő csak fizikai jeleket továbbít."
   },
   {
     "id": "osz-2022-8",
@@ -4830,7 +5078,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A klasszikus MBR (Master Boot Record) partíciós tábla 64 bájtos területe legfeljebb 4 darab 16 bájtos bejegyzést tárol, így maximum 4 elsődleges partíció (vagy 3 elsődleges és 1 kiterjesztett) hozható létre. A modernebb GPT alapértelmezetten 128-at enged."
   },
   {
     "id": "osz-2022-9",
@@ -4849,7 +5098,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A MAN (Metropolitan Area Network) városi vagy kampuszméretű területet fed le, jellemzően nagy sebességű optikai gerinccel egy szervezet kezelésében. A PAN személyes, a LAN helyi (épület), a WAN pedig országos vagy globális kiterjedésű."
   },
   {
     "id": "osz-2022-11",
@@ -4869,7 +5119,8 @@
       1,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A TCP/IP szállítási rétegében a megbízható TCP és a gyors, kapcsolat nélküli UDP működik, amelyek portszámokkal azonosítják az alkalmazásokat. Az ICMP az Internet réteghez, a DNS pedig az alkalmazási réteghez tartozik."
   },
   {
     "id": "osz-2022-12",
@@ -4888,7 +5139,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A tűzfal előre megadott szabályok alapján engedélyezi vagy tiltja a hálózati csomagokat, így a jogosulatlan forgalom ellen véd. A vírusirtó és az antimalware a kártékony fájlok és programok észlelésére szolgál."
   },
   {
     "id": "osz-2022-15",
@@ -4907,7 +5159,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A négyszintű TCP/IP modell felülről lefelé az alkalmazási, szállítási, internet és hálózatelérési rétegekből áll. A hálózati, adatkapcsolati, fizikai és megjelenítési nevek a hétszintű OSI modellhez tartoznak."
   },
   {
     "id": "osz-2022-17",
@@ -4927,7 +5180,8 @@
       0,
       1
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "Az operációs rendszer a hardveres erőforrások elosztását és elérését, valamint az alkalmazások indítását, futtatását és ütemezését koordinálja. A kód fordítása fordítóprogram, a folyamatábra-készítés pedig felhasználói szoftver feladata."
   },
   {
     "id": "osz-2022-18",
@@ -4947,7 +5201,8 @@
       0,
       2
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "Az IMAP (TCP 143/993) és a POP3 (TCP 110/995) szolgálnak a beérkezett levelek lekérésére és olvasására a levelezőszerverről. Az SMTP (TCP 25/587) levelek küldésére, az SNMP (UDP 161/162) pedig hálózati eszközök felügyeletére való."
   },
   {
     "id": "osz-2022-19",
@@ -4966,7 +5221,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A DoS (Denial of Service) támadás egyetlen forrásgépből árasztja el kérésekkel a célszervert, hogy kimerítse erőforrásait és elérhetetlenné tegye. Több elosztott gép (botnet) használata esetén már DDoS-támadásról beszélünk."
   },
   {
     "id": "osz-2022-20",
@@ -4986,7 +5242,8 @@
       2,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A spam kéretlen tömeges e-mail, amely gyakran tartalmaz reklámot, adathalász vagy fertőzött oldalra mutató hivatkozást, illetve kártékony mellékletet. A fájlok törlése és a felhasználó nélküli önálló terjedés a vírusok és férgek jellemzője."
   },
   {
     "id": "osz-2022-1",
@@ -5005,7 +5262,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az intranet egy szervezet belső, zárt hálózata, amelyhez csak a jogosult dolgozók vagy tagok férhetnek hozzá. Az extranet külső partnerek számára is megnyit bizonyos részeket, a konvergens hálózat pedig többféle forgalmat egyesít."
   },
   {
     "id": "osz-2022-2_2",
@@ -5024,7 +5282,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az ITU-T (Nemzetközi Távközlési Egyesület szabványosítási szektora) dolgozta ki a VoIP egyik alapvető szabványcsaládját, a H.323-at és a kapcsolódó G.7xx audiokodekeket. Az IEEE a LAN/WLAN szabványokért, az IANA a címkiosztásért felel."
   },
   {
     "id": "osz-2022-3_2",
@@ -5043,7 +5302,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Fizikai címnek a 48 bites MAC-címet nevezzük, és azonos IP-alhálózaton belüli küldéskor az adatkapcsolati keret fejlécébe a célállomás ARP-vel feloldott MAC-címe kerül. A forrás- és cél-IP logikai címek."
   },
   {
     "id": "osz-2022-4_2",
@@ -5063,7 +5323,8 @@
       1,
       2
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A valós idejű hang- és videotovábbítás (VoIP, IPTV) a kis késleltetés érdekében a kapcsolatmentes UDP-t használja, mivel a késve újraküldött csomag már értéktelen. Az FTP és a POP3 adatvesztésre érzékenyek, ezért TCP-re épülnek."
   },
   {
     "id": "osz-2022-6",
@@ -5082,7 +5343,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az adatok szegmentálása és a fogadó oldali újraösszerakása az OSI 4., szállítási (Transport) rétegében történik, ahol a TCP szegmensekre bontja a folyamot. A hálózati réteg csomagokat, a fizikai biteket kezel."
   },
   {
     "id": "osz-2022-8_2",
@@ -5101,7 +5363,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Hexadecimálisból binárisba minden számjegy külön 4 bitet ad: B₁₆ = 11₁₀ = 1011₂, A₁₆ = 10₁₀ = 1010₂. Összefűzve ezek a BA₁₆ = 10111010₂ értéket adják."
   },
   {
     "id": "osz-2022-9_2",
@@ -5120,7 +5383,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Egy /27 hálózatnak 32 - 27 = 5 host bitje (32 címe) van. 6 használható állomáshoz 3 host bit kell (2³ - 2 = 6), ami /29 maszkot ad; a kölcsönzött 29 - 27 = 2 bitből pedig 2² = 4 egyforma alhálózat hozható létre."
   },
   {
     "id": "osz-2022-10",
@@ -5140,7 +5404,8 @@
       0,
       2
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "Az A osztályú IPv4-címeknél (1–126 első oktett) a 8 bites hálózati részt 24 bit állomásrész követi, így alapértelmezett maszkjuk 255.0.0.0 (/8). A másik két állítás a C osztályra (255.255.255.0) igaz."
   },
   {
     "id": "osz-2022-11_2",
@@ -5159,7 +5424,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A /28 maszk 32−28 = 4 állomásbitet hagy, a blokkméret 2⁴ = 16 (maszk: 255.255.255.240). A 172.16.1.16/28 alhálózat tartománya 16–31: a .16 a hálózati, a .17–.30 a kiosztható, a .31 (csupa 1-es állomásbit) a szórási cím."
   },
   {
     "id": "osz-2022-13",
@@ -5178,7 +5444,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Windowsban az ipconfig /all parancs kilistázza a hálózati adapterek részletes beállításait: IP-cím, alhálózati maszk, átjáró, DNS, DHCP és MAC-cím. A ping elérhetőséget, a tracert útvonalat, az nslookup névfeloldást ellenőriz."
   },
   {
     "id": "osz-2022-14",
@@ -5198,7 +5465,8 @@
       0,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A Power over Ethernet (PoE, IEEE 802.3af/at/bt) az Ethernet adatkábelen egyenáramú tápellátást is küld, így külön tápegység nélkül lát el AP-ket vagy IP-kamerákat. A csomagok IP alapú irányítása a router feladata, a kapcsoló pedig szegmentálja az ütközési tartományt."
   },
   {
     "id": "osz-2022-15_2",
@@ -5217,7 +5485,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "60 állomáshoz 6 host bit kell, mert 2⁶ - 2 = 62 használható IP-cím (a hálózati és szórási cím levonva). Így a hálózati rész 32 - 6 = 26 bit (/26), amelynek maszkja 255.255.255.192; a .128 (126 cím) feleslegesen nagy lenne."
   },
   {
     "id": "osz-2022-17_2",
@@ -5237,7 +5506,8 @@
       0,
       2
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "Statikus routingnál a rendszergazda kézzel adja meg az útvonalakat, így nincs útvonalhirdetés (nagyobb biztonság), sem folyamatos számítási igény (alacsonyabb CPU-terhelés). A sávszélesség-igényes adatbáziscsere és az automatikus alkalmazkodás a dinamikus protokollok jellemzője."
   },
   {
     "id": "osz-2022-19_2",
@@ -5257,7 +5527,8 @@
       0,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A dinamikus NAT több privát IP-címet fordít egy kisebb nyilvános címkészletre, amivel IPv4-címeket takarít meg és elrejti a belső topológiát. Hátránya épp a fordítási többletterhelés és a nehezebb hibaelhárítás."
   },
   {
     "id": "osz-2022-2.1",
@@ -5276,7 +5547,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Szinuszos jel csúcsértéke (amplitúdója) Umax = Ueff·√2. A 230 V effektív hálózati feszültségre ez 230 · √2 ≈ 325,3 V (√2 ≈ 1,414-gyel számolva 325,2 V)."
   },
   {
     "id": "osz-2022-2.2",
@@ -5295,7 +5567,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Egyutas egyenirányításnál csak a pozitív félperiódus jelenik meg, így a középérték Uk = Umax/π = (230·√2)/π ≈ 103,5 V."
   },
   {
     "id": "osz-2022-2.3",
@@ -5314,7 +5587,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Kétutas egyenirányításnál mindkét félperiódus pozitív lesz, ezért a középérték az egyutas kétszerese: Uk = 2·Umax/π = 2·230·√2/π ≈ 207,1 V ≈ 207 V."
   },
   {
     "id": "osz-2022-2.4",
@@ -5333,7 +5607,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Ohmos terhelésen a hatásos teljesítmény az effektív feszültségből adódik: P = Ueff²/R = 230² / 4000 = 52 900 / 4000 = 13,225 W ≈ 13,2 W."
   },
   {
     "id": "osz-2022-3.1",
@@ -5352,7 +5627,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A kondenzátor reaktanciája csak C-től és f-től függ (R és U nem kell hozzá): XC = 1/(2πfC) = 1 / (2π · 50 · 20·10⁻⁶) ≈ 159,2 Ω, kerekítve 159 Ω."
   },
   {
     "id": "osz-2022-1_2",
@@ -5371,7 +5647,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A duplex összeköttetés kétirányú adatforgalmat jelent: half-duplex esetén felváltva, full-duplex esetén egyidejűleg zajlik az adás és a vétel (szemben az egyirányú simplexszel). Ez nem igényel feltétlenül két külön kábelt."
   },
   {
     "id": "osz-2022-2_3",
@@ -5390,7 +5667,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Bipoláris jelnek nevezzük azt a jelet, amely pozitív és negatív irányú polaritással is rendelkezik a nulla szinthez képest. Az unipoláris jel ezzel szemben csak egyetlen polaritást (pl. 0 és +U szintet) használ."
   },
   {
     "id": "osz-2022-3_3",
@@ -5411,7 +5689,8 @@
       2,
       4
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A szövevényes (mesh) topológiában a csomópontok között több független útvonal áll rendelkezésre, ezért redundáns és tartalékolási megoldást kínál. Hátránya a nagy kábeligény, a magasabb költség és a bonyolultabb vezérlés."
   },
   {
     "id": "osz-2022-4_3",
@@ -5430,7 +5709,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A tandemközpont átjátszó (tranzit) funkciót lát el: nem közvetlenül az előfizetőket szolgálja ki, hanem központok között kapcsolja át a forgalmat, kiterjesztve a primer központ hatókörét és kapacitását."
   },
   {
     "id": "osz-2022-5_2",
@@ -5449,7 +5729,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A nagyelosztó (NE) az előfizetői hálózatban a nagy érszámú törzskábelek és az elosztó hálózat kábelei között teremt kapcsolatot. A központ oldali elosztási és rendezési pont neve főelosztó."
   },
   {
     "id": "osz-2022-6_2",
@@ -5468,7 +5749,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A koszorús (réteges sodratú) távközlési kábel onnan kapta a nevét, hogy a kábel érnégyesei koncentrikus rétegekben, koszorúszerűen helyezkednek el a központi mag körül."
   },
   {
     "id": "osz-2022-7_2",
@@ -5489,7 +5771,8 @@
       3,
       4
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "Az ISO/IEC 11801 jelölésben az S a fonott árnyékolást, az F (vagy P) pedig a fémfólia-árnyékolást jelöli. Az S/FTP és az S-STP egyaránt tartalmaz fonott árnyékolást és fémfóliát is, míg az F-UTP és az FTP csak fóliás."
   },
   {
     "id": "osz-2022-8_3",
@@ -5508,7 +5791,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A monomódusú (SMF) szál kis magátmérője (kb. 8–10 μm) miatt egyetlen alapmódus terjed benne a mag tengelyével párhuzamosan, így nincs módusdiszperzió. A teljes visszaverődéshez a mag törésmutatója nagyobb a héjénál, és nagy távolságra is alkalmas."
   },
   {
     "id": "osz-2022-9_3",
@@ -5527,7 +5811,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A fény terjedési sebessége törésmutatójú közegben v = c / n. Behelyettesítve: v = 300 000 km/s / 1,5 = 200 000 km/s (azaz 2·10⁸ m/s)."
   },
   {
     "id": "osz-2022-11_3",
@@ -5546,7 +5831,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A standard egymódusú kvarcüveg optikai szál fajlagos csillapítása a második optikai ablakban (1300–1310 nm) jellemzően 0,35–0,36 dB/km. A 0,24 dB/km körüli érték már a 1550 nm-es harmadik ablakra jellemző."
   },
   {
     "id": "osz-2022-12_2",
@@ -5567,7 +5853,8 @@
       0,
       2
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "Földben vezetett hálózatnál az akna és a betonszekrény megszakító létesítmény, mert lehetővé teszi a kábelek kötését, leágaztatását és karbantartását. A KPE cső, a béléscső és a kaloda folytonos védő- vagy vezetőszerkezetek."
   },
   {
     "id": "osz-2022-13_2",
@@ -5588,7 +5875,8 @@
       1,
       4
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "Nyomvonalas munkaárok ásásakor laza talajban dúcolással kell megelőzni a beomlást, és az árok víztelenítéséről is gondoskodni kell. Kézi ásás is megengedett, az aljzatot pedig általában homokágyazattal, nem betonozással készítik elő."
   },
   {
     "id": "osz-2022-14_2",
@@ -5608,7 +5896,8 @@
       2,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A kész védőcsöves alépítménybe a kábelt behúzószál és csörlő segítségével húzzák be, optikai kábeleknél pedig gyakran sűrített levegős befúvást alkalmaznak. A csöveket üresen fektetik le, és nagy súrlódás miatt kézzel nem tolhatók át."
   },
   {
     "id": "osz-2022-15_3",
@@ -5627,7 +5916,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Ha a nyomvonal irányt tör (szögoszlop), a légkábelek két irányból ható húzóereje nem egyenlíti ki egymást, így oldalirányú eredő erő lép fel. Ezt a terhelést támasztékkal (pl. dúc vagy horgony) kell felvenni."
   },
   {
     "id": "osz-2022-16",
@@ -5646,7 +5936,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A 73,2 Ω/km valójában a 0,8 mm-es rézér szabványos hurokellenállás-határértéke (R = 2·ρ·l/(d²π/4) ≈ 70,8 Ω/km). 0,6 mm-es átmérőnél a számított érték ≈ 125,9 Ω/km, így a valódi szabványos maximum 130 Ω/km (a hivatalos kulcs itt téves)."
   },
   {
     "id": "osz-2022-17_3",
@@ -5665,7 +5956,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A reflexiós csillapítás (return loss) megmutatja, hogy a visszavert jel szintje hány dB-lel kisebb a haladó jelhez képest: RL = 10·log₁₀(P_haladó / P_reflektált). Minél nagyobb az érték, annál jobb az impedancia- vagy optikai illesztés."
   },
   {
     "id": "osz-2022-18_2",
@@ -5685,7 +5977,8 @@
       2,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "Üzemelő szakaszon a hasznos forgalom zavarása nélkül nem adható tetszőleges PRBS mérőjel, ezért vagy az aktív adatfolyam ismert mintáit (pl. szinkronszót) vizsgálják, vagy a tartalék vonalon végeznek PRBS-alapú hibaarány-mérést."
   },
   {
     "id": "osz-2022-19_3",
@@ -5704,7 +5997,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az ITU-T G.821 ajánlás szerint a súlyosan hibás másodperc (SES) határértéke BER ≥ 10⁻³. Nem súlyos hiba esetén tehát a megengedett bithibaarány 10⁻³ alatt marad (< 10⁻³)."
   },
   {
     "id": "osz-2020-2",
@@ -5723,7 +6017,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A nyomtatók a kivonó (szubtraktív) CMYK színrendszert (cián, bíbor, sárga, fekete) használják, mert a papíron a festékrétegek fényt nyelnek el. A monitorok ezzel szemben az összeadó RGB (vörös, zöld, kék) modellt alkalmazzák."
   },
   {
     "id": "osz-2020-3",
@@ -5743,7 +6038,8 @@
       0,
       2
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A számítógépházhoz az alaplap (pl. ATX, microATX, Mini-ITX) és a tápegység (pl. ATX, SFX) formai tényezőjének kell illeszkednie a csavarhelyek, méretek és csatlakozók miatt. A billentyűzet és a hálózati kártya nem ház-formafaktorhoz kötött."
   },
   {
     "id": "osz-2020-4",
@@ -5762,7 +6058,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A KVM (Keyboard, Video, Mouse) kapcsolóval több számítógép között osztható meg egyetlen monitor, billentyűzet és egér, gombnyomásra váltva. Az USB hub csak USB-portokat bővít, videójelet önmagában nem kapcsol."
   },
   {
     "id": "osz-2020-5",
@@ -5781,7 +6078,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A szünetmentes tápegység (UPS) beépített akkumulátorral tartja üzemben a gépet áramszünetkor, és simítja a feszültségingadozásokat. A túlfeszültség-védő csak a kiugró túlfeszültséget fogja fel, áramkimaradáskor kikapcsol."
   },
   {
     "id": "osz-2020-6",
@@ -5801,7 +6099,8 @@
       1,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A merevlemez (HDD) forgó mágnesezhető korongokon, a szalagos tároló pedig mágnesszalagon rögzíti az adatokat. Ezzel szemben az SSD félvezető flash memóriával, a CD pedig optikai (lézeres) elven működik."
   },
   {
     "id": "osz-2020-7",
@@ -5820,7 +6119,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "MBR particionálásnál a BIOS az aktívként megjelölt elsődleges partícióról olvassa be a rendszerindító betöltőt (boot manager). A kiterjesztett és logikai partíciók, illetve a RAID önmagukban nem jelölik az indítópartíciót."
   },
   {
     "id": "osz-2020-8",
@@ -5839,7 +6139,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A hub fizikai rétegbeli ismétlőként működik: a bejövő jelet felerősítve továbbítja az összes többi portra anélkül, hogy szétválasztaná a hálózati szegmenseket. A kapcsoló és a forgalomirányító már szűr és szegmentál."
   },
   {
     "id": "osz-2020-9",
@@ -5858,7 +6159,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A 169.254.0.0/16 tartományú címet (APIPA, RFC 3927) az operációs rendszer automatikusan rendeli hozzá, ha a gép nem éri el a DHCP-kiszolgálót. Ez helyi kapcsolatnál működhet, de átjáró híján nincs internet."
   },
   {
     "id": "osz-2020-10",
@@ -5877,7 +6179,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az Ethernet helyi hálózati szabványait az IEEE adja ki az IEEE 802.3 szabványcsaládban. Az EIA/TIA kábelezési szabványokkal, az ANSI nemzeti szabványokkal, az IANA pedig IP-címek és portok kiosztásával foglalkozik."
   },
   {
     "id": "osz-2020-11",
@@ -5897,7 +6200,8 @@
       1,
       2
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "Az OSI 4. (szállítási) rétegének két alapprotokollja a kapcsolat-orientált, megbízható TCP és a kapcsolat nélküli, gyors UDP. A HTTPS az alkalmazási rétegben, az ICMP pedig a hálózati rétegben működik."
   },
   {
     "id": "osz-2020-12",
@@ -5916,7 +6220,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A Bluetooth teljesítményosztályai közül a Class 3 (max. 1 mW adóteljesítmény) hatótávolsága körülbelül 1 méter. Összehasonlításképp a Class 2 (2,5 mW) nagyjából 10 m, a Class 1 (100 mW) pedig 100 m hatótávot ad."
   },
   {
     "id": "osz-2020-13",
@@ -5936,7 +6241,8 @@
       1,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "Hagyományos laptopokban a beépített Wi-Fi modulok Mini-PCIe foglalaton csatlakoznak az alaplapra, bővítésre pedig gyakran ExpressCard kártyát használtak. A hagyományos PCI asztali gépekbe való, az USB pedig külső szabvány."
   },
   {
     "id": "osz-2020-14",
@@ -5956,7 +6262,8 @@
       1,
       2
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A kapacitív kijelző vezető réteggel (pl. ITO) bevont üveglapból áll, és az ujj érintésekor megváltozó elektromos kapacitást érzékeli. A rétegek mechanikus összeérintése a rezisztív kijelzők működési elve."
   },
   {
     "id": "osz-2020-15",
@@ -5975,7 +6282,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A párosítás (pairing) során a két Bluetooth eszköz kölcsönösen azonosítja egymást, titkosítási kulcsokat cserél és megbízható kapcsolatot hoz létre. A szinkronizálás már a meglévő kapcsolaton történő adatösszehangolást jelenti."
   },
   {
     "id": "osz-2020-16",
@@ -5994,7 +6302,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A lézernyomtató elektrostatikus elven viszi fel a finom festékport (tonert) a fényhengerre majd a papírra, és hővel beégeti. A tintasugaras és a gőzbuborékos folyékony tintát, a mátrix festékszalagot használ."
   },
   {
     "id": "osz-2020-17",
@@ -6013,7 +6322,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az átmágnesezés (degaussing) erős mágneses térrel végleg megsemmisíti a mágneses lemeztányéron tárolt biteket. A sima formázás, a töredezettségmentesítés és az OS újratelepítése nem törli visszaállíthatatlanul az adatokat."
   },
   {
     "id": "osz-2020-18",
@@ -6032,7 +6342,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A reklámprogram (adware) kéretlen hirdetéseket és felugró ablakokat jelenít meg a képernyőn. A kémprogram titokban adatokat gyűjt, a trójai hasznos programnak álcázza magát, a lopakodó vírus pedig rejtőzködik."
   },
   {
     "id": "osz-2020-19",
@@ -6051,7 +6362,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az adathalászat (phishing) megtévesztő, megbízható feladónak tűnő üzenettel csalja a felhasználót hamis oldalra jelszavak vagy banki adatok megszerzésére. A féreg önállóan terjed, az adware reklámokat jelenít meg."
   },
   {
     "id": "osz-2020-20",
@@ -6070,7 +6382,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A személyes (szoftveres) tűzfal szabályok alapján szűri a gép ki- és bejövő hálózati forgalmát portok, protokollok vagy alkalmazások szerint. A vírusirtás külön feladat, a sávszélességet pedig nem növeli."
   },
   {
     "id": "osz-2020-1",
@@ -6089,7 +6402,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A wiki (pl. Wikipédia) olyan együttműködésen alapuló webes tudásbázis, amelynek tartalmát a felhasználók közössége böngészőből közösen szerkesztheti és ellenőrizheti. A személyes napló a blog, a hangalapú sorozat a podcast."
   },
   {
     "id": "osz-2020-2_2",
@@ -6108,7 +6422,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A visszahurkolási (loopback) cím (IPv4-ben a 127.0.0.0/8 tartomány, leggyakrabban 127.0.0.1; IPv6-ban ::1) saját magához irányítja vissza a csomagot a hálózati kártya érintése nélkül, így a helyi TCP/IP verem tesztelésére szolgál."
   },
   {
     "id": "osz-2020-3_2",
@@ -6127,7 +6442,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A TCP/IP modell hálózatelérési rétege (az OSI 1. és 2. rétege) a csomagból keretet képez, ezért keretfejlécet és keretzáró részt (pl. FCS) ad a PDU-hoz. Az IP-fejléc és a cél IP-cím a hálózati, a TCP-fejléc a szállítási rétegben kerül rá."
   },
   {
     "id": "osz-2020-4_2",
@@ -6146,7 +6462,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az OSI hét rétegű referenciamodellt a Nemzetközi Szabványügyi Szervezet (ISO) dolgozta ki 1984-ben (ISO/IEC 7498). Az ISOC az internetes szabványokat, a TIA és az EIA pedig főként a kábelezési szabványokat gondozza."
   },
   {
     "id": "osz-2020-5_2",
@@ -6165,7 +6482,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A 01-00-5E kezdetű MAC-címek az IPv4 csoportos (multicast) címzéshez vannak fenntartva, így az állomások adott csoportját érik el (a cím az IPv4-cím alsó 23 bitjét képezi le). A szórási (broadcast) MAC-cím az FF-FF-FF-FF-FF-FF."
   },
   {
     "id": "osz-2020-6_2",
@@ -6184,7 +6502,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az UDP kapcsolatmentes, minimális (8 bájtos) fejléccel dolgozik, ezért kisebb a többletterhelése és a késleltetése, mint a 20 bájtos fejlécű TCP-nek. A nyugtázás, a hibajavítás és a sorrendezés a TCP feladata."
   },
   {
     "id": "osz-2020-7_2",
@@ -6204,7 +6523,8 @@
       0,
       2
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "Az osztályalapú címzésben az A osztályú IPv4-címek (1-126 első oktett) első oktettje a hálózati rész, a másik három pedig az állomásrész. Alapértelmezett maszkjuk a 255.0.0.0 (/8); a 255.255.255.0 a C osztályhoz tartozik."
   },
   {
     "id": "osz-2020-8_2",
@@ -6223,7 +6543,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A /23-as maszk (255.255.254.0) a harmadik oktettben 2-es blokkméretet ad, ezért a hálózat a 172.16.192.0 címtől a 172.16.193.255 szórási címig tart. Az utolsó kiosztható állomáscím a szórási cím előtti 172.16.193.254."
   },
   {
     "id": "osz-2020-9_2",
@@ -6243,7 +6564,8 @@
       2,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A hálózati nyomtatóknak és a webszervereknek állandó, kiszámítható cím kell, hogy a kliensek és a DNS-rekordok mindig elérjék őket. A laptopok jellemzően DHCP-vel kapnak címet, a hub pedig 1. rétegbeli eszközként nem kap IP-címet."
   },
   {
     "id": "osz-2020-10_2",
@@ -6262,7 +6584,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A /26-os előtag mellett 32-26 = 6 állomásbit marad, ami összesen 2⁶ = 64 címet ad. A hálózati (.192) és a szórási (.255) címet levonva 64-2 = 62 kiosztható állomáscím marad (.193 és .254 között)."
   },
   {
     "id": "osz-2020-11_2",
@@ -6282,7 +6605,8 @@
       0,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A helyi DNS-szerver egyszerre biztosítja a belső név és IP-cím hozzárendelést a helyi állomásoknak, valamint továbbítja az ismeretlen kéréseket más DNS-szerverek felé. Nem frissít táblát a klienseken, és nem tartja karban a szolgáltató szerverét."
   },
   {
     "id": "osz-2020-12_2",
@@ -6301,7 +6625,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az IMAP (TCP 143/993) a leveleket központilag a kiszolgálón hagyja és szinkronizálja, így egyszerű a közös biztonsági mentés és a többeszközös elérés. A POP3 általában letölti és törli őket a szerverről, az SMTP pedig a küldésért felel."
   },
   {
     "id": "osz-2020-13_2",
@@ -6320,7 +6645,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A felügyeleti (management) VLAN szolgál a kapcsoló távoli elérésére, monitorozására és konfigurálására (pl. SSH, HTTPS, SNMP) az SVI-n beállított IP-címen keresztül. Az adat VLAN a felhasználói forgalmat, a natív a címkézetlen trönkkereteket viszi."
   },
   {
     "id": "osz-2020-14_2",
@@ -6339,7 +6665,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Azonos irányítóprotokoll esetén az adminisztratív távolság megegyezik, ezért a forgalomirányító a protokoll metrikája (pl. RIP-nél ugrásszám, OSPF-nél költség) alapján választ, és a legalacsonyabb értékű útvonalat részesíti előnyben."
   },
   {
     "id": "osz-2020-15_2",
@@ -6358,7 +6685,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Teljesen meghatározott (fully specified) statikus útvonalnál a kimenő interfész és a következő ugrás IP-címe is szerepel, elkerülve a rekurzív táblakeresést. A rekurzív csak next-hop IP-t, a közvetlenül csatlakoztatott csak kimenő interfészt ad meg."
   },
   {
     "id": "osz-2020-17_2",
@@ -6378,7 +6706,8 @@
       1,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A RIPv1 távolságvektor-alapú protokoll, amely 30 másodpercenként teljes táblázatát elküldi szomszédainak. Viszont osztályalapú (nem osztály nélküli) és szórásos (255.255.255.255) frissítést használ; a multicast (224.0.0.9) csak a RIPv2 újítása."
   },
   {
     "id": "osz-2020-18_2",
@@ -6398,7 +6727,8 @@
       0,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A Cisco hozzáférési listákban a host kulcsszó egyetlen cím (0.0.0.0 helyettesítő maszk) megadását, az any pedig bármely IP-címet (0.0.0.0 255.255.255.255) rövidíti. Az all és some nem létező ACL-kulcsszavak."
   },
   {
     "id": "osz-2020-19_2",
@@ -6417,7 +6747,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A tárol és továbbít (store-and-forward) mód a teljes keretet beolvassa, ellenőrzi a végén található FCS/CRC ellenőrzőösszeget, és a hibás kereteket eldobja. A gyors-továbbítás és a töredékmentes mód nem végez teljes CRC-vizsgálatot."
   },
   {
     "id": "osz-2020-20_2",
@@ -6436,7 +6767,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A dinamikus irányítóprotokollok (pl. OSPF, EIGRP) kapcsolat-kieséskor automatikusan új útvonalat keresnek és újraszámolják a táblát. A statikus irányítás kisebb erőforrásigényű és egyszerűbb kis hálózaton, de nem alkalmazkodik magától a hibákhoz."
   },
   {
     "id": "osz-2020-III/1",
@@ -6456,7 +6788,8 @@
       0,
       2
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A fajlagos ellenállást szabványosan 20 °C-on adják meg, Ohm törvénye szerint pedig I = U / R (egyenes arányosság). A másik két állítás hamis, mert G = A / (ρ·l) fordítottan függ l-től, az U·I szorzat pedig teljesítmény."
   },
   {
     "id": "osz-2020-3_3",
@@ -6475,7 +6808,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A sönt az árammérő alapműszerrel párhuzamosan kötött, kis értékű ellenállás, amely méréshatár-kiterjesztéskor eltereli a többletáramot. Ezzel szemben a feszültségmérőben soros előtétellenállást használnak."
   },
   {
     "id": "osz-2020-4_3",
@@ -6494,7 +6828,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Négy 2 kΩ-os ellenállásból 1,2 kΩ úgy adódik, hogy két párhuzamos tag (2 || 2 = 1 kΩ) sorban áll egy 2 kΩ-ossal (3 kΩ), és ez az ág párhuzamos a negyedik 2 kΩ-ossal: (3·2) / (3+2) = 1,2 kΩ. (Az ábra hiányzik a feladatból.)"
   },
   {
     "id": "osz-2020-5_3",
@@ -6513,7 +6848,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A feladat ábrája hiányzik; 2 kΩ-os tagokból a 0,75 kΩ eredő például egy 3 kΩ-os (2 + 2 || 2) és egy 1 kΩ-os (2 || 2) párhuzamos ággal adódik: (3·1) / (3+1) = 0,75 kΩ (hatodik tagként árammentes, rövidrezárt vagy kieső ággal)."
   },
   {
     "id": "osz-2020-6_3",
@@ -6532,7 +6868,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az R₁ = 3 kΩ sorosan kapcsolódik a párhuzamos R₂ || R₃ = (2·1) / (2+1) = 2/3 kΩ taggal, így az eredő ellenállás Re = 3 + 2/3 = 11/3 kΩ (≈ 3,67 kΩ). Ohm törvénye alapján I = U / Re = 11 V / (11/3 kΩ) = 3 mA."
   },
   {
     "id": "osz-2020-7_3",
@@ -6551,7 +6888,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A maximális áram a P = I²·R összefüggésből adódik: Imax = √(P / R) = √(0,5 W / 120 Ω) = √0,004167 ≈ 0,0645 A, azaz 64,5 mA. Ennél nagyobb áram esetén a hőteljesítmény meghaladná a 0,5 W-os határt."
   },
   {
     "id": "osz-2020-8_3",
@@ -6570,7 +6908,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az R = ρ·l / A képletet átrendezve A = ρ·l / R = (1,75·10⁻⁸ Ωm · 120 m) / 4 Ω = 5,25·10⁻⁷ m². Mivel 1 m² = 10⁶ mm², ez 0,525 mm² (kerekítve 0,52 mm²)."
   },
   {
     "id": "osz-2020-9_3",
@@ -6589,7 +6928,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Coulomb törvényéből F = k·Q₁·Q₂ / r², ahol k ≈ 9·10⁹ N·m²/C² és Q = 0,6 mAs = 6·10⁻⁴ C. Átrendezve r = √(k·Q² / F) = √(9·10⁹ · 3,6·10⁻⁷ / 90) = √36 = 6 m."
   },
   {
     "id": "osz-2020-10_3",
@@ -6609,7 +6949,8 @@
       0,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A mágneses indukció (B, egysége T = Wb/m²) a mezőt leíró vektormennyiség, nagyságát az indukcióvonalak sűrűsége (fluxussűrűség) szemlélteti. Iránya megegyezik a mező irányával, és állandómágnes körül áram nélkül is jelen van."
   },
   {
     "id": "osz-2020-14_3",
@@ -6628,7 +6969,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A 90°-os fáziskülönbségű impedanciák derékszögben álló vektorokként összegződnek, így a Pitagorasz-tétel érvényes: Z = √(Z₁² + Z₂²) = √(40² + 30²) = √2500 = 50 Ω."
   },
   {
     "id": "osz-2020-15_3",
@@ -6647,7 +6989,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A látszólagos teljesítmény S = I²·Z = 0,5² · 100 = 25 VA, innen a meddő teljesítmény Q = S·sin(φ) = 25 · sin(30°) = 25 · 0,5 = 12,5 var. A feladat opciója pontatlanul W mértékegységet tüntet fel var helyett."
   },
   {
     "id": "osz-2020-16_2",
@@ -6666,7 +7009,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Soros RL tag határfrekvenciáján XL = R, így 2πfhL = R ⇒ fh = R/(2πL). Behelyettesítve: 40 / (2π · 3,2·10⁻³) ≈ 1989 Hz, ami kerekítve 2 kHz."
   },
   {
     "id": "osz-2020-17_3",
@@ -6685,7 +7029,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Számítás szerint XL = 2π·50·0,4 ≈ 125,7 Ω és Z = √(20² + 125,7²) ≈ 127,2 Ω. A hivatalos kulcs 54 Ω-ot jelöl, ami valószínűleg hibás kulcs vagy elírt adat (például √(20² + 50²) ≈ 53,9 Ω lenne)."
   },
   {
     "id": "osz-2020-18_3",
@@ -6704,7 +7049,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az induktív reaktancia XL = 2π·f·L = 2π·50·0,032 ≈ 10,05 Ω. Párhuzamos RL kapcsolásban az impedancia fázisszöge φ = arctan(R / XL) = arctan(40 / 10,05) ≈ 75,9° ≈ 76° (szemben a soros kör arctan(XL / R) képletével)."
   },
   {
     "id": "osz-2020-19_3",
@@ -6723,7 +7069,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A soros RC kör határfrekvenciája fh = 1/(2πRC). A számított érték: 1 / (2π · 50 Ω · 32·10⁻⁶ F) ≈ 99,5 Hz, vagyis kerekítve 100 Hz."
   },
   {
     "id": "osz-2020-20_3",
@@ -6742,7 +7089,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "RLC rezonanciafrekvencián XL és XC nagysága megegyezik, de ellentétes előjelű hatásuk kioltja egymást, így az eredő reaktancia nulla. Ezért a kör tisztán ohmosan viselkedik."
   },
   {
     "id": "osz-2020-III/1_2",
@@ -6762,7 +7110,8 @@
       1,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "Az OCR által torzított képletek alapján a Boole-algebra idempotencia-törvénye (A + A = A) és dominancia-törvénye (A + 1 = 1) igaz. A többi szabály hibás, mert A + 0 = A (nem 0), illetve A + A = A (nem 1)."
   },
   {
     "id": "osz-2020-2_3",
@@ -6782,7 +7131,8 @@
       1,
       2
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "Az EXNOR (ekvivalencia) kapu kimenete Y = Ā·B̄ + A·B, vagyis pontosan akkor ad 1-et, ha a bemenetek megegyeznek. Így 0,0 bemenetre 1-et, eltérő bemenetekre 0-t ad; a hamis állítások a XOR-, illetve VAGY-kapura jellemzőek."
   },
   {
     "id": "osz-2020-8_4",
@@ -6802,7 +7152,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Lavinaeffektuskor a nagy térerősség által felgyorsított elektronok ütközéssel (ütközéses ionizációval) újabb kötött elektronokat szabadítanak ki, amelyek tovább gyorsulva láncreakciószerűen növelik az áramot."
   },
   {
     "id": "osz-2020-9_4",
@@ -6822,7 +7173,8 @@
       1,
       2
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A műveleti erősítő alapvető jellemzői a nagy erősítési tényező (jellemzően 10⁵ nagyságrend) és a nagy bemeneti ellenállás, amely nem terheli a jelforrást. A nagy zaj és a nagy kimeneti ellenállás kedvezőtlen tulajdonság, nem jellemző rá."
   },
   {
     "id": "osz-2020-10_4",
@@ -6842,7 +7194,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az npn és pnp tranzisztor felépítése komplementer: a p- és n-típusú szennyezett rétegek fordított sorrendben helyezkednek el. Mindkettő használható erősítőként, csak a tápfeszültség polaritása és az áramirányok ellentétesek (a BE-átmenet mindkettőnél nyitott)."
   },
   {
     "id": "osz-2020-11_3",
@@ -6863,7 +7216,8 @@
       1,
       2
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "Fő feladata az áram-, feszültség- és teljesítményerősítés (egyen- és nagyfrekvencián is), továbbá az impedanciaillesztés emitterkövető kapcsolással. Önálló feszültségstabilizáló alapalkatrésznek a Zener-dióda számít."
   },
   {
     "id": "osz-2020-12_3",
@@ -6883,7 +7237,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A közös kollektoros (emitterkövető) kapcsolás feszültségerősítése ≈ 1, áramerősítése viszont nagy (Ai ≈ β + 1), ezért kimondottan áramerősítésre és impedanciaillesztésre használják. (A közös bázisúnál Ai < 1; a közös emitteres áramot és feszültséget is erősít.)"
   },
   {
     "id": "osz-2019-1",
@@ -6902,7 +7257,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A lézernyomtató beégető egysége (fuser) 180–200 °C körül működik a festékpor papírra rögzítéséhez, ami súlyos égési sérülést okozhat. Szerelés vagy papírelakadás-elhárítás előtt hagyni kell lehűlni."
   },
   {
     "id": "osz-2019-2",
@@ -6921,7 +7277,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Sérült vagy romló állapotú merevlemez gyanújakor az adatok azonnali biztonsági mentése az elsődleges lépés, mielőtt a lemez teljesen meghibásodna. Csak ezután jöhet a tesztelés, a tisztítás vagy a csere."
   },
   {
     "id": "osz-2019-3",
@@ -6940,7 +7297,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A tápegység (PSU) kezeli a legnagyobb elektromos teljesítményt és alakítja át a hálózati feszültséget, ezért túlterhelés vagy kondenzátorhiba esetén itt alakul ki leggyakrabban füst és égő szag. Ilyenkor azonnal áramtalanítani kell a gépet."
   },
   {
     "id": "osz-2019-4",
@@ -6959,7 +7317,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A sűrített levegős palack érintésmentesen fújja ki a port a hűtőbordákból és az áramkörök közül, elektrosztatikus feltöltődés vagy nedvesség nélkül. A nedves ruha rövidzárlatot, a poroló és a pamutkendő ESD-kár kockázatát okozza."
   },
   {
     "id": "osz-2019-5",
@@ -6978,7 +7337,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Új processzor beépítése után a régi vagy elavult BIOS-verzió, illetve a korábbi beállítások miatt a rendszer rosszul ismerheti fel a CPU típusát és órajelét. Általában BIOS-reset vagy firmware-frissítés oldja meg."
   },
   {
     "id": "osz-2019-6",
@@ -6997,7 +7357,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A folyamatosan égő zöld link LED az élő fizikai kapcsolatot jelzi, míg a villogó aktivitás LED adatforgalom (keretek küldése vagy fogadása) jelenlétét mutatja. Nem hibára, hanem normál működésre utal."
   },
   {
     "id": "osz-2019-7",
@@ -7016,7 +7377,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az adatközpont a fizikai épület és szerverinfrastruktúra, míg a felhőalapú számítástechnika egy szolgáltatási modell, amely erre építve igény szerint biztosít megosztott erőforrásokat a hálózaton keresztül."
   },
   {
     "id": "osz-2019-8",
@@ -7035,7 +7397,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Windowsban a megosztás neve után írt dollárjel ($) rejtett, adminisztrátori megosztást jelöl (pl. C$, ADMIN$, IPC$), amely nem látszik a hálózati tallózásban, és csak megfelelő jogosultsággal érhető el."
   },
   {
     "id": "osz-2019-9",
@@ -7054,7 +7417,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az IDS (Intrusion Detection System) passzívan figyeli a hálózati forgalom másolatát és riasztást küld gyanús tevékenységkor. Az IPS ezzel szemben aktívan, a forgalom útjában állva blokkolja is a támadásokat."
   },
   {
     "id": "osz-2019-10",
@@ -7073,7 +7437,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A duplex nyomtatás a lap mindkét oldalára történő automatikus vagy kézi nyomtatást jelöli. A pufferelés és a várólista a nyomtatási feladatok átmeneti tárolásához és sorba állításához tartozik."
   },
   {
     "id": "osz-2019-11",
@@ -7092,7 +7457,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A portátirányítás (port forwarding) csak a megadott szolgáltatás portjára érkező forgalmat engedi át a belső szerverre, míg a többi port rejtve marad a NAT mögött. Költséghatékony megoldás DMZ és külön tűzfal nélkül."
   },
   {
     "id": "osz-2019-12",
@@ -7111,7 +7477,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A jogosulatlan (rogue) hozzáférési pont nyitott belépési pontot és biztonsági rést jelent a belső hálózaton, ezért azonnali leválasztása szükséges. Az SSID elrejtése vagy a beállítások vizsgálata nem szünteti meg a fenyegetést."
   },
   {
     "id": "osz-2019-13",
@@ -7130,7 +7497,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A TCP/IP-modell Internet rétege (az OSI hálózati rétegének megfelelője) felel a logikai IP-címzésért és a csomagok útválasztásáért. A szállítási réteg végpontok közötti kommunikációt, a hálózatelérési réteg pedig helyi kerettovábbítást végez."
   },
   {
     "id": "osz-2019-14",
@@ -7149,7 +7517,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "IPv6-tömörítésnél (RFC 5952) először elhagyjuk a blokkok vezető nulláit (0db8→db8, 000a→a, 0001→1), majd a leghosszabb csupa nulla sorozatot egyszer :: jellel váltjuk ki. A :::1 érvénytelen, a ::0001 pedig hiányos tömörítés."
   },
   {
     "id": "osz-2019-15",
@@ -7168,7 +7537,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A hub (elosztó) az OSI fizikai rétegében működik: a beérkező elektromos jelet felerősítve minden más portra kiküldi, így nem bontja fel az ütközési tartományt. A kapcsoló MAC-, a forgalomirányító IP-cím alapján szegmentál."
   },
   {
     "id": "osz-2019-16",
@@ -7187,7 +7557,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A 169.254.0.0/16 tartomány az APIPA (RFC 3927) link-local címtartománya. Az operációs rendszer akkor oszt ki automatikusan ilyen címet, ha DHCP-kérésre nem kap választ, így a gép nem tud kikerülni a helyi hálózatról."
   },
   {
     "id": "osz-2019-17",
@@ -7206,7 +7577,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az IEEE (Institute of Electrical and Electronics Engineers) dolgozza ki és adja ki a vezetékes Ethernet szabványokat az IEEE 802.3 munkacsoport keretében. Az ASCII karakterkódolás, nem szabványügyi szervezet."
   },
   {
     "id": "osz-2019-18",
@@ -7225,7 +7597,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az Android alapja a nyílt forráskódú AOSP (Linux-kernelre épülve), így bárki módosíthatja és licencdíj nélkül használhatja. Alkalmazások külső forrásból (sideloading) is telepíthetők, nem kizárólag a Google Play Áruházból."
   },
   {
     "id": "osz-2019-19",
@@ -7244,7 +7617,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Binárisan a 255 = 11111111 (8 egyes) és a 192 = 128+64 = 11000000 (2 egyes), a maradék két oktett pedig 0. Összesen 8 + 2 = 10 hálózati bit alkotja a maszkot, ezért a CIDR-jelölés /10."
   },
   {
     "id": "osz-2019-20",
@@ -7263,7 +7637,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az UDP (User Datagram Protocol) a szállítási rétegben működő, kapcsolat nélküli protokoll, amely alacsony késleltetésű adatátvitelt ad. Az FTP alkalmazási rétegbeli, míg az IP és az ICMP az Internet réteghez tartozik."
   },
   {
     "id": "osz-2019-21",
@@ -7282,7 +7657,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A PAN (Personal Area Network) egyetlen felhasználó közvetlen környezetében (jellemzően néhány méteren belül) köt össze eszközöket, például Bluetoothon keresztül. A LAN, a WLAN és a MAN nagyobb területet fed le."
   },
   {
     "id": "osz-2019-22",
@@ -7301,7 +7677,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A ReadyBoost gyors USB-pendrive-ot vagy SD-kártyát használ kiegészítő gyorsítótárként, így tehermentesíti a merevlemezt alacsony rendszermemória mellett. Az Eszközkezelő és a Műveletközpont nem gyorsítótárazási eszköz."
   },
   {
     "id": "osz-2019-23",
@@ -7320,7 +7697,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A Windows Rendszer-visszaállítási pontok az operációs rendszer beállításait, a rendszerleíró adatbázist és a rendszerfájlokat rögzítik. A személyes dokumentumokról nem készítenek biztonsági másolatot, és nem állítják vissza a törölt fájlokat."
   },
   {
     "id": "osz-2019-24",
@@ -7339,7 +7717,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az overclocking (órajel-emelés) a processzor vagy más alkatrész működési frekvenciájának növelése a gyári specifikáció fölé. Nagyobb teljesítményt adhat, de megnöveli a hőtermelést és a stabilitási kockázatot."
   },
   {
     "id": "osz-2019-25",
@@ -7358,7 +7737,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A módosítható BIOS-beállításokat az alaplapi elemmel (jellemzően CR2032) táplált, illékony CMOS memóriachip tárolja. Maga a BIOS/UEFI firmware külön, nem illékony ROM-ban vagy flash memóriában helyezkedik el."
   },
   {
     "id": "osz-2019-1_2",
@@ -7377,7 +7757,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A rollover (konzol) kábel mind a 8 eret fordított sorrendben köti össze (1-8, 2-7 stb.), és jellemzően RJ-45 csatlakozóval hálózati eszközök (pl. Cisco routerek, kapcsolók) konzolportos konfigurálására szolgál."
   },
   {
     "id": "osz-2019-2_2",
@@ -7396,7 +7777,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A CSMA/CA (Collision Avoidance, ütközéselkerülés) a vezeték nélküli hálózatokban (IEEE 802.11) használatos, mert az adók nem képesek adás közben ütközést észlelni. A vezetékes Ethernetnél a CSMA/CD (Collision Detection) működik."
   },
   {
     "id": "osz-2019-3_2",
@@ -7415,7 +7797,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az optikai szál elektromos áram helyett fényjelekkel továbbít adatot, így teljesen érzéketlen az elektromágneses zavarásra (EMI) és az áthallásra, míg a rézkábeleken ezek rontják a jelminőséget."
   },
   {
     "id": "osz-2019-4_2",
@@ -7434,7 +7817,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A négyrétegű TCP/IP-modell legfelső rétege az alkalmazási réteg, amely egyesíti az OSI-modell viszony- (5.), megjelenítési (6.) és alkalmazási (7.) rétegének funkcióit. A felhasználói nem szabványos modellréteg."
   },
   {
     "id": "osz-2019-5_2",
@@ -7453,7 +7837,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Teljesen normális, hogy egy kapcsolóporton több MAC-cím is szerepel a MAC-táblában: ez fordul elő például akkor, ha a portra egy másik kapcsoló, hub vagy vezeték nélküli hozzáférési pont csatlakozik."
   },
   {
     "id": "osz-2019-6_2",
@@ -7472,7 +7857,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A túl rövid (/16-os) maszk érvényes, így nem okoz hibaüzenetet, viszont az állomás a más /24-es hálózatokban lévő /16-os szomszédokat helyinek hiszi, ezért az átjáró helyett ARP-vel próbálja elérni őket, sikertelenül; a valóban távoli gépek elérhetők maradnak."
   },
   {
     "id": "osz-2019-7_2",
@@ -7491,7 +7877,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az osztályalapú IPv4-címzésben a B osztály első oktettje 128 és 191 közé esik (binárisan 10 előtaggal). A 130.46.98.55 címnél a 130 = 10000010₂ ebbe a tartományba tartozik (A: 1-126, C: 192-223, D: 224-239)."
   },
   {
     "id": "osz-2019-8_2",
@@ -7510,7 +7897,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A forgalomirányító a 3. rétegben a csomag cél IP-címe alapján a leghosszabb egyezéssel (longest prefix match) keresi ki a cél alhálózatot az irányítótáblájában, és a megadott következő ugrás felé továbbítja."
   },
   {
     "id": "osz-2019-9_2",
@@ -7529,7 +7917,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A TCP folyamszabályozást és torlódáskezelést végez dinamikusan változó csúszóablakkal (sliding window), amire az UDP nem képes. Portszámot mindkettő használ, beépített titkosítása viszont egyiknek sincs (ezt a TLS adja)."
   },
   {
     "id": "osz-2019-10_2",
@@ -7548,7 +7937,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az FTP vezérlőkapcsolata a TCP 21-es portot használja (az adatátvitel a 20-ast). A többi hibás: a DNS az 53-as, a DHCP a 67/68-as, az SMTP a 25-ös, a 69-es a TFTP, a 80-as pedig a HTTP portja."
   },
   {
     "id": "osz-2019-11_2",
@@ -7567,7 +7957,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A /27-es maszkhoz 32-27 = 5 állomásbit tartozik, így a blokkméret 2⁵ = 32 (255.255.255.224). A 10.10.10.128/27 alhálózat szórási címe 128+31 = 159; a 128 és 192 hálózati címek, a 15 pedig /28-as szórási cím lenne."
   },
   {
     "id": "osz-2019-12_2",
@@ -7586,7 +7977,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A CDP (Cisco Discovery Protocol) Cisco-saját, 2. rétegbeli felderítő protokoll, amellyel a közvetlenül összekapcsolt Cisco eszközök információkat (név, IP, port, típus) cserélnek egymásról. A trönköt a DTP, a VLAN-okat a VTP kezeli."
   },
   {
     "id": "osz-2019-13_2",
@@ -7605,7 +7997,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A töredékmentes (fragment-free) mód továbbítás előtt beolvassa a keret első 64 bájtját, mivel a legtöbb ütközéstöredék ennél rövidebb. Így a 64 bájtnál kisebb (runt) kereteket eldobja, de nem végez teljes CRC-ellenőrzést."
   },
   {
     "id": "osz-2019-14_2",
@@ -7624,7 +8017,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Egy alapértelmezett (VLAN-okra nem bontott) kapcsoló minden portja külön ütközési tartományt alkot (itt 4-et), de a szórásos (broadcast) kereteket minden portra továbbítja, így az egész hálózat egyetlen (1) szórási tartomány marad."
   },
   {
     "id": "osz-2019-15_2",
@@ -7643,7 +8037,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Soros kapcsolatnál kizárólag a DCE (Data Communications Equipment) oldal szolgáltatja az órajelet a szinkronizáláshoz, ezért a DCE interfészen beállított érték lesz érvényes; a DTE oldali clock rate beállításnak nincs hatása."
   },
   {
     "id": "osz-2019-16_2",
@@ -7662,7 +8057,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A menedzsment (felügyeleti) VLAN az a VLAN, amelynek virtuális interfésze (SVI) IP-címet kap a kapcsolón, így ezen keresztül érhető el távolról az eszköz (pl. SSH, HTTPS vagy SNMP segítségével)."
   },
   {
     "id": "osz-2019-17_2",
@@ -7681,7 +8077,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az adware (reklámprogram) gyakran más, ingyenes szoftverek csomagjában települ, és elsődleges célja kéretlen hirdetések, felugró ablakok megjelenítése. Ezzel szemben a spyware titokban adatokat gyűjt, a féreg pedig önállóan terjed."
   },
   {
     "id": "osz-2019-18_2",
@@ -7700,7 +8097,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az OSPF költség (cost) alapú metrikája alapértelmezés szerint a sávszélességből számolódik: költség = referenciasebesség / interfész sávszélessége (alapértelmezetten 100 Mbit/s / sávszélesség). A kisebb költségű út nyer."
   },
   {
     "id": "osz-2019-19_2",
@@ -7719,7 +8117,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az FF00::/8 tartományba eső minden IPv6-cím csoportos (multicast) cím; konkrétan az FF02::2 a helyi hálózati szegmens összes forgalomirányítóját (all-routers) címezi. A link-local unicast címek a FE80::/10 tartományban találhatók."
   },
   {
     "id": "osz-2019-20_2",
@@ -7738,7 +8137,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az adminisztratív távolság (AD) egy útvonalforrás megbízhatóságát méri (kisebb érték = megbízhatóbb): pl. közvetlenül csatlakoztatott 0, statikus 1, EIGRP 90, OSPF 110, RIP 120. Különböző protokollok között ez dönt."
   },
   {
     "id": "osz-2019-21_2",
@@ -7758,7 +8158,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az ARP (Address Resolution Protocol) szórásos kéréssel deríti fel egy ismert IPv4-címhez tartozó 2. rétegbeli MAC-címet a helyi hálózaton. A fordított irányú feloldást (MAC-ből IP) a RARP végezte."
   },
   {
     "id": "osz-2019-22_2",
@@ -7777,7 +8178,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A WDS (Wireless Distribution System) több vezeték nélküli hozzáférési pont (AP) vezeték nélküli összekapcsolását és együttműködését teszi lehetővé a lefedettség bővítésére. Az egygombos gyorsbeállítás neve WPS."
   },
   {
     "id": "osz-2019-23_2",
@@ -7796,7 +8198,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A bérleti idő felénél (T1) a kliens közvetlenül a DHCP-szerverhez küldött unicast DHCPREQUEST üzenettel kéri a címbérlet meghosszabbítását, amit a szerver DHCPACK-kel hagy jóvá. A DHCPDISCOVER csak új cím kérésekor kell."
   },
   {
     "id": "osz-2019-24_2",
@@ -7816,7 +8219,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A standard ACL csak a forrás IP-cím alapján szűr, ezért a forráshoz közel elhelyezve minden más célállomástól is elvágná a gépet. Emiatt a célhoz legközelebb tesszük; a kiterjesztett ACL kerül a forráshoz közel."
   },
   {
     "id": "osz-2019-b50",
@@ -7835,7 +8239,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az ISDN (Integrated Services Digital Network, 64 vagy 128 kbit/s) magasabb díjai és korlátozott sávszélessége miatt Magyarországon inkább üzleti használatban terjedt el; a lakossági piac a modemből szinte azonnal ADSL-re és kábeles netre váltott."
   },
   {
     "id": "osz-2019-1_3",
@@ -7854,7 +8259,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az áramerősség (I = Q/t, egysége A = C/s) megadja, mekkora villamos töltésmennyiség halad át a vezető keresztmetszetén egységnyi idő alatt. Tehát az időtartamra vonatkoztatott töltésáramlás számít, nem a puszta elektronszám."
   },
   {
     "id": "osz-2019-2_3",
@@ -7874,7 +8280,8 @@
       1,
       2
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "Mivel 1 µA = 10⁻³ mA, ezért 100 µA = 100·10⁻³ mA = 0,1 mA, ami normálalakban 10⁻¹ mA (az opcióban 10-1 alakban kisimulva). A 10⁻⁴ érték amperben (nem milliamperben) lenne igaz."
   },
   {
     "id": "osz-2019-3_3",
@@ -7893,7 +8300,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az átmérő 0,6 / 0,4 = 1,5-szörösére nő, így a keresztmetszet (A = d²·π/4) 1,5² = 2,25-szörös lesz. Az R = ρ·l/A képlet miatt az ellenállás ezért a 2,25-öd részére csökken."
   },
   {
     "id": "osz-2019-4_3",
@@ -7912,7 +8320,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Nagyobb frekvencián a szkin-hatás (bőrhatás) miatt az áram a vezető felszíne közelébe szorul, így csökken a ténylegesen átjárt keresztmetszet. Az R = ρ·l/A összefüggés szerint ettől a váltakozó áramú ellenállás megnő."
   },
   {
     "id": "osz-2019-5_3",
@@ -7931,7 +8340,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A teljesítmény képletéből (P = U²/R) kifejezve: R = U²/P = 6²/6 = 36/6 = 6 Ω. Ellenőrzésként az áram I = P/U = 1 A, így R = U/I = 6 V / 1 A = 6 Ω."
   },
   {
     "id": "osz-2019-6_3",
@@ -7952,7 +8362,8 @@
       2,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A síkkondenzátor kapacitása C = ε₀·εᵣ·A/d, tehát a dielektrikum anyagától (εᵣ), a fegyverzetek felületétől (A) és a lemezek távolságától (d) függ. Az ideális alapképletben a hőmérséklet nem szerepel."
   },
   {
     "id": "osz-2019-7_3",
@@ -7972,7 +8383,8 @@
       0,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "Párhuzamosan kötött kondenzátorok kapacitásai összeadódnak: C_e = C₁ + C₂ = 1 µF + 1 µF = 2 µF. Mivel 1 µF = 10⁻⁶ F, ez egyben 2·10⁻⁶ F is (az opcióban 2.10-6 F alakban)."
   },
   {
     "id": "osz-2019-8_3",
@@ -7991,7 +8403,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Egy tekercs induktivitása L = μ₀·μr·N²·A / l, ezért a menetszám duplázásakor (2N) az induktivitás a menetszám négyzetével, vagyis 2² = 4-szeresére nő."
   },
   {
     "id": "osz-2019-9_3",
@@ -8010,7 +8423,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A félvezetők keskeny tiltott sávval rendelkeznek, ezért alapállapotban rosszul vezetnek, de energiaközlés (pl. hő vagy fény) hatására töltéshordozók lépnek a vezetési sávba, és vezetővé válnak. A sávátlapolódás a fémekre, a nagy tiltott sáv a szigetelőkre jellemző."
   },
   {
     "id": "osz-2019-10_3",
@@ -8029,7 +8443,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Letöréskor a záróirányban előfeszített diódán a kritikus feszültséget elérve (lavina- vagy Zener-hatás miatt) hirtelen, nagy meredekséggel megnő a záróáram; általános diódát ez áramkorlátozás nélkül károsíthat."
   },
   {
     "id": "osz-2019-12_3",
@@ -8050,7 +8465,8 @@
       2,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A tranzisztor aktív erősítő- és kapcsolóelem, így egyen- és nagyfrekvenciás jelek erősítésére, valamint impedanciaillesztésre (pl. emitterkövetőként) használják. Feszültségstabilizálásra alapvetően Zener-diódát alkalmaznak."
   },
   {
     "id": "osz-2019-13_3",
@@ -8070,7 +8486,8 @@
       1,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A FET feszültségvezérelt eszköz: a gate elszigetelt vagy záróirányú átmenete miatt elhanyagolható vezérlőáramot igényel (gyakorlatilag teljesítménymentesen vezérelhető), így bemeneti ellenállása nagyságrendekkel nagyobb a bipoláris tranzisztorénál."
   },
   {
     "id": "osz-2018-1",
@@ -8089,7 +8506,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az IEEE 802.11 (Wi-Fi) szabvány CSMA/CA (ütközéselkerülő) közeghozzáférést használ, mert rádiós közegben adás közben nem észlelhető megbízhatóan az ütközés. A CSMA/CD a vezetékes Ethernet (802.3) módszere."
   },
   {
     "id": "osz-2018-2",
@@ -8108,7 +8526,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "MBR-lemezen csak elsődleges (primary) partíció jelölhető meg aktívként, a kiterjesztett partíción belüli logikai meghajtó nem. Lemezegységenként legfeljebb egy aktív partíció engedélyezett, betűjele pedig bármi lehet."
   },
   {
     "id": "osz-2018-3",
@@ -8127,7 +8546,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Minden hexadecimális jegy 4 bit: 00=00000000, 40=01000000, F4=11110100, 43=01000011, 04=00000100, F3=11110011. Összefűzve a 48 bites bináris alak: 000000000100000011110100010000110000010011110011."
   },
   {
     "id": "osz-2018-4",
@@ -8147,7 +8567,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az IEEE 802.11 szerint egyetlen hozzáférési pont és a hozzá kapcsolódó kliensek területe a BSS (Basic Service Set, alap szolgáltatáskészlet). Több összekapcsolt BSS alkotja az ESS-t, AP nélküli módban pedig IBSS (ad-hoc) jön létre."
   },
   {
     "id": "osz-2018-5",
@@ -8166,7 +8587,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A szállítási (Transport, 4.) réteg (pl. TCP) felelős a végpontok közötti megbízható átvitelért, a kapcsolat kialakításáért/lezárásáért, a hibajavításért és az áramlásszabályozásért. A 3. réteg csak csomagot irányít."
   },
   {
     "id": "osz-2018-6",
@@ -8186,7 +8608,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A multimódusú optikai szál (MMF) nagyobb magátmérőjű (50/62,5 µm), így rövid távon olcsó LED (vagy VCSEL) fényforrás is elég hozzá. A nagy távolságú egymódusú (SMF) szálhoz drágább lézer szükséges."
   },
   {
     "id": "osz-2018-7",
@@ -8206,7 +8629,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az operációs rendszer alapfeladata a hardver vezérlése, a folyamatok és a fájlrendszer kezelése. Az adatbázis-kezelés nem rendszermag-funkció, hanem külön alkalmazásszoftverek (DBMS) feladata."
   },
   {
     "id": "osz-2018-8",
@@ -8225,7 +8649,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Tápegység és CRT monitor javításakor tilos földelt antisztatikus csuklópántot viselni, mert a nagyfeszültségű kondenzátorok miatt életveszélyes áramütést okozhat. A többi ESD-szabály viszont helyes."
   },
   {
     "id": "osz-2018-9",
@@ -8244,7 +8669,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A B osztály első oktettje 128–191 közé esik (alapértelmezett maszk /16), így a 191.25.0.0 hálózathoz tartozik. Mivel az állomásrész mindkét oktettje 255 (csupa 1-es bit), ez a hálózat szórási címe, nem C osztályú."
   },
   {
     "id": "osz-2018-10",
@@ -8263,7 +8689,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az otthoni integrált szolgáltatású útválasztó (ISR / router) egyesíti az útválasztó, NAT, DHCP, tűzfal, switch és gyakran a Wi-Fi hozzáférési pont szerepét. Így osztja meg egyetlen publikus IP-címen az internetet a helyi eszközök között."
   },
   {
     "id": "osz-2018-11",
@@ -8282,7 +8709,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A visszahurkoló (loopback) adapter az adó (TX) és vevő (RX) érintkezőket fizikailag összeköti. Segítségével tesztelhető, hogy a hálózati kártya vagy aljzat megfelelően képes-e jelet küldeni és visszafogadni."
   },
   {
     "id": "osz-2018-12",
@@ -8301,7 +8729,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A kábelnet (DOCSIS) koaxiális/HFC kábeltévés hálózaton továbbítja az adatot, nem telefonvonalon. Az analóg modem, az ISDN és a DSL (ADSL/VDSL) mind a hagyományos csavart érpáras telefonvonalat használja."
   },
   {
     "id": "osz-2018-13",
@@ -8320,7 +8749,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Régi és hagyományos nyomtatók párhuzamos (LPT / IEEE 1284 / Centronics) kábellel csatlakoztathatók a géphez (az USB és a hálózat mellett). Az eSATA tárolókhoz, a PS/2 billentyűzethez/egérhez, a DVI pedig kijelzőkhöz való."
   },
   {
     "id": "osz-2018-14",
@@ -8339,7 +8769,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A megadott opciók közül a Bluetooth szolgál kis hatótávú, vezeték nélküli helyi kapcsolatra (pl. nyomtató közvetlen elérésére). A GSM és a WiMAX nagy kiterjedésű mobil- és átviteli hálózati szabványok."
   },
   {
     "id": "osz-2018-15",
@@ -8358,7 +8789,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A koaxiális kábel közös tengelyű rétegekből áll: belső rézér, műanyag szigetelés (dielektrikum), rézfonatú árnyékolás és külső köpeny. Az UTP, STP és ScTP csavart érpárakat tartalmaz."
   },
   {
     "id": "osz-2018-17",
@@ -8377,7 +8809,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az ismétlő (repeater) az OSI 1., fizikai rétegében működik: csak felerősíti és regenerálja a nyers elektromos vagy optikai bitjeleket, MAC-címekkel (2. réteg) vagy IP-címekkel (3. réteg) nem foglalkozik."
   },
   {
     "id": "osz-2018-18",
@@ -8396,7 +8829,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A GPRS (General Packet Radio Service) csomagkapcsolt adatátvitellel bővítette a 2G-s GSM hálózatokat, ezért 2.5G átmeneti szabványnak nevezzük. A GSM 2G, az LTE pedig 4G technológia."
   },
   {
     "id": "osz-2018-19",
@@ -8415,7 +8849,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A Bluetooth teljesítményosztályai közül a Class 2 (2,5 mW, a legtöbb telefon és fülhallgató) jellemző maximális hatótávja 10 m. A Class 1 kb. 100 m, a Class 3 kb. 1 m távolságot fed le."
   },
   {
     "id": "osz-2018-20",
@@ -8434,7 +8869,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A SODIMM (Small Outline DIMM) a laptopokhoz tervezett, kisméretű memóriamodul- és foglalat-szabvány. A DIMM asztali gépekben használt, a SIMM és a RIMM pedig elavult korábbi modulformátum."
   },
   {
     "id": "osz-2018-21",
@@ -8453,7 +8889,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A hardveres nyomtatószerver önálló hálózati eszköz (USB/párhuzamos és LAN/Wi-Fi porttal), amely számítógép közbeiktatása nélkül osztja meg a nyomtatót a LAN-on lévő ügyfelek számára."
   },
   {
     "id": "osz-2018-22",
@@ -8472,7 +8909,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A 32 bites PC-s processzorarchitektúrát történeti okokból (Intel 8086/386) x86-nak vagy IA-32-nek nevezzük. A 64 bites utasításkészlet-kiterjesztés jelölése ezzel szemben x64 (x86-64)."
   },
   {
     "id": "osz-2018-23",
@@ -8491,7 +8929,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az OSI modell protokoll-adategységei (PDU): 1. réteg bitfolyam, 2. (adatkapcsolati) réteg keret (frame), 3. (hálózati) réteg csomag (packet), 4. (szállítási) réteg szegmens (segment)."
   },
   {
     "id": "osz-2018-24",
@@ -8510,7 +8949,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A klaszter (szektorcsoport) a fájlrendszer legkisebb logikai fájlallokációs egysége, amely egy vagy több egymást követő fizikai szektorból (pl. 4 KB = 8 × 512 B) áll."
   },
   {
     "id": "osz-2018-25",
@@ -8529,7 +8969,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A 3,5 colos floppymeghajtók tápellátására a kisméretű, 4 tűs Berg (mini-Molex) csatlakozó szolgál (+5 V és +12 V). A normál Molex nagyobb meghajtókhoz, az ATX pedig az alaplaphoz használatos."
   },
   {
     "id": "osz-2018-1_2",
@@ -8548,7 +8989,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Ha a működő kapcsolat egyenes kábelt igényelt (eltérő eszközök, pl. PC és switch) és nincs Auto-MDIX, keresztkötésű kábelre cserélve az adó (Tx) érpár az adóra, a vevő (Rx) a vevőre kerül, ezért a kapcsolat megszakad."
   },
   {
     "id": "osz-2018-2_2",
@@ -8567,7 +9009,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A CSMA (Carrier Sense Multiple Access, vivőfigyeléses többszörös hozzáférés) közeghozzáférési módszer: az állomások adás előtt figyelik, szabad-e a csatorna. Változatai a CSMA/CD (Ethernet) és a CSMA/CA (Wi-Fi)."
   },
   {
     "id": "osz-2018-3_2",
@@ -8586,7 +9029,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az optikai szál vékony üveg- vagy műanyag magja miatt érzékenyebb a hajlításra és mechanikai sérülésre, mint a rézkábel. Fényalapú átvitele miatt viszont teljesen védett az EMI- és RFI-zavarokkal szemben, és jóval nagyobb sávszélességet nyújt."
   },
   {
     "id": "osz-2018-4_2",
@@ -8605,7 +9049,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A hálózatelérési (Network Access) réteg a négyrétegű TCP/IP-modell legalsó rétege. A hétrétegű OSI-modell ehelyett külön fizikai (1.) és adatkapcsolati (2.) réteget tartalmaz, az 5. pedig a viszonyréteg."
   },
   {
     "id": "osz-2018-5_2",
@@ -8625,7 +9070,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A 2. rétegbeli Ethernet kapcsoló a beérkező keret cél MAC-címét vizsgálja meg, és a MAC-címtáblája (CAM-tábla) alapján dönti el, melyik porton továbbítsa a keretet. Az IP-címeket a forgalomirányító dolgozza fel."
   },
   {
     "id": "osz-2018-6_2",
@@ -8644,7 +9090,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A /24-es maszk (255.255.255.0) mellett a 192.168.1.0 maga a hálózati cím (minden állomásbit 0), így nem adható ki egyetlen interfésznek vagy átjárónak sem; az érvényes tartomány 192.168.1.1 és 192.168.1.254 között van."
   },
   {
     "id": "osz-2018-7_2",
@@ -8663,7 +9110,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A forgalomirányító irányítótáblája a cél IP-alhálózatokat (előtag és maszk) rendeli a következő ugrás IP-címéhez és/vagy a kimenő interfészhez. Az IP- és MAC-cím párosokat az ARP-tábla tárolja."
   },
   {
     "id": "osz-2018-8_2",
@@ -8682,7 +9130,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az UDP kapcsolatmentes, nincs háromutas kézfogás, nyugtázás, újraküldés vagy ablakozás, így jóval kisebb a fejléc (8 bájt) és a késleltetés. Ezért időkritikus alkalmazásokhoz (pl. VoIP, élő videó, online játék) ideális."
   },
   {
     "id": "osz-2018-9_2",
@@ -8701,7 +9150,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az SSH alapértelmezett portja a TCP 22. A többi páros hibás: az FTP a 20-as (adat) és 21-es (vezérlés), az SMTP a 25-ös, a Telnet a 23-as, míg a 69-es UDP port a TFTP-hez tartozik."
   },
   {
     "id": "osz-2018-10_2",
@@ -8720,7 +9170,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A /27-es maszknál 32 − 27 = 5 hostbit marad, így a blokkméret 2⁵ = 32. A 149.51.28.32/27 alhálózat tartománya .32-től .63-ig tart (a következő hálózat 32 + 32 = .64), tehát a szórási címe 149.51.28.63."
   },
   {
     "id": "osz-2018-11_2",
@@ -8739,7 +9190,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A VLAN-ok logikai alhálózatokra, azaz különálló szórási tartományokra bontják a kapcsoló portjait, csökkentve a felesleges broadcast forgalmat. A Frame Relay címek feloldását nem VLAN, hanem az Inverse ARP végzi."
   },
   {
     "id": "osz-2018-12_2",
@@ -8758,7 +9210,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az STP (Spanning Tree Protocol, IEEE 802.1D) a redundáns kapcsolatok közül blokkolja a hurkot okozó portokat, így megakadályozza a szórási viharokat. Az SSH és az SFTP biztonságos távoli elérést, illetve fájlátvitelt nyújt."
   },
   {
     "id": "osz-2018-13_2",
@@ -8777,7 +9230,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A tárol és továbbít (store-and-forward) mód a teljes keret beérkezése után FCS (CRC) ellenőrzéssel kiszűri és eldobja a hibás kereteket. A közvetlen mód nem ellenőriz, a töredékmentes csak az első 64 bájtot vizsgálja."
   },
   {
     "id": "osz-2018-14_2",
@@ -8796,7 +9250,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Egy hub minden portja egyetlen közös ütközési zónába tartozik, míg a kapcsoló minden portja külön ütközési zónát alkot. A csere után tehát a korábbi 1 helyett portonként egy-egy, összesen több ütközési zóna lesz."
   },
   {
     "id": "osz-2018-15_2",
@@ -8815,7 +9270,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A HDLC (High-Level Data Link Control) egy 2. rétegbeli, szinkron soros WAN beágyazási protokoll. A HDMI digitális videó-, a MIDI zenei adat-, a DMI pedig rendszer- vagy hardverinterfész-szabvány."
   },
   {
     "id": "osz-2018-16",
@@ -8834,7 +9290,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A 48 bites Ethernet MAC-cím első 24 bitje (3 bájtja) az OUI (Organizationally Unique Identifier), amely a gyártót azonosítja az IEEE nyilvántartásában. A második 24 bit a gyártó által kiosztott egyedi azonosító."
   },
   {
     "id": "osz-2018-17_2",
@@ -8854,7 +9311,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A RIPv2 távolságvektor-alapú protokollként kizárólag az ugrásszámot (hop count) használja metrikának, legfeljebb 15 ugrásig (16 már elérhetetlen). A sávszélességet és késleltetést a fejlettebb protokollok (pl. OSPF, EIGRP) figyelik."
   },
   {
     "id": "osz-2018-18_2",
@@ -8873,7 +9331,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az IPv6 protokollban nem létezik szórásos (broadcast) címzés, szerepét a csoportos (multicast) vette át. Az ff02::1 a helyi hálózat minden csomópontját elérő multicast, a fe80::1 pedig link-local unicast cím."
   },
   {
     "id": "osz-2018-19_2",
@@ -8893,7 +9352,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A MAC-cím elárasztás (CAM table overflow) hamis forráscímekkel megtölti a kapcsoló MAC-tábláját, ezért a portbiztonság (port security) korlátozza a portonként megtanulható dinamikus MAC-címek maximális számát."
   },
   {
     "id": "osz-2018-20_2",
@@ -8912,7 +9372,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A lebegő (floating) statikus útvonal tartalékútvonalként szolgál: az alapértelmezett 1 helyett az elsődleges útvonalnál nagyobb adminisztratív távolságot kap, így csak annak kiesésekor kerül be az irányítótáblába."
   },
   {
     "id": "osz-2018-21_2",
@@ -8931,7 +9392,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az SSID szórásának tiltása nem helyettesíti a titkosítást vagy a hitelesítést, mivel a hálózat neve a csatlakozási (probe, association) keretekben nyílt szövegként továbbra is lehallgatható, így nem egyenértékű a WPA2 védelemmel."
   },
   {
     "id": "osz-2018-23_2",
@@ -8950,7 +9412,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az U (rack unit) a szabványos 19 hüvelykes rackszekrényekbe szerelhető eszközök magasságának egysége (1U = 1,75 hüvelyk, azaz 44,45 mm). A 2U tehát az eszköz fizikai méretét, pontosan 88,9 mm-es magasságát jelzi."
   },
   {
     "id": "osz-2018-24_2",
@@ -8969,7 +9432,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az RFC 2131 szabvány szerinti DHCP-üzenetek között szerepel a DHCPDISCOVER, DHCPOFFER, DHCPREQUEST, DHCPACK, DHCPNAK, DHCPDECLINE, DHCPRELEASE és DHCPINFORM. DHCPDENY nevű üzenet nem létezik."
   },
   {
     "id": "osz-2018-b51",
@@ -8988,7 +9452,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az R = ρ·l/A képletben a kör keresztmetszete A = d²·π/4, így kétszeres átmérő esetén A a 2² = 4-szeresére nő. Azonos anyag és hossz mellett az ellenállás ezért a negyedére (R/4) csökken."
   },
   {
     "id": "osz-2018-b53",
@@ -9008,7 +9473,8 @@
       1,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A Wheatstone-híd akkor kiegyenlített, ha a két ág közti feszültség nulla, vagyis mindkét feszültségosztó azonos arányban oszt (R₁/R₂ = R₃/R₄). Ez nem követeli meg, hogy az ellenállások egyformák legyenek."
   },
   {
     "id": "osz-2018-b54",
@@ -9027,7 +9493,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A Coulomb-törvény szerint F = k·Q₁·Q₂/r², ahol k ≈ 9·10⁹ N·m²/C² és 1 As = 1 C. Behelyettesítve F = 9·10⁹·(1·1)/1² = 9·10⁹ N (az opció 9.109 alakja a felső index kisimulása miatti 9·10⁹ N)."
   },
   {
     "id": "osz-2018-b57",
@@ -9046,7 +9513,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az admittancia (Y = 1/Z = G + jB, egysége siemens, S) az impedancia reciproka, vagyis a váltakozó áramú komplex vezetőképesség. Nem azonos a tisztán ohmos vezetőképességgel (G, konduktancia)."
   },
   {
     "id": "osz-2018-b59",
@@ -9065,7 +9533,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A soros RC kapcsolás határfrekvenciája fh = 1/(2πRC). Behelyettesítve: 1/(2π · 3200 Ω · 100·10⁻⁹ F) ≈ 497,4 Hz, ami kerekítve 500 Hz."
   },
   {
     "id": "osz-2018-b60",
@@ -9085,7 +9554,8 @@
       0,
       1
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "Tekercs jósági tényezője Q = ωL/R, amely egyenlő a meddő és a veszteségi teljesítmény arányával (I²X_L / I²R), valamint a fáziseltolás tangensével (tan φ = X_L/R)."
   },
   {
     "id": "osz-2017-1",
@@ -9106,7 +9576,8 @@
     "correct": [
       4
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az USB 2.0 (Hi-Speed) szabvány elméleti maximális jelátviteli sebessége 480 Mbit/s (60 MB/s). Összehasonlításképp az USB 1.1 legfeljebb 12 Mbit/s, az USB 3.0 pedig 5 Gbit/s sebességre képes."
   },
   {
     "id": "osz-2017-2",
@@ -9126,7 +9597,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A RAID 0+1 kombinálja a csíkozást (RAID 0) és a tükrözést (RAID 1), így egyszerre növeli a sebességet és biztosít hibatűrést (redundanciát). Megvalósításához legalább 4 merevlemez szükséges."
   },
   {
     "id": "osz-2017-3",
@@ -9145,7 +9617,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A telefonon történő megtévesztés és jelszókicsalás a pszichológiai manipulációra épülő social engineering (társadalmi mérnökség, konkrétan vishing). A DDoS túlterhelés, a SPAM kéretlen levél, a phishing főként elektronikus üzenetes csalás."
   },
   {
     "id": "osz-2017-4",
@@ -9165,7 +9638,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A UAC (User Account Control, felhasználói fiókok felügyelete) megakadályozza a programok észrevétlen emelt jogú futását: rendszergazdai jogosultság igénylésekor jóváhagyási ablakkal figyelmezteti a felhasználót."
   },
   {
     "id": "osz-2017-5",
@@ -9184,7 +9658,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A 169.254.0.0/16 (RFC 3927) tartomány az APIPA (Automatic Private IP Addressing) helyi kapcsolatú címtartománya. Az ügyfél automatikusan innen oszt magának IP-címet, ha nem ér el DHCP-kiszolgálót."
   },
   {
     "id": "osz-2017-6",
@@ -9203,7 +9678,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az USB (Universal Serial Bus) üzem közben is csatlakoztatható, szabványos külső perifériacsatlakozó. Ezzel szemben az IDE adatkábel és a Berg tápcsatlakozó kizárólag a gépházon belüli belső csatlakozó."
   },
   {
     "id": "osz-2017-7",
@@ -9222,7 +9698,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A rendszerindítási (boot) sorrendet az alaplap firmware-ének beállításaiban, vagyis a BIOS (illetve UEFI) menüjében adhatjuk meg. A POST csak az öntesztet végzi, a Vezérlőpult és az Eszközkezelő pedig már az operációs rendszer része."
   },
   {
     "id": "osz-2017-8",
@@ -9241,7 +9718,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A féreg (worm) hálózati sebezhetőségeket kihasználva, gazdaprogram és felhasználói beavatkozás nélkül képes önállóan terjedni. A vírus futtatható gazdafájlhoz kötődik, a trójai pedig hasznos programnak álcázza magát."
   },
   {
     "id": "osz-2017-9",
@@ -9260,7 +9738,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Hagyományos MBR partíciós táblán egyszerre legfeljebb 1 aktív partíció jelölhető ki egy fizikai lemezen. Így a BIOS indításkor egyértelműen tudja, melyik elsődleges partícióról kell betöltenie a rendszerindítót."
   },
   {
     "id": "osz-2017-10",
@@ -9279,7 +9758,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A tintasugaras nyomtatók termikus vagy piezoelektromos fúvókákkal juttatják a tintacseppeket a papírra. Az égetőmű (fixáló) a lézernyomtatók eleme, több indigós példányt pedig a mátrixnyomtatók készítenek."
   },
   {
     "id": "osz-2017-11",
@@ -9298,7 +9778,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Merevlemezen (HDD) az idővel szétszórt fájlrészek növelik a fej pozicionálási idejét. A töredezettségmentesítő összefüggő területekre rendezi a klasztereket, így adatvesztés nélkül gyorsítja az olvasást és az írást."
   },
   {
     "id": "osz-2017-12",
@@ -9317,7 +9798,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Hexadecimálisból binárisba minden számjegy 4 bitre bontható: B₁₆ = 11₁₀ = 1011₂, 2₁₆ = 2₁₀ = 0010₂. Összefűzve a B2₁₆ érték 8 bites bináris alakja 10110010₂ (decimálisan 178₁₀)."
   },
   {
     "id": "osz-2017-13",
@@ -9336,7 +9818,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az SSD (Solid-State Drive) mozgó alkatrész nélküli, NAND flash félvezető memóriacellákra épülő háttértár. A HDD és az FDD mágneses, a DVD pedig optikai adathordozó."
   },
   {
     "id": "osz-2017-14",
@@ -9355,7 +9838,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A processzor órajelét hertzben, jellemzően gigahertzben (GHz = 10⁹ ciklus/s) adjuk meg. A DPI a felbontás, a Gbps az adatátviteli sebesség mértékegysége, az FSB pedig egy síntípus."
   },
   {
     "id": "osz-2017-15",
@@ -9374,7 +9858,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Egy 64 bites (8 B) DDR3-1333 modul valós elméleti sávszélessége 1333 MT/s × 8 B = 10 664 MB/s (≈ 10,67 GB/s, PC3-10600). Egyik opció sem helyes; a vizsgakulcs a 1667 MB/s értéket jelöli meg (feltehetően 1333 × 10 / 8 téves számításból)."
   },
   {
     "id": "osz-2017-16",
@@ -9394,7 +9879,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A BD-RE (Blu-ray Disc Recordable Erasable) jelöli az újraírható Blu-ray lemezt. A BD-R csak egyszer írható, a DVD-nél megszokott -RW vagy +RW jelölést pedig a Blu-ray szabvány nem használja."
   },
   {
     "id": "osz-2017-17",
@@ -9413,7 +9899,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az OLED (Organic Light-Emitting Diode) kijelzőben szerves vegyület réteg bocsát ki fényt elektromos áram hatására, külön háttérvilágítás nélkül. A CRT elektronágyúval, a plazma gázkisüléssel, a DLP mikrotükrökkel működik."
   },
   {
     "id": "osz-2017-18",
@@ -9432,7 +9919,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az optikai kábel elektromos áram helyett fényimpulzusokkal továbbítja az adatokat üveg- vagy műanyagszálban. Ezért teljesen érzéketlen az elektromágneses zavarásra (EMI/RFI), ellentétben a réz alapú kábelekkel."
   },
   {
     "id": "osz-2017-19",
@@ -9451,7 +9939,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az Android nyílt forráskódú, Linux-kernelre és az AOSP projektre épülő mobil operációs rendszer. Ezzel szemben az Apple iOS és a Microsoft Windows Phone zárt forráskódú rendszerek."
   },
   {
     "id": "osz-2017-20",
@@ -9470,7 +9959,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A SODIMM (Small Outline DIMM) az asztali DIMM moduloknál jóval rövidebb kivitelű memória, amelyet kifejezetten laptopok és kis méretű gépek helytakarékos foglalataiba terveztek."
   },
   {
     "id": "osz-2017-21",
@@ -9489,7 +9979,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Videokártya vásárlásakor a fizikai és villamos kompatibilitás alapfeltétele a megfelelő alaplapi bővítőhely (pl. PCIe x16). Eltérő csatlakozó esetén a kártya egyáltalán nem szerelhető be a gépbe."
   },
   {
     "id": "osz-2017-23",
@@ -9508,7 +9999,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A Windows 7 alapértelmezett fájlrendszere az NTFS, amely támogatja a 4 GB feletti fájlokat, a naplózást, a jogosultságokat (ACL) és a titkosítást. A FAT32/exFAT ezekből kevesebbet tud, az ext4 pedig Linux fájlrendszer."
   },
   {
     "id": "osz-2017-25",
@@ -9527,7 +10019,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az IEEE 802.3i (10Base-T) szabványú, 10 Mbit/s-os csavart érpáras Ethernet hálózat magában foglalja a passzív kábeleket és RJ-45 csatlakozókat, az aktív ismétlőket/hubokat, valamint a kábelrendező elemeket is."
   },
   {
     "id": "osz-2017-1_2",
@@ -9546,7 +10039,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Auto-MDIX nélkül azonos típusú eszközök (például két kapcsoló vagy két PC) között keresztkötésű (crossover) kábel kell, hogy az adó (Tx) érpár a másik vevő (Rx) párjára csatlakozzon. A PC–switch és router–hub egyenes, a konzol fordított (rollover) kábelt kér."
   },
   {
     "id": "osz-2017-2_2",
@@ -9565,7 +10059,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A CSMA/CD állomás ütközés észlelésekor azonnal abbahagyja az adást (zavaró jam jel küldésével), majd véletlenszerű időt (binary exponential backoff) vár az újrapróbálkozás előtt, hogy csökkentse az ismételt ütközés esélyét."
   },
   {
     "id": "osz-2017-3_2",
@@ -9584,7 +10079,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A 100BASE-TX (Fast Ethernet) full duplex módban is két csavart érpárt használ az RJ-45 csatlakozón: az 1–2-es és a 3–6-os érintkezőket (egyik adásra, másik vételre). Mind a négy érpárra az 1000BASE-T (Gigabit Ethernet) esetén van szükség."
   },
   {
     "id": "osz-2017-4_2",
@@ -9603,7 +10099,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A szállítási (Transport) réteg mind az OSI, mind a TCP/IP modellben ugyanazzal a névvel és szereppel bír: a végpontok közötti adatátvitelt és portszámokkal való azonosítást látja el (TCP, UDP). Az alkalmazási réteg csak névben egyezik."
   },
   {
     "id": "osz-2017-6_2",
@@ -9622,7 +10119,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A munkaállomás a maszk alapján dönti el, hogy a cél IP-cím saját alhálózatban van-e: helyi célhoz közvetlenül, ARP segítségével küld keretet. Az alapértelmezett átjáróra (routerre) csak alhálózaton kívüli cél esetén van szükség."
   },
   {
     "id": "osz-2017-7_2",
@@ -9641,7 +10139,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az osztályalapú IPv4-címzésben a D osztály (224.0.0.0–239.255.255.255, első bitjei: 1110) szolgál csoportcímzésre (multicast). Az A, B és C osztály egyedi (unicast) címeket, az E osztály kísérleti tartományt tartalmaz."
   },
   {
     "id": "osz-2017-8_2",
@@ -9660,7 +10159,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A router irányítótáblája a cél IP-alhálózatokat és a hozzájuk tartozó továbbítási irányt (következő ugrás IP-címe és/vagy kimenő interfész) tárolja. MAC–IP párok az ARP-táblában, MAC–port párok pedig a kapcsoló MAC-táblájában szerepelnek."
   },
   {
     "id": "osz-2017-9_2",
@@ -9679,7 +10179,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Mind a TCP, mind az UDP a szállítási rétegben forrás- és célportszámokkal azonosítja az alkalmazásokat (multiplexelés). A háromfázisú kézfogás, az ablakozás és az újraküldés kizárólag a kapcsolat-orientált TCP jellemzői."
   },
   {
     "id": "osz-2017-10_2",
@@ -9698,7 +10199,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A DNS (Domain Name System, UDP/TCP 53-as port) alkalmazási rétegbeli protokoll, amely domainneveket fordít IP-címekre. A TCP a szállítási (4.), a HDLC az adatkapcsolati (2.) réteg része, az ARP pedig a 2. és 3. réteg között működik."
   },
   {
     "id": "osz-2017-11_2",
@@ -9717,7 +10219,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A /27-es maszknál 32 − 27 = 5 hostbit marad, így a blokkméret 2⁵ = 32. A 90 az 192.168.127.64-es alhálózatba esik (következő hálózat: .96), ezért a szórási cím 96 − 1 = 95, vagyis 192.168.127.95."
   },
   {
     "id": "osz-2017-12_2",
@@ -9736,7 +10239,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A nemfelejtő flash memória őrzi kikapcsolt állapotban a Cisco IOS operációs rendszer képfájlját. Az NVRAM az indítókonfigurációt (startup-config), a RAM a futó konfigurációt, a ROM pedig az indítókódot (POST, ROMMON) tárolja."
   },
   {
     "id": "osz-2017-13_2",
@@ -9756,7 +10260,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A VLAN (Virtual LAN) logikailag elkülönített szórási tartományokra (broadcast domain) bontja a kapcsoló portjait. Így a szórási forgalom csak az adott VLAN-on belül terjed, ami csökkenti a terhelést és javítja a biztonságot."
   },
   {
     "id": "osz-2017-14_2",
@@ -9775,7 +10280,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az STP (Spanning Tree Protocol, IEEE 802.1D) a redundáns linkek logikai blokkolásával megszünteti a 2. rétegbeli hurkokat, megakadályozva a szórási viharokat. A VTP VLAN-adatbázist szinkronizál, az SNMP felügyel, a CDP szomszédokat derít fel."
   },
   {
     "id": "osz-2017-15_2",
@@ -9794,7 +10300,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A kapcsolók három szabványos továbbítási módja a tárol és továbbít (store-and-forward), a töredékmentes (fragment-free) és a közvetlen (cut-through) kapcsolás. Prioritásos kapcsolási mód nem létezik."
   },
   {
     "id": "osz-2017-16_2",
@@ -9813,7 +10320,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A hub összes portja egyetlen közös ütközési zónába (collision domain) esik, míg a kapcsoló minden portja külön ütközési zónát képez. Ezért egy N portos hub cseréje kapcsolóra 1-ről N-re növeli az ütközési zónák számát."
   },
   {
     "id": "osz-2017-17_2",
@@ -9833,7 +10341,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A CHAP háromlépéses kérdés-felelet eljárást és MD5 kivonatot használ véletlen kihívásértékkel, így nem küld nyílt jelszót és véd a visszajátszás ellen. A PAP ezzel szemben nyílt szövegként továbbítja a hitelesítő adatokat."
   },
   {
     "id": "osz-2017-18_2",
@@ -9852,7 +10361,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A WPA (Wi-Fi Protected Access) a vezeték nélküli hálózatok hitelesítési és titkosítási biztonsági szabványa. A WAP hozzáférési pontot (vagy régi mobilprotokollt), a PAN személyi hálózatot, a VTP pedig VLAN-szinkronizációs protokollt jelent."
   },
   {
     "id": "osz-2017-19_2",
@@ -9871,7 +10381,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az OUI (Organizationally Unique Identifier) a 48 bites MAC-cím első 24 bitje (6 hexadecimális jegye), amelyet az IEEE oszt ki a gyártónak. A hátralévő 24 bit a gyártó által adott egyedi eszközazonosító."
   },
   {
     "id": "osz-2017-20_2",
@@ -9890,7 +10401,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Egy Cisco 802.1Q trönkport alapbeállítás szerint minden VLAN (1–4094) forgalmát továbbítja. Trönköt a DTP egyeztet (nem a VTP), egy trönkön csak egy natív VLAN lehet, és az adat + hang VLAN páros az access port jellemzője."
   },
   {
     "id": "osz-2017-21_2",
@@ -9909,7 +10421,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A trójai program hasznos vagy ártalmatlan alkalmazásnak álcázza magát, ezért a felhasználó maga futtatja vagy telepíti. A féreg ezzel szemben felhasználói közreműködés nélkül, hálózaton keresztül terjed."
   },
   {
     "id": "osz-2017-22",
@@ -9928,7 +10441,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A különböző VLAN-ok külön szórási tartományok és általában külön IP-alhálózatok, így 2. rétegbeli eszközzel elkülönülnek. A köztük lévő adatátvitelhez 3. rétegbeli forgalomirányítás (router vagy Layer 3 switch) szükséges."
   },
   {
     "id": "osz-2017-24",
@@ -9947,7 +10461,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az FE80::/10 tartomány az IPv6 link-local címeié, amelyek csak az adott helyi szegmensen érvényesek és a router nem továbbítja őket. A localhost cím az ::1, a csoportcímek pedig az FF00::/8 tartományba esnek."
   },
   {
     "id": "osz-2017-1_3",
@@ -9967,7 +10482,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Tízes számrendszerben: 255₁₀ = FF₁₆ (nem 100₁₆ = 256), 11001000₂ = 200₁₀, 1010000₂ = 80₁₀ < 70₁₆ = 112₁₀ (ez igaz!), míg DD₁₆ = 13·16 + 13 = 221₁₀, így 222₁₀ > DD₁₆. A megadott kulcs (222₁₀ < DD₁₆) hibás; matematikailag a 1010000₂ < 70₁₆ állítás igaz."
   },
   {
     "id": "osz-2017-2_3",
@@ -9986,7 +10502,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A firmware a hardver nemfelejtő memóriájába (ROM, flash) beégetett alacsony szintű program, amely az eszköz alapvető működését vezérli (pl. BIOS/UEFI). A forráskódot fordító segédprogram a compiler."
   },
   {
     "id": "osz-2017-3_3",
@@ -10005,7 +10522,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A 1010₂ bináris szám értéke 1×8 + 0×4 + 1×2 + 0×1 = 10₁₀, így a különbség 200 − 10 = 190₁₀. Hexadecimálisan 190 = 11×16 + 14, ahol 11 = B és 14 = E, tehát az eredmény BE₁₆."
   },
   {
     "id": "osz-2017-4_3",
@@ -10024,7 +10542,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az adatok és a rajtuk végzett műveletek zárt rendszere az adattípus (vagy objektumorientált osztály) fogalma, nem az algoritmusé. Az algoritmus nyelvtől független, véges lépéssorozat, amely egyértelmű utasításokkal ad eredményt."
   },
   {
     "id": "osz-2017-5_2",
@@ -10043,7 +10562,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az első elemet a mögötte lévőkkel összehasonlító módszer valójában cserés rendezés, amelyet régebbi tananyagok buborékrendezésként is említettek (a klasszikus változat szomszédos elemeket cserél). Az első opció rekurzív oszd meg és uralkodj, a negyedik minimumkiválasztás."
   },
   {
     "id": "osz-2017-6_3",
@@ -10062,7 +10582,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Behelyettesítve: A xor C = 0, negáltja 1, így D or 1 = 0 or 1 = 1. A jobb oldalon B or C = 0, negáltja 1, ezért A and 1 = 0 and 1 = 0, a teljes kifejezés pedig 1 xor 0 = 1."
   },
   {
     "id": "osz-2017-7_3",
@@ -10081,7 +10602,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Minden hexadecimális számjegy 4 bitet képvisel: 0 = 0000, 3 = 0011, 4 = 0100, F = 1111. Bájtonként átváltva: 00→0000 0000, 40→0100 0000, F4→1111 0100, 43→0100 0011, 04→0000 0100, F3→1111 0011."
   },
   {
     "id": "osz-2017-8_3",
@@ -10100,7 +10622,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A ciklus minden lépésben megfelezi a [E, V] keresési tartományt az I = (E+V) div 2 középső indexszel, csökkenő sorrendben rendezett tömbben elvetve az egyik felet. Ez a bináris (logaritmikus) keresés, amelynek lépésszáma O(log n)."
   },
   {
     "id": "osz-2017-9_3",
@@ -10119,7 +10642,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "MS Accessben az érvényességi szöveg (Validation Text) akkor jelenik meg, ha a bevitt adat megsérti az érvényességi szabályt. A táblakészítő lekérdezés másik adatbázisba is hozhat létre táblát, a frissítés SQL parancsa pedig az UPDATE, nem a MODIFY."
   },
   {
     "id": "osz-2017-10_3",
@@ -10138,7 +10662,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A logikai alapműveletek közül a NOT (tagadás) elsőrendű (unáris, egyoperandusú) művelet, mivel egyetlen logikai változót invertál. Az AND, OR és XOR másodrendű (kétoperandusú) műveletek."
   },
   {
     "id": "osz-2017-11_3",
@@ -10157,7 +10682,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "SQL-ben a WHERE záradék szűri ki a feltételnek megfelelő sorokat. A SELECT adatlekérdezésre való (törlésre a DELETE), az ORDER BY sorba rendez (csoportosításra a GROUP BY), frissítésre pedig az UPDATE szolgál (FRESS nem létezik)."
   },
   {
     "id": "osz-2017-12_3",
@@ -10176,7 +10702,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A WHERE ágban a <= 3000 a 3000 Ft-ot is beleérti, a <> \"Győr\" kizárja Győrt, a fiú=Yes pedig a nemet szűri. Az ORDER BY ösztöndíj alapértelmezetten növekvő sorrendbe (ASC) rendezi a találatokat."
   },
   {
     "id": "osz-2017-13_3",
@@ -10195,7 +10722,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A C# a Microsoft által fejlesztett, .NET alapú, széles körben használt objektumorientált programozási nyelv. A többi opció (Forcom, C% és a mínuszos C-változat) ebben a tananyagban nem elismert, illetve kitalált elnevezés."
   },
   {
     "id": "osz-2017-14_3",
@@ -10214,7 +10742,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A while (r <= 0 || r > 10) feltétel miatt csak 0 < r ≤ 10 (maximum 10) sugarat fogad el a program. Ezután kiszámítja és kiírja a gömb felszínét (A = 4·r²·π) és térfogatát (V = 4·r³·π / 3)."
   },
   {
     "id": "osz-2017-15_3",
@@ -10233,7 +10762,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Relációs adatbázisban egy táblán belül minden mező (oszlop) nevének egyedinek kell lennie az egyértelmű hivatkozás miatt. A kapcsolómezős összekötés, több kapcsolat és az UPDATE adatváltoztató hatása mind valós."
   },
   {
     "id": "osz-2017-16_3",
@@ -10252,7 +10782,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az informatika a 2-es (bináris), 8-as (oktális) és 16-os (hexadecimális) számrendszert használja, mivel alapjuk kettőhatvány és jól illeszkedik a bitekhez. Az 5-ös (pentális) számrendszert nem használja."
   },
   {
     "id": "osz-2017-18_3",
@@ -10271,7 +10802,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az összegzés, a minimum-maximum keresés és az átlagszámítás egyszerű sorozatfeldolgozási feladatok, míg a prímtényezős felbontás ettől eltérő oszthatósági algoritmust igényel (az eredeti algoritmusábra itt hiányzik)."
   },
   {
     "id": "osz-2017-19_3",
@@ -10290,7 +10822,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A HTML (HyperText Markup Language) weboldalak szerkezetének és tartalmának leírására szolgáló jelölőnyelv. Stíluslapokat a CSS hoz létre, a v.7.2 pedig kitalált verziószám (a szabvány a HTML Living Standard / HTML5)."
   },
   {
     "id": "osz-2017-20_3",
@@ -10309,7 +10842,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A virtuális metódus polimorfizmust és késői (dinamikus) kötést biztosít: tényleges címe futási időben dől el az objektum valós típusa alapján. A statikus kötésű metódusok címe már fordítási időben feloldódik."
   },
   {
     "id": "osz-2017-21_3",
@@ -10328,7 +10862,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A lebegőpontos szám, a logikai érték és az iskolai tananyagban gyakran ide sorolt karakterlánc helyett a racionális szám (tört számláló-nevező pár) nem beépített elemi adattípus a szokásos programozási nyelvekben."
   },
   {
     "id": "osz-2017-22_2",
@@ -10347,7 +10882,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A hivatkozási integritást biztosító idegenkulcs-kényszer (FOREIGN KEY constraint) ON DELETE CASCADE opcióval eléri, hogy egy szülőrekord törlésekor a másik tábla kapcsolódó rekordjai is automatikusan törlődjenek."
   },
   {
     "id": "osz-2017-23_2",
@@ -10366,7 +10902,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az index rendezett keresőstruktúrát (pl. B-fát) épít fel a kiválasztott oszlopokon, így gyorsítja a lekérdezések keresését és szűrését. A redundanciát nem csökkenti, és extra tárhelyet foglal, nem kisebb méretet ad."
   },
   {
     "id": "osz-2017-24_2",
@@ -10386,7 +10923,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A GROUP BY Szállítókód szállítónként képez csoportot, az Avg(Egységár) kiszámítja az átlagot, a HAVING pedig az 5000 Ft feletti átlagú szállítókra szűr. A terméknevek nem is szerepelnek a SELECT listában."
   },
   {
     "id": "osz-2017-25_2",
@@ -10406,7 +10944,8 @@
       1,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "SQL-ben a NULL hiányzó vagy ismeretlen értéket jelöl: nem egyenlő sem a 0 számmal, sem az üres karakterlánccal, így a 2. állítás igaz. A 4. állítás tévesen azonosítja a NULL-t a nulla hosszú mezővel, ezért a kétválaszos kulcs ellentmondásos."
   },
   {
     "id": "osz-2017-1_4",
@@ -10425,7 +10964,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Kiegyenlített Wheatstone-hídban a két osztólánc közti feszültség nulla, vagyis R₁/R₂ = R₃/R₄. Keresztbe szorozva R₁·R₄ = R₂·R₃ adódik, tehát a szemközti ágak ellenállásainak szorzata egyezik meg."
   },
   {
     "id": "osz-2017-B",
@@ -10444,7 +10984,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Párhuzamos kapcsolásnál a vezetőképességek adódnak össze: 1/R_e = 1/R₁ + 1/R₂ + …, ami mindig nagyobb a legnagyobb tag reciprokánál. Így az eredő ellenállás kisebb a legkisebb résztvevő ellenállásnál."
   },
   {
     "id": "osz-2017-C",
@@ -10463,7 +11004,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A fajlagos ellenállás (ρ = R·A/l, SI-egysége Ω·m) anyagi állandó: számszerűen egy egységnyi hosszúságú és egységnyi keresztmetszetű darab ellenállását adja meg."
   },
   {
     "id": "osz-2017-D",
@@ -10482,7 +11024,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Sorosan kapcsolt kondenzátoroknál a reciprokok adódnak össze: 1/C_e = 1/3 + 1/3 + 1/3 = 1 nF⁻¹, ezért C_e = 1 nF. Egyforma értékeknél egyszerűen C_e = C / n = 3 nF / 3 = 1 nF."
   },
   {
     "id": "osz-2017-E",
@@ -10502,7 +11045,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A tekercs induktivitása L = μ₀·μr·N²·A / l, tehát négyzetesen arányos a menetszámmal (N). Ha N a kétszeresére nő, L a 2² = 4-szeresére emelkedik."
   },
   {
     "id": "osz-2017-F",
@@ -10523,7 +11067,8 @@
       1,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "Az impedancia (Z = R + jX = 1/Y) a váltakozó áramú áramkör teljes áramkorlátozó hatása, amely a rezisztenciát (R) és a reaktanciát (X) együtt foglalja magában, és az admittancia reciproka. A veszteségmentes hatás önmagában a reaktancia."
   },
   {
     "id": "osz-2017-G",
@@ -10543,7 +11088,8 @@
       1,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "Soros RC tag határfrekvenciáján (−3 dB-es pont) a kapacitív reaktancia megegyezik az ellenállással: XC = R. Ebből 1/(2πfhC) = R, vagyis fh = 1/(2πRC), az impedancia nagysága pedig ekkor √2·R (nem R)."
   },
   {
     "id": "osz-2017-H",
@@ -10563,7 +11109,8 @@
       1,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "Párhuzamos RLC körben rezonancián az induktív és kapacitív ágak áramai kioltják egymást, így a meddő vezetés nulla. Ezért a kör impedanciája ekkor maximális értékű, és pontosan megegyezik az R ohmos ellenállással."
   },
   {
     "id": "osz-2016-3",
@@ -10583,7 +11130,8 @@
       1,
       2
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "Virtuális gépeknél minden vendégrendszer külön memóriát és processzoridőt igényel, ezért a nagy RAM-kapacitás és a megfelelő (virtualizációt támogató, többmagos) CPU a legfontosabb. A grafikus kártya jellemzően másodlagos szempont."
   },
   {
     "id": "osz-2016-4",
@@ -10607,7 +11155,8 @@
       3,
       5
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A szubsztraktív (kivonó) színkeverést a nyomdaipar alkalmazza CMYK (cián, bíbor, sárga, fekete) alapszínekkel. A többi négy állítás az additív (RGB, monitoros) modellre utal, vagy hibás alapszíneket (türkizkék, kék) sorol fel."
   },
   {
     "id": "osz-2016-5",
@@ -10627,7 +11176,8 @@
       1,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A RAID 0+1 (csíkozott tükrözés) és a RAID 1+0 (tükrözött csíkozás) szabványos, kombinált tömbszintek. A RAID 1+2 és a RAID 3+4 nem létező, mesterségesen kitalált kombinációk."
   },
   {
     "id": "osz-2016-6",
@@ -10646,7 +11196,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A Windows 7 Starter Edition kizárólag 32 bites (x86) kiadásban jelent meg, így nem készült belőle natív 64 bites (x64) változat. A Windows 7 Ultimate és a Windows 8.1 már 64 bites kiadásban is támogatja az x64 architektúrát."
   },
   {
     "id": "osz-2016-7",
@@ -10668,7 +11219,8 @@
       2,
       4
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A CAD/CAM tervezőszoftverek nagy 3D modellekkel és számításokkal dolgoznak, ezért elsősorban nagy méretű operatív tárra és dedikált grafikus kártyára van szükségük. A hangkártya vagy a konkrét kimenet típusa nem kritikus."
   },
   {
     "id": "osz-2016-8",
@@ -10687,7 +11239,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Bár a hívó nem látja a munkatársat, a testtartás, a mosoly és a feszültség közvetlenül befolyásolja a hangszínt, a tempót és a légzést. Ezeket a paralingvisztikai jeleket telefonon keresztül is tisztán érzékeli az ügyfél."
   },
   {
     "id": "osz-2016-9",
@@ -10706,7 +11259,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az első szintű (Helpdesk / Tier 1) technikus az alapvető hibákat kezeli és továbbítja az összetettebb ügyeket. Nála a stabil informatikai alapok, a jó kommunikáció és a megbízható nyelvtudás a fő elvárás, nem a CCNP szintű minősítés."
   },
   {
     "id": "osz-2016-11",
@@ -10726,7 +11280,8 @@
       0,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A Ping of Death (halálos ping) a 65 535 bájtos IPv4-korlátot meghaladó ICMP Echo Request csomaggal bénít le sebezhető rendszereket. A 4. opció viszont automatizált gépkeresést ír le; a kulcsban a „3.” alpontszám félreolvasása lehet."
   },
   {
     "id": "osz-2016-12",
@@ -10745,7 +11300,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A rendszeres, 3-5 perc terhelés után jelentkező lefagyás tipikusan a CPU túlmelegedésére utal (pl. hibás hűtőventilátor, beszáradt hővezető paszta), amikor a termikus védelem leállítja vagy lefagyasztja a gépet."
   },
   {
     "id": "osz-2016-13",
@@ -10764,7 +11320,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az operációs rendszer eseménynaplója (Event Viewer) időbélyeggel és azonosítóval rögzíti a rendszer-, alkalmazás- és biztonsági hibákat, figyelmeztetéseket. Ezek a bejegyzések segítik a hibakeresést és az okok utólagos feltárását."
   },
   {
     "id": "osz-2016-15",
@@ -10784,7 +11341,8 @@
       0,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "Sűrített levegős tisztításkor rögzíteni kell a ventilátor lapátjait, hogy ne pörögjenek túl és ne sérüljön a csapágy (visszatermelt feszültség ellen is véd). A kulcs itt ellentmondásos, mert a szabad forgás segítését is megjelöli."
   },
   {
     "id": "osz-2016-1",
@@ -10805,7 +11363,8 @@
       1,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A felsoroltak közül kizárólag a WEP vezeték nélküli biztonsági szabvány. A WAP csapda (hozzáférési pont vagy régi mobilprotokoll, nem a WPA biztonsági protokoll), a VLAN és a VTP pedig vezetékes kapcsolói, 2. rétegbeli fogalmak."
   },
   {
     "id": "osz-2016-2",
@@ -10825,7 +11384,8 @@
       0,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "Egy C osztályú /24-es hálózatból 8 = 2³ egyenlő alhálózathoz 3 hostbitet kell kölcsönkérni, így a prefix 24 + 3 = /27 lesz. Az utolsó oktett 11100000₂ = 128 + 64 + 32 = 224, tehát a /27 és a 255.255.255.224 azonos maszkot jelöl."
   },
   {
     "id": "osz-2016-3_2",
@@ -10844,7 +11404,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A konzolkapcsolat sávon kívüli (out-of-band), soros vonalon történő elérés, ezért nem kell hozzá IP-cím, Telnet vagy SSH. A terminálprogramban a port mellett a helyes átviteli paramétereket (alapértelmezetten 9600 bit/s, 8N1) kell megadni."
   },
   {
     "id": "osz-2016-4_2",
@@ -10863,7 +11424,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Egy IPv6-címben a dupla kettőspont (::) legfeljebb egyszer szerepelhet a csupa nulla blokkok rövidítésére, mert két helyen használva nem egyértelmű, hová hány 0000 csoport kerül. A blokkon belüli kezdő nullák elhagyása csak opcionális."
   },
   {
     "id": "osz-2016-5_2",
@@ -10882,7 +11444,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az EUI-64 eljárás a 48 bites MAC-címből hoz létre 64 bites IPv6 interfész-azonosítót: kettévágja a MAC-címet, közé szúrja az FFFE értéket, és invertálja a 7. (U/L) bitet."
   },
   {
     "id": "osz-2016-7_2",
@@ -10901,7 +11464,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A VTP (VLAN Trunking Protocol) segítségével a Cisco kapcsolók automatikusan szinkronizálják a VLAN-információkat. Az STP hurkokat előz meg, a CDP szomszédos Cisco eszközöket derít fel, a RIP pedig útválasztó protokoll."
   },
   {
     "id": "osz-2016-9_2",
@@ -10920,7 +11484,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az Ethernet kapcsolók három szabványos továbbítási módja a tárol és továbbít (store-and-forward), a közvetlen (cut-through) és a töredékmentes (fragment-free, első 64 bájt ellenőrzése). Prioritásos kapcsolási mód nem létezik."
   },
   {
     "id": "osz-2016-10",
@@ -10941,7 +11506,8 @@
       1,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "Az ARP feladata kizárólag az ismert IPv4-címhez tartozó MAC-cím feloldása (3. opció). MAC-ből IP-t a RARP, hostnévből IP-t a DNS ad, a kapcsolóport-hozzárendelést pedig a switch saját MAC-táblája végzi."
   },
   {
     "id": "osz-2016-11_2",
@@ -10960,7 +11526,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A 2. rétegbeli kapcsoló a beérkező keret forrás MAC-címét és érkezési portját tárolja el a MAC-táblában (tanulás), IP-címeket nem vizsgál. Elárasztani minden egyéb portra csak ismeretlen cél MAC-cím esetén szokott."
   },
   {
     "id": "osz-2016-12_2",
@@ -10979,7 +11546,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az adminisztratív távolság (AD) egy 0 és 255 közötti szám, amely az útvonaltanuló protokoll megbízhatóságát rangsorolja (pl. közvetlen: 0, statikus: 1, OSPF: 110, RIP: 120). A router a kisebb AD-értékű forrást részesíti előnyben; a sebesség és ugrásszám metrika."
   },
   {
     "id": "osz-2016-13_2",
@@ -10998,7 +11566,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A szabványos 19 colos (482,6 mm) rackméret a szekrénybe építhető eszközök (szerverek, kapcsolók, patch panelek) szélességét adja meg. A magasságot nem colban, hanem rackegységben (U, ahol 1U = 44,45 mm) mérik."
   },
   {
     "id": "osz-2016-14",
@@ -11017,7 +11586,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A TCP/IP modell alkalmazási rétege összevonja az OSI modell felső három rétegét (alkalmazási, megjelenítési, viszonyréteg), így a neve megegyezik, de a funkcióköre tágabb. A szállítási rétegnek a neve és feladata is azonos."
   },
   {
     "id": "osz-2016-15_2",
@@ -11037,7 +11607,8 @@
       2,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A MAC-cím szűrés nem titkosít és nem számításigényes, ráadásul a lehallgatott MAC-cím könnyen hamisítható (spoofing). Emellett nem központilag menedzselhető (külön kell karbantartani az AP-n), ami vendéghálózaton nehezen kezelhető."
   },
   {
     "id": "osz-2016-2_2",
@@ -11056,7 +11627,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A kód 2-től növekvő osztóval osztja el a számot mindaddig, amíg maradék nulla, és minden sikeres osztónál kiírja azt. Mivel a kisebb prímtényezőket előbb teljesen kimeríti, összetett osztót sosem ír ki, így prímtényezős felbontást végez."
   },
   {
     "id": "osz-2016-4_3",
@@ -11075,7 +11647,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A compiler (fordítóprogram) a magas szintű forráskódot előre lefordítja gépi vagy köztes kódra. Ezzel szemben az interpreter futás közben értelmezi a kódot, a hibaszűrés pedig csak a fordítás mellékterméke."
   },
   {
     "id": "osz-2016-5_3",
@@ -11094,7 +11667,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Használat előtt a változót inicializálni kell (1), az állandó (konstans) csak egyszer kap értéket (3). A szelektor értékétől függő többágú elágazás a többszörös szelekció (2), a kétágú feltételes elágazás a kétszeres szelekció (4)."
   },
   {
     "id": "osz-2016-6_2",
@@ -11113,7 +11687,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A két operandus a 170 (10101010₂) és a 85 (01010101₂), amelyek bitenként pontosan egymás ellentétei. Egyetlen helyiértéken sem áll két 1-es bit egyszerre, így a bitenkénti AND eredménye 00000000₂ = 0."
   },
   {
     "id": "osz-2016-7_3",
@@ -11132,7 +11707,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Egy bájt 8 bit, ami 2⁸ = 256 értéket kódol. Kettes komplemens előjeles ábrázolásban a tartomány −2⁷-től 2⁷ − 1-ig, azaz −128-tól 127-ig tart; a 0..255 az előjel nélküli értékkészlet."
   },
   {
     "id": "osz-2016-9_3",
@@ -11153,7 +11729,8 @@
       1,
       2
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A buborékos rendezés mindig két szomszédos elemet hasonlít össze és cserél fel (4. opció). Az 1. állítás a minimumkiválasztásos, a 3. a rekurzív szétosztó rendezést (pl. összefésüléses), a 2. pedig hibás leírást ad, így ez a három nem igaz rá."
   },
   {
     "id": "osz-2016-10_2",
@@ -11172,7 +11749,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A verem (stack) LIFO (Last In, First Out) elvű adatszerkezet, ahol mindig a legutoljára berakott elem vehető ki először. Ezzel szemben a FIFO (First In, First Out) a sor (queue) működési elve."
   },
   {
     "id": "osz-2016-11_3",
@@ -11191,7 +11769,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A 3. normálforma (3NF) zárja ki a tranzitív függőségeket: egyetlen nem-kulcs oszlop sem függhet másik nem-kulcs oszloptól, csak közvetlenül a kulcstól. Az 1NF az atomi mezőket, a 2NF a részleges függőségek megszüntetését követeli meg."
   },
   {
     "id": "osz-2016-12_3",
@@ -11210,7 +11789,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "SQL-ben a származtatott mezőt a SELECT utasításban számoljuk ki és az AS kulcsszóval nevezzük el (ha az AFA oszlop a szorzószámot tárolja). Az UPDATE a tábla adatait módosítaná, nem listázna, a SELECT Brutto_Ar = alak pedig hibás szintaxis."
   },
   {
     "id": "osz-2016-13_3",
@@ -11229,7 +11809,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A do { ... } while (feltétel); szerkezet hátul tesztelő feltételes ciklus: a törzs legalább egyszer lefut, és a program csak a végén ellenőrzi az i < db+1 feltételt. Növekményes (for) vagy elől tesztelő (while) ciklus nem szerepel a kódban."
   },
   {
     "id": "osz-2016-14_2",
@@ -11248,7 +11829,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A destruktor az objektum élettartamának végén, megszűnésekor fut le (például erőforrások felszabadítására); létrehozáskor a konstruktor hívódik meg. A másik ismételt opció az egységbezárás fogalmát keveri össze az örökléssel."
   },
   {
     "id": "osz-2016-15_3",
@@ -11267,7 +11849,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az INSERT INTO Alkalmazottak SELECT * FROM Gyakornokok a forrástáblából másol rekordokat a céltáblába. A [Kezdési dátum] < Now() - 60 a 60 napnál régebbi belépést (több mint 60 napot), az AND pedig a próbaidős státuszt szűri."
   },
   {
     "id": "osz-2016-1_2",
@@ -11288,7 +11871,8 @@
       1,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A vezető ellenállását az R = ρ·l/A összefüggés írja le, a fajlagos ellenállás (ρ) pedig hőmérsékletfüggő (ρ = ρ₀·(1 + α·ΔT)). Ohmos vezetőnél állandó hőmérsékleten az áram nagyságától nem függ."
   },
   {
     "id": "osz-2016-2_3",
@@ -11307,7 +11891,8 @@
     "correct": [
       1
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Ohm törvénye szerint 5 A maximális áramhoz R_min = U / I = 15 V / 5 A = 3 Ω minimális ellenállás tartozik. Ennél kisebb ellenállás már kiolvasztja a biztosítékot (a „fogyasztás” itt a legnagyobb áramigényhez tartozó R értékre utal)."
   },
   {
     "id": "osz-2016-3_3",
@@ -11326,7 +11911,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "A kör keresztmetszete az átmérő négyzetével arányos (A = d²·π/4), ezért kétszeres átmérőnél 2² = 4-szeresére nő. Az R = ρ·l/A képlet alapján így az ellenállás a negyedére csökken."
   },
   {
     "id": "osz-2016-4_4",
@@ -11345,7 +11931,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Az átütési szilárdság (E_át, mértékegysége V/m vagy kV/mm) az a maximális villamos térerősség, amelyet a szigetelő károsodás nélkül kibír. Efelett viselkedése hirtelen megváltozik, és vezetővé válik."
   },
   {
     "id": "osz-2016-5_4",
@@ -11364,7 +11951,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Tiszta szinuszjel teljes periódusra vett átlaga (középértéke) 0. Egyutas egyenirányításnál a középérték Imax/π ≈ 0,318·Imax, kétutasnál pedig a negatív félhullám átfordítása miatt kétszer akkora, 2·Imax/π ≈ 0,637·Imax."
   },
   {
     "id": "osz-2016-6_3",
@@ -11384,7 +11972,8 @@
       0,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A reaktancia az induktivitás (XL = 2πfL) és a kapacitás (XC = 1/(2πfC)) váltakozóáramú áramkorlátozó hatása. Ideális reaktáns elemeknél az áram és feszültség 90°-os fáziskülönbsége miatt nincs valódi energiafogyasztás, csak energiatárolás és visszatáplálás."
   },
   {
     "id": "osz-2016-7_4",
@@ -11403,7 +11992,8 @@
     "correct": [
       2
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Rezonancián XL = XC, ezért az induktív és kapacitív reaktanciák egymás hatását kioltják, és a kétpólus tisztán ohmosan viselkedik. Az impedancia nem nulla (soros RLC-nél R értékű minimum, párhuzamosnál R értékű maximum)."
   },
   {
     "id": "osz-2016-10_3",
@@ -11423,7 +12013,8 @@
       0,
       3
     ],
-    "multi": true
+    "multi": true,
+    "explanation": "A műveleti erősítőt nagy nyílt hurkú erősítési tényező és nagy bemeneti ellenállás (elhanyagolható bemeneti áram) jellemzi, ezek teszik alkalmassá pontos visszacsatolásra. Ideálisan kicsi a zaja és kicsi a kimeneti ellenállása, így a másik két opció hamis."
   },
   {
     "id": "osz-2024-12-rc",
@@ -11442,7 +12033,8 @@
     "correct": [
       0
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Párhuzamos RC körben az admittanciák adódnak össze merőlegesen: 1/Z = √((1/R)² + (1/XC)²) = √(R² + XC²)/(R·XC). Ennek reciproka Z = (R·XC) / √(R² + XC²); a √(R² + XC²) a soros kapcsolásé."
   },
   {
     "id": "osz-2023-III/3",
@@ -11461,7 +12053,8 @@
     "correct": [
       3
     ],
-    "multi": false
+    "multi": false,
+    "explanation": "Soros RC körben a komplex impedancia Z = R − j·XC, mert a kapacitás −90°-os fázistolást okoz. Ezért a fázisszög φ = arctg(Im/Re) = arctg(−XC / R), amely negatív értékű."
   },
   {
     "id": "pred-01",
@@ -12017,7 +12610,7 @@
       1
     ],
     "multi": false,
-    "explanation": "ff = GBW / Au = 1 000 000 Hz / 20 = 50 kHz."
+    "explanation": "Állandó erősítés-sávszélesség szorzatnál a zárt hurkú felső határfrekvencia f_f = GBW / Au = 1 000 000 Hz / 20 = 50 kHz. A beállított erősítés növelésével a sávszélesség arányosan csökken."
   },
   {
     "id": "pred-28",
@@ -12746,7 +13339,7 @@
       2
     ],
     "multi": false,
-    "explanation": "P = U·I = 12 V · 2 A = 24 W."
+    "explanation": "Egyenáramú körben a villamos teljesítmény a feszültség és az áram szorzata: P = U·I = 12 V · 2 A = 24 W."
   },
   {
     "id": "pred-63",
@@ -12766,7 +13359,7 @@
       2
     ],
     "multi": false,
-    "explanation": "Uki = Ube·R2/(R1+R2) = 12·3/4 = 9 V."
+    "explanation": "Terheletlen feszültségosztóban a kimeneti feszültség az ellenállások arányában oszlik meg: Uki = Ube·R₂ / (R₁ + R₂) = 12 V · 3 / (1 + 3) = 9 V."
   },
   {
     "id": "pred-64",
@@ -12806,7 +13399,7 @@
       2
     ],
     "multi": false,
-    "explanation": "R = U²/P = 52900/100 = 529 Ω."
+    "explanation": "A P = U² / R összefüggésből átrendezve az izzó üzemi ellenállása R = U² / P = 230² / 100 = 52 900 / 100 = 529 Ω."
   },
   {
     "id": "pred-66",
@@ -12886,7 +13479,7 @@
       2
     ],
     "multi": false,
-    "explanation": "Soros kapacitás: C/2 = 5 µF."
+    "explanation": "Soros kapcsolásban a kondenzátorok eredő kapacitásának reciproka összegződik: 1/Ce = 1/C₁ + 1/C₂, két egyforma tagnál Ce = C / 2 = 10 µF / 2 = 5 µF (ellentétben az ellenállásokkal)."
   },
   {
     "id": "pred-70",
@@ -12906,7 +13499,7 @@
       2
     ],
     "multi": false,
-    "explanation": "Q = C·U = 100 µF · 5 V = 500 µC."
+    "explanation": "Kondenzátoron tárolt töltés a kapacitás és a feszültség szorzata: Q = C·U = 100 µF · 5 V = 500 µC (azaz 0,5 mC, nem 5 mC)."
   },
   {
     "id": "pred-71",
@@ -12926,7 +13519,7 @@
       1
     ],
     "multi": false,
-    "explanation": "Upeak = Ueff·√2 ≈ 325 V."
+    "explanation": "Szinuszos váltakozófeszültség csúcsértéke Umax = Ueff·√2. Behelyettesítve: 230 V · √2 ≈ 325,3 V, kerekítve 325 V."
   },
   {
     "id": "pred-72",
@@ -12946,7 +13539,7 @@
       1
     ],
     "multi": false,
-    "explanation": "T = 1/f = 1/50 s = 20 ms."
+    "explanation": "A periódusidő a frekvencia reciproka: T = 1/f = 1/50 s = 0,02 s = 20 ms."
   },
   {
     "id": "pred-73",
@@ -12966,7 +13559,7 @@
       1
     ],
     "multi": false,
-    "explanation": "XL = 2πfL = 2π·50·0,1 ≈ 31,4 Ω."
+    "explanation": "Az induktív reaktancia XL = 2πfL. Behelyettesítve: 2π · 50 Hz · 0,1 H = 10π ≈ 31,4 Ω."
   },
   {
     "id": "pred-74",
@@ -12986,7 +13579,7 @@
       0
     ],
     "multi": false,
-    "explanation": "XC = 1/(2πfC) = 1/(2π·50·10⁻⁵) ≈ 318 Ω."
+    "explanation": "A kapacitív reaktancia XC = 1/(2πfC). Behelyettesítve: 1 / (2π · 50 Hz · 10·10⁻⁶ F) ≈ 318,3 Ω, kerekítve 318 Ω."
   },
   {
     "id": "pred-75",
@@ -13006,7 +13599,7 @@
       0
     ],
     "multi": false,
-    "explanation": "Rezonancián XL = XC, innen f0 = 1/(2π√(LC))."
+    "explanation": "Soros RLC körben rezonancián XL = XC, vagyis 2πf₀L = 1/(2πf₀C). Innen f₀² = 1/(4π²LC), vagyis f₀ = 1/(2π√(LC))."
   },
   {
     "id": "pred-76",
@@ -13026,7 +13619,7 @@
       0
     ],
     "multi": false,
-    "explanation": "Hatásos: W, látszólagos: VA, meddő: var."
+    "explanation": "A hatásos teljesítmény (P) mértékegysége a watt (W). A VA a látszólagos (S), a var a meddő (Q) teljesítmény, a Hz pedig a frekvencia mértékegysége."
   },
   {
     "id": "pred-77",
@@ -13066,7 +13659,7 @@
       1
     ],
     "multi": false,
-    "explanation": "fh = 1/(2πRC) ≈ 1 kHz."
+    "explanation": "Az RC szűrő −3 dB-es határfrekvenciája fh = 1/(2πRC). Behelyettesítve: 1 / (2π · 1000 Ω · 159·10⁻⁹ F) ≈ 1001 Hz ≈ 1 kHz."
   },
   {
     "id": "pred-79",
@@ -13126,7 +13719,7 @@
       1
     ],
     "multi": false,
-    "explanation": "Si dióda küszöbfeszültsége kb. 0,6-0,7 V."
+    "explanation": "A szilícium p-n átmenet nyitóirányú küszöbfeszültsége szobahőmérsékleten közelítőleg 0,6-0,7 V. Összehasonlításként a germánium és Schottky-diódáké kb. 0,2-0,3 V, a LED-eké pedig típustól függően 1,5-3,5 V."
   },
   {
     "id": "pred-82",
@@ -13206,7 +13799,7 @@
       1
     ],
     "multi": false,
-    "explanation": "IC = β·IB = 100·20 µA = 2 mA."
+    "explanation": "Aktív tartományban a bipoláris tranzisztor kollektorárama a bázisáram β-szorosa: IC = β·IB = 100 · 20 µA = 2000 µA = 2 mA."
   },
   {
     "id": "pred-86",
@@ -13326,7 +13919,7 @@
       1
     ],
     "multi": false,
-    "explanation": "Au = 1 + Rf/R1 = 10."
+    "explanation": "Nem-invertáló alapkapcsolásban a feszültségerősítés pozitív, képlete Au = 1 + Rf / R₁. Behelyettesítve: Au = 1 + 9 kΩ / 1 kΩ = 10; a −9 és −10 értékek invertáló fázist feltételeznének."
   },
   {
     "id": "pred-92",
@@ -13346,7 +13939,7 @@
       1
     ],
     "multi": false,
-    "explanation": "Au = -Rf/R1 = -5."
+    "explanation": "Invertáló alapkapcsolásban 180°-os fázisfordítás történik, így az erősítés Au = −Rf / R₁. Behelyettesítve: Au = −10 kΩ / 2 kΩ = −5."
   },
   {
     "id": "pred-93",
@@ -13466,7 +14059,7 @@
       2
     ],
     "multi": false,
-    "explanation": "8 + 2 + 1 = 11."
+    "explanation": "A kettes számrendszerben a helyiértékek jobbról balra 2 hatványai. Így 1011₂ = 1·2³ + 0·2² + 1·2¹ + 1·2⁰ = 8 + 0 + 2 + 1 = 11₁₀."
   },
   {
     "id": "pred-99",
@@ -13486,7 +14079,7 @@
       1
     ],
     "multi": false,
-    "explanation": "2·16 + 15 = 47."
+    "explanation": "Hexadecimális számrendszerben az F számjegy értéke 15₁₀. Ezért 2F₁₆ = 2·16¹ + 15·16⁰ = 32 + 15 = 47₁₀."
   },
   {
     "id": "pred-100",
@@ -13506,7 +14099,7 @@
       0
     ],
     "multi": false,
-    "explanation": "AND: csak akkor 1, ha minden bemenet 1."
+    "explanation": "Az ÉS (AND) kapu a logikai szorzást (Y = A·B) valósítja meg, így csak akkor ad 1-et, ha minden bemenete 1. Ha akár egyetlen bemenet is 0, a kimenet biztosan 0."
   },
   {
     "id": "pred-101",
@@ -13526,7 +14119,7 @@
       0
     ],
     "multi": false,
-    "explanation": "A NAND az AND negáltja."
+    "explanation": "A NAND kapu az AND negáltja (Y = ¬(A·B)), ezért pontosan ellentétesen működik. Kimenete kizárólag akkor 0, ha minden bemenete 1; bármely 0 bemenet esetén 1-et ad."
   },
   {
     "id": "pred-102",
@@ -13586,7 +14179,7 @@
       0
     ],
     "multi": false,
-    "explanation": "Az órajel élén átveszi a D bemenet értékét."
+    "explanation": "A D (data/delay) flip-flop 1 bites szinkron tárolóelem: az órajel aktív élén átveszi és a következő él-érkezésig megőrzi a D bemenet értékét (Qₙ₊₁ = D)."
   },
   {
     "id": "pred-105",
@@ -13606,7 +14199,7 @@
       1
     ],
     "multi": false,
-    "explanation": "16 állapothoz 4 bit kell."
+    "explanation": "A 0-tól 15-ig számoló számláló összesen 16 különböző állapotot jár be. Mivel n flip-flop 2ⁿ állapotot tárol, a 2⁴ = 16 összefüggés miatt pontosan 4 flip-flop kell."
   },
   {
     "id": "pred-106",
@@ -13646,7 +14239,7 @@
       2
     ],
     "multi": false,
-    "explanation": "2⁸ = 256."
+    "explanation": "Minden bit 2 értéket vehet fel, ezért egy 8 bites (1 bájtos) szám összesen 2⁸ = 256 különböző kombinációt ábrázolhat. Előjel nélkül ez a 0–255 tartomány (a 255 csak a maximális érték)."
   },
   {
     "id": "pred-108",
@@ -13686,7 +14279,7 @@
       0
     ],
     "multi": false,
-    "explanation": "10·log(2) ≈ 3 dB."
+    "explanation": "A teljesítmény decibelben vett aránya 10·lg(P₂/P₁), így kétszeres teljesítménynél 10·lg(2) ≈ 3,01 dB ≈ 3 dB. A 6 dB a feszültség megduplázódására vonatkozik, mert ott 20-as szorzó szerepel."
   },
   {
     "id": "pred-110",
@@ -13706,7 +14299,7 @@
       1
     ],
     "multi": false,
-    "explanation": "20·log(10) = 20 dB."
+    "explanation": "Mivel P ∝ U², a feszültségarány decibelben 20·lg(U₂/U₁), ezért tízszeres feszültségnövekedésnél 20·lg(10) = 20 dB. Teljesítményre a tízszeres növekedés 10·lg(10) = 10 dB lenne."
   },
   {
     "id": "pred-111",
@@ -13746,7 +14339,7 @@
       0
     ],
     "multi": false,
-    "explanation": "Alias-hiba elkerülése: fs ≥ 2·fmax."
+    "explanation": "A Nyquist-Shannon-tétel szerint a sávhatárolt jel torzításmentes visszaállításához a mintavételi frekvenciának el kell érnie (sávhatárnál meg kell haladnia) a jel legmagasabb frekvenciájának kétszeresét (fs ≥ 2·fmax), különben átlapolódás (aliasing) lép fel."
   },
   {
     "id": "pred-113",
@@ -13766,7 +14359,7 @@
       1
     ],
     "multi": false,
-    "explanation": "8000 · 8 = 64 000 bit/s."
+    "explanation": "PCM hangkódolásnál a bitráta a mintavételi frekvencia és a felbontás szorzata: 8000 minta/s · 8 bit/minta = 64 000 bit/s = 64 kbit/s. Ez a hagyományos G.711 telefonos hangátvitel szabványos sávszélessége."
   },
   {
     "id": "pred-114",
@@ -13786,7 +14379,7 @@
       0
     ],
     "multi": false,
-    "explanation": "AM: az információ a vivő amplitúdójában van."
+    "explanation": "Amplitúdómodulációnál (AM) az átviendő jel a nagyfrekvenciás vivőhullám amplitúdóját módosítja a frekvencia és a fázis rögzítése mellett. A frekvencia- és fáziseltolás az FM, illetve a PM jellemzője."
   },
   {
     "id": "pred-115",
@@ -13846,7 +14439,7 @@
       2
     ],
     "multi": false,
-    "explanation": "192 = 11000000, így 24 + 2 = 26 bit."
+    "explanation": "Az első három 255-ös oktett 3 × 8 = 24 bit, a negyedik oktettben pedig 192 = 128 + 64 = 11000000₂, ami további 2 egyes bit. Összesen 24 + 2 = 26 bit, tehát a maszk CIDR-prefixe /26 (64 cím, ebből 62 kiosztható)."
   },
   {
     "id": "pred-118",
@@ -13886,7 +14479,7 @@
       0
     ],
     "multi": false,
-    "explanation": "A DNS a névfeloldásért felel."
+    "explanation": "A DNS (Domain Name System, UDP/TCP 53-as port) oldja fel a tartományneveket IP-címre. A DHCP IP-beállításokat oszt ki, az ARP IPv4-címből keres MAC-címet, az ICMP pedig vezérlő- és hibaüzeneteket továbbít."
   },
   {
     "id": "pred-120",
@@ -13906,7 +14499,7 @@
       1
     ],
     "multi": false,
-    "explanation": "HTTPS alapértelmezett portja a 443."
+    "explanation": "A HTTPS (TLS-sel titkosított HTTP) alapértelmezett TCP-portja a 443-as. A 80-as a titkosítatlan HTTP, a 22-es az SSH, a 25-ös pedig az SMTP szabványos portja."
   },
   {
     "id": "pred-121",
@@ -13986,7 +14579,7 @@
       1
     ],
     "multi": false,
-    "explanation": "3. réteg: hálózati (IP, útválasztás)."
+    "explanation": "Alulról számolva az OSI modell 3. rétege a hálózati réteg, amely a logikai címzésért (IPv4/IPv6) és az útválasztásért felel. Az adatkapcsolati a 2., a szállítási a 4., a viszonyréteg az 5. réteg."
   },
   {
     "id": "pred-125",
@@ -14107,7 +14700,7 @@
       1
     ],
     "multi": false,
-    "explanation": "RAID 1: két lemezen azonos adat."
+    "explanation": "A RAID 1 (tükrözés, mirroring) azonos adatokat ír két vagy több lemezre, így egy meghajtó kiesésekor sem vész el adat. Ezzel szemben a RAID 0 csak csíkozás redundancia nélkül, a RAID 5 és 6 pedig paritásalapú hibatűrést alkalmaz."
   },
   {
     "id": "pred-131",
@@ -14187,7 +14780,7 @@
       0
     ],
     "multi": false,
-    "explanation": "A SELECT lekérdezi a táblák adatait."
+    "explanation": "A SELECT az SQL adatkérdező (DQL) utasítása, amely sorokat olvas ki egy vagy több táblából. Az INSERT új rekordot szúr be, az UPDATE meglévő adatokat módosít, a DELETE pedig sorokat töröl."
   },
   {
     "id": "pred-135",
@@ -14227,7 +14820,7 @@
       0
     ],
     "multi": false,
-    "explanation": "Egyedi és nem NULL érték azonosítja a sort."
+    "explanation": "Az elsődleges kulcs (PRIMARY KEY) olyan mező vagy mezők kombinációja, amely egyedi és nem NULL értékkel azonosítja a tábla minden rekordját. Ez biztosítja a táblák közötti megbízható kapcsolatokat (idegen kulcsok)."
   },
   {
     "id": "pred-137",

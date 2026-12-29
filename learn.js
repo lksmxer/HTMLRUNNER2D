@@ -1,6 +1,8 @@
 // Adaptive Spaced Repetition + Interleaving Learning Engine (Szakma Sztar)
 (function (root) {
   const STORAGE_KEY = 'szakmasztar_srs_v1';
+  const TIP_DISMISSED_KEY = 'szakmasztar_tip_dismissed_v1';
+  const FOCUS_KEY = 'szakmasztar_focus_v1';
   const MIN_MS = 60 * 1000;
   const MAX_INTERVAL_MIN = 45 * 24 * 60;
 
@@ -88,8 +90,11 @@
       mode = 'interleaved',
       topic = 'all',
       source = 'all',
+      query = '',
       progress = {},
     } = opts;
+
+    const qLower = typeof query === 'string' ? query.trim().toLowerCase() : '';
 
     return questions.filter((q) => {
       if (topic !== 'all' && q.topic !== topic) return false;
@@ -118,8 +123,78 @@
         }
       }
 
+      if (qLower) {
+        const inPrompt = typeof q.prompt === 'string' && q.prompt.toLowerCase().includes(qLower);
+        const inTopic = typeof q.topic === 'string' && q.topic.toLowerCase().includes(qLower);
+        const inExp = typeof q.explanation === 'string' && q.explanation.toLowerCase().includes(qLower);
+        const inOpts = Array.isArray(q.options) && q.options.some((opt) => typeof opt === 'string' && opt.toLowerCase().includes(qLower));
+        if (!inPrompt && !inTopic && !inExp && !inOpts) return false;
+      }
+
       return true;
     });
+  }
+
+  function parseImportedProgress(rawText, validIdsSet = null) {
+    if (typeof rawText !== 'string' || !rawText.trim()) {
+      return { ok: false, error: 'A fájl üres.' };
+    }
+    let parsed;
+    try {
+      parsed = JSON.parse(rawText);
+    } catch {
+      return { ok: false, error: 'Érvénytelen JSON formátum.' };
+    }
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      return { ok: false, error: 'A fájl szerkezete nem megfelelő.' };
+    }
+    const sourceMap = (parsed.progress && typeof parsed.progress === 'object' && !Array.isArray(parsed.progress))
+      ? parsed.progress
+      : parsed;
+
+    const cleaned = {};
+    let importedCount = 0;
+    let skippedCount = 0;
+
+    for (const [id, rec] of Object.entries(sourceMap)) {
+      if (validIdsSet && !validIdsSet.has(id)) {
+        skippedCount += 1;
+        continue;
+      }
+      if (!rec || typeof rec !== 'object' || Array.isArray(rec)) {
+        skippedCount += 1;
+        continue;
+      }
+      const reps = Number(rec.reps);
+      const intervalMin = Number(rec.intervalMin);
+      const ease = Number(rec.ease);
+      const dueAt = Number(rec.dueAt);
+      const lapses = Number(rec.lapses);
+      const seen = Number(rec.seen);
+      const validNumbers = [reps, intervalMin, ease, dueAt, lapses, seen].every((n) => Number.isFinite(n));
+      if (!validNumbers || reps < 0 || intervalMin < 0 || ease <= 0 || seen < 0 || lapses < 0) {
+        skippedCount += 1;
+        continue;
+      }
+      const lastConf = rec.lastConf === 'low' || rec.lastConf === 'high' ? rec.lastConf : null;
+      const lastCorrect = typeof rec.lastCorrect === 'boolean' ? rec.lastCorrect : null;
+      cleaned[id] = {
+        reps: Math.round(reps),
+        intervalMin: Math.min(MAX_INTERVAL_MIN, Math.round(intervalMin)),
+        ease: Math.min(3.0, Math.max(1.3, Number(ease.toFixed(2)))),
+        dueAt: Math.round(dueAt),
+        lastConf,
+        lastCorrect,
+        lapses: Math.round(lapses),
+        seen: Math.round(seen),
+      };
+      importedCount += 1;
+    }
+
+    if (importedCount === 0) {
+      return { ok: false, error: 'Nem található érvényes tanulási bejegyzés a fájlban.' };
+    }
+    return { ok: true, progress: cleaned, importedCount, skippedCount };
   }
 
   function getQuestionPriority(q, progress, now) {
@@ -158,7 +233,6 @@
     if (bestPriority > 0) {
       topGroup = scored.filter((item) => item.p === bestPriority).map((item) => item.q);
     } else {
-      // All questions scheduled in the future: pick earliest due items
       const minDue = Math.min(...candidates.map((q) => (progress[q.id] ? progress[q.id].dueAt : now)));
       const windowEnd = minDue + 5 * MIN_MS;
       topGroup = candidates.filter((q) => (progress[q.id] ? progress[q.id].dueAt : now) <= windowEnd);
@@ -234,6 +308,7 @@
     gradeAnswer,
     scheduleReview,
     filterQuestions,
+    parseImportedProgress,
     getQuestionPriority,
     selectNextQuestion,
     formatIntervalHu,
@@ -251,16 +326,35 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     const allQuestions = Array.isArray(root.SZAKMASZTAR_QUESTIONS) ? root.SZAKMASZTAR_QUESTIONS : [];
+    const validIds = new Set(allQuestions.map((q) => q.id));
 
-    const modeFilter = document.getElementById('modeFilter');
-    const topicFilter = document.getElementById('topicFilter');
-    const sourceFilter = document.getElementById('sourceFilter');
-    const deckStatus = document.getElementById('deckStatus');
+    const appShell = document.getElementById('appShell');
+    const appSidebar = document.getElementById('appSidebar');
+    const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+    const mobileTopbar = document.querySelector('.mobile-topbar');
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileCloseBtn = document.getElementById('mobileCloseBtn');
+    const focusToggleBtn = document.getElementById('focusToggleBtn');
+    const mainContent = document.getElementById('main-content');
+
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const modeButtons = Array.from(document.querySelectorAll('.mode-btn[data-mode]'));
+    const weakCountBadge = document.getElementById('weakCountBadge');
+    const sourcePills = Array.from(document.querySelectorAll('.source-pill[data-source]'));
+    const topicAllBtn = document.getElementById('topicAllBtn');
+    const topicNavList = document.getElementById('topicNavList');
 
     const statMastered = document.getElementById('statMastered');
     const statDue = document.getElementById('statDue');
     const statSession = document.getElementById('statSession');
     const statAccuracy = document.getElementById('statAccuracy');
+
+    const starterTip = document.getElementById('starterTip');
+    const dismissTipBtn = document.getElementById('dismissTipBtn');
+    const deckStatus = document.getElementById('deckStatus');
+    const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+    const statusNotice = document.getElementById('statusNotice');
 
     const emptyBanner = document.getElementById('emptyBanner');
     const emptyBannerText = document.getElementById('emptyBannerText');
@@ -273,7 +367,10 @@
     const quizOptions = document.getElementById('quizOptions');
     const quizFeedback = document.getElementById('quizFeedback');
     const quizFeedbackTitle = document.getElementById('quizFeedbackTitle');
-    const quizFeedbackDetail = document.getElementById('quizFeedbackDetail');
+    const quizExplanationBox = document.getElementById('quizExplanationBox');
+    const quizExplanationText = document.getElementById('quizExplanationText');
+    const quizExplanationDetails = document.getElementById('quizExplanationDetails');
+    const quizExplanationDetailsText = document.getElementById('quizExplanationDetailsText');
     const quizFeedbackSchedule = document.getElementById('quizFeedbackSchedule');
 
     const btnSubmitHigh = document.getElementById('btnSubmitHigh');
@@ -281,11 +378,14 @@
     const btnDontKnow = document.getElementById('btnDontKnow');
     const btnNextQuestion = document.getElementById('btnNextQuestion');
 
-    const topicProgressList = document.getElementById('topicProgressList');
     const exportBtn = document.getElementById('exportProgressBtn');
+    const importBtn = document.getElementById('importProgressBtn');
+    const importFileInput = document.getElementById('importFileInput');
     const resetConfirmBtn = document.getElementById('confirmResetBtn');
     const resetDialog = document.getElementById('resetDialog');
     const liveAnnouncer = document.getElementById('liveAnnouncer');
+
+    const mobileMql = window.matchMedia('(max-width: 895px)');
 
     let progress = loadProgress();
     let sessionAnswered = 0;
@@ -294,6 +394,29 @@
     let lastTopic = null;
     let activeQuestion = null;
     let graded = false;
+    let activeMode = 'interleaved';
+    let activeTopic = 'all';
+    let activeSource = 'all';
+    let searchQuery = '';
+    let drawerOpen = false;
+    let noticeTimer = null;
+
+    function getFlag(key) {
+      try {
+        return localStorage.getItem(key) === '1';
+      } catch {
+        return false;
+      }
+    }
+
+    function setFlag(key, value) {
+      try {
+        if (value) localStorage.setItem(key, '1');
+        else localStorage.removeItem(key);
+      } catch {
+        // Storage unavailable; keep state in memory only.
+      }
+    }
 
     function loadProgress() {
       try {
@@ -321,6 +444,17 @@
       });
     }
 
+    function showNotice(msg, kind = 'ok') {
+      if (noticeTimer) clearTimeout(noticeTimer);
+      statusNotice.textContent = msg;
+      statusNotice.className = `status-notice ${kind === 'error' ? 'is-error' : 'is-ok'}`;
+      statusNotice.hidden = false;
+      announce(msg);
+      noticeTimer = setTimeout(() => {
+        statusNotice.hidden = true;
+      }, 6000);
+    }
+
     function makeIconSvg(kind) {
       const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
       svg.setAttribute('width', '16');
@@ -329,6 +463,7 @@
       svg.setAttribute('fill', 'none');
       svg.setAttribute('stroke', 'currentColor');
       svg.setAttribute('stroke-width', '2.5');
+      svg.setAttribute('stroke-linecap', 'round');
       svg.setAttribute('aria-hidden', 'true');
       const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
       if (kind === 'check') {
@@ -342,30 +477,85 @@
       return svg;
     }
 
-    function makeTag(text, accent = false) {
+    function makeTag(text, variant = '') {
       const span = document.createElement('span');
-      span.className = accent ? 'meta-tag meta-tag-accent' : 'meta-tag';
+      span.className = variant ? `meta-tag meta-tag-${variant}` : 'meta-tag';
       span.textContent = text;
       return span;
     }
 
-    function populateTopics() {
-      const counts = new Map();
-      for (const q of allQuestions) {
-        counts.set(q.topic, (counts.get(q.topic) || 0) + 1);
-      }
-      const sorted = Array.from(counts.keys()).sort((a, b) => a.localeCompare(b, 'hu'));
-      for (const topic of sorted) {
-        const opt = document.createElement('option');
-        opt.value = topic;
-        opt.textContent = `${topic} (${counts.get(topic)})`;
-        topicFilter.appendChild(opt);
+    // Drawer and desktop focus mode
+    function setFocusMode(enabled) {
+      appShell.classList.toggle('is-focus', enabled);
+      focusToggleBtn.setAttribute('aria-expanded', enabled ? 'false' : 'true');
+      focusToggleBtn.textContent = enabled ? 'Menü mutatása' : 'Fókusz mód';
+      setFlag(FOCUS_KEY, enabled);
+    }
+
+    function openDrawer() {
+      if (!mobileMql.matches || drawerOpen) return;
+      drawerOpen = true;
+      appSidebar.classList.add('is-open');
+      appSidebar.setAttribute('role', 'dialog');
+      appSidebar.setAttribute('aria-modal', 'true');
+      sidebarBackdrop.hidden = false;
+      mobileMenuBtn.setAttribute('aria-expanded', 'true');
+      mainContent.inert = true;
+      mobileTopbar.inert = true;
+      mobileCloseBtn.focus();
+    }
+
+    function closeDrawer(restoreFocus = true) {
+      if (!drawerOpen) return;
+      drawerOpen = false;
+      appSidebar.classList.remove('is-open');
+      appSidebar.removeAttribute('role');
+      appSidebar.removeAttribute('aria-modal');
+      sidebarBackdrop.hidden = true;
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      mainContent.inert = false;
+      mobileTopbar.inert = false;
+      if (restoreFocus && mobileMql.matches) {
+        mobileMenuBtn.focus();
       }
     }
 
+    mobileMql.addEventListener('change', (e) => {
+      if (!e.matches && drawerOpen) {
+        closeDrawer(false);
+      }
+    });
+
+    function syncFilterControls() {
+      for (const btn of modeButtons) {
+        const isCurrent = btn.dataset.mode === activeMode && activeTopic === 'all';
+        if (isCurrent) {
+          btn.setAttribute('aria-current', 'true');
+        } else {
+          btn.removeAttribute('aria-current');
+        }
+      }
+      for (const pill of sourcePills) {
+        pill.setAttribute('aria-pressed', pill.dataset.source === activeSource ? 'true' : 'false');
+      }
+      topicAllBtn.hidden = activeTopic === 'all';
+      clearSearchBtn.hidden = searchQuery.length === 0;
+      const hasCustomFilters = activeMode !== 'interleaved' || activeTopic !== 'all' || activeSource !== 'all' || searchQuery.trim().length > 0;
+      resetFiltersBtn.hidden = !hasCustomFilters;
+    }
+
+    function resetAllFilters() {
+      activeMode = 'interleaved';
+      activeTopic = 'all';
+      activeSource = 'all';
+      searchQuery = '';
+      searchInput.value = '';
+      syncFilterControls();
+      showNextQuestion();
+    }
+
     function renderTelemetry() {
-      const now = Date.now();
-      const stats = computeStats(allQuestions, progress, now);
+      const stats = computeStats(allQuestions, progress, Date.now());
 
       statMastered.textContent = `${stats.mastered} / ${stats.total}`;
       statDue.textContent = String(stats.dueCount);
@@ -374,64 +564,104 @@
         ? `${Math.round((sessionCorrect / sessionAnswered) * 100)}%`
         : '0%';
 
-      topicProgressList.textContent = '';
-      for (const item of stats.perTopic) {
-        const row = document.createElement('li');
-        row.className = 'topic-progress-row';
+      weakCountBadge.textContent = String(stats.weakCount);
+      weakCountBadge.classList.toggle('has-weak', stats.weakCount > 0);
 
-        const header = document.createElement('div');
-        header.className = 'topic-progress-head';
+      topicNavList.textContent = '';
+      for (const item of stats.perTopic) {
+        const li = document.createElement('li');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'topic-nav-btn';
+        btn.dataset.topic = item.topic;
+        if (activeTopic === item.topic) {
+          btn.setAttribute('aria-current', 'true');
+        }
+
+        const head = document.createElement('span');
+        head.className = 'topic-nav-head';
         const name = document.createElement('span');
-        name.className = 'topic-progress-name';
+        name.className = 'topic-nav-name';
         name.textContent = item.topic;
-        const counts = document.createElement('span');
-        counts.className = 'topic-progress-counts';
-        counts.textContent = `${item.mastered} / ${item.total} elsajátítva` + (item.due > 0 ? ` (${item.due} esedékes)` : '');
-        header.appendChild(name);
-        header.appendChild(counts);
+        const count = document.createElement('span');
+        count.className = 'topic-nav-count';
+        count.textContent = `${item.mastered}/${item.total}`;
+        head.appendChild(name);
+        head.appendChild(count);
 
         const bar = document.createElement('progress');
         bar.className = 'topic-progress-bar';
         bar.max = item.total;
         bar.value = item.mastered;
-        bar.setAttribute('aria-label', `${item.topic}: ${item.mastered} / ${item.total}`);
+        bar.setAttribute('aria-hidden', 'true');
 
-        row.appendChild(header);
-        row.appendChild(bar);
-        topicProgressList.appendChild(row);
+        btn.appendChild(head);
+        btn.appendChild(bar);
+        btn.addEventListener('click', () => {
+          activeTopic = item.topic;
+          activeMode = 'topic';
+          syncFilterControls();
+          showNextQuestion();
+          if (mobileMql.matches) closeDrawer(false);
+        });
+
+        li.appendChild(btn);
+        topicNavList.appendChild(li);
       }
     }
 
     function getActivePool() {
       return filterQuestions(allQuestions, {
-        mode: modeFilter.value,
-        topic: topicFilter.value,
-        source: sourceFilter.value,
+        mode: activeMode,
+        topic: activeTopic,
+        source: activeSource,
+        query: searchQuery,
         progress,
       });
     }
 
+    function describeDeckContext() {
+      const parts = [];
+      if (activeTopic !== 'all') parts.push(activeTopic);
+      else if (activeMode === 'weak') parts.push('Gyenge pontok');
+      else if (activeMode === 'recent') parts.push('Friss kérdések');
+      else parts.push('Vegyes gyakorlás');
+
+      if (activeSource === 'exam') parts.push('Vizsgák');
+      else if (activeSource === 'recent') parts.push('2025-2026');
+      else if (activeSource === 'predicted') parts.push('Várható');
+
+      if (searchQuery.trim()) parts.push(`"${searchQuery.trim()}"`);
+      return parts.join(', ');
+    }
+
     function showNextQuestion() {
+      syncFilterControls();
       renderTelemetry();
+
       if (allQuestions.length === 0) {
         quizCard.hidden = true;
         emptyBanner.hidden = false;
         emptyBannerText.textContent = 'A kérdésbank (questions.js) nem töltődött be.';
         emptyActionBtn.hidden = true;
-        deckStatus.textContent = 'Aktív pakli: 0 kérdés';
+        deckStatus.textContent = '0 elérhető kérdés';
         return;
       }
 
       const pool = getActivePool();
-      deckStatus.textContent = `Aktív pakli: ${pool.length} kérdés`;
+      deckStatus.textContent = `${pool.length} kérdés (${describeDeckContext()})`;
 
       if (pool.length === 0) {
         activeQuestion = null;
         quizCard.hidden = true;
         emptyBanner.hidden = false;
-        emptyBannerText.textContent = modeFilter.value === 'weak'
-          ? 'Még nincs hibás vagy bizonytalan kérdésed ebben a nézetben. Válts Vegyes gyorsításra a gyakorláshoz.'
-          : 'Ezzel a témakör- és forrásszűrővel nincs találat.';
+        if (searchQuery.trim()) {
+          emptyBannerText.textContent = `Nincs találat erre a keresésre: "${searchQuery.trim()}".`;
+        } else if (activeMode === 'weak') {
+          emptyBannerText.textContent = 'Még nincs elrontott vagy tippelt kérdésed. Kezdd a Vegyes gyakorlással!';
+        } else {
+          emptyBannerText.textContent = 'Ezzel a szűrőkombinációval nincs kérdés.';
+        }
         emptyActionBtn.hidden = false;
         return;
       }
@@ -443,7 +673,7 @@
         now: Date.now(),
         lastQuestionId,
         lastTopic,
-        interleave: modeFilter.value !== 'topic',
+        interleave: activeMode !== 'topic',
       });
       renderQuestion(q);
     }
@@ -457,21 +687,23 @@
       const rec = progress[q.id];
       quizMeta.textContent = '';
       if (q.source === 'predicted') {
-        quizMeta.appendChild(makeTag('Várható kérdés (2027+)', true));
+        quizMeta.appendChild(makeTag('Várható kérdés (2027+)', 'source'));
       } else {
         const yrs = Array.isArray(q.years) ? q.years.slice().sort((a, b) => b - a).join(', ') : '';
-        quizMeta.appendChild(makeTag(`OSZTV ${yrs}`, true));
+        quizMeta.appendChild(makeTag(`OSZTV ${yrs}`, 'source'));
       }
       quizMeta.appendChild(makeTag(q.topic));
-      quizMeta.appendChild(makeTag(q.multi ? 'Több helyes válasz' : 'Egy helyes válasz'));
+      if (q.multi) {
+        quizMeta.appendChild(makeTag('Több válasz is helyes', 'info'));
+      }
       if (!rec || !rec.seen) {
         quizMeta.appendChild(makeTag('Új kérdés'));
       } else if (!rec.lastCorrect) {
-        quizMeta.appendChild(makeTag('Korábbi hiba - kiemelt ismétlés'));
+        quizMeta.appendChild(makeTag('Korábbi hiba, kiemelt ismétlés'));
       } else if (rec.lastConf === 'low') {
-        quizMeta.appendChild(makeTag('Bizonytalan válasz - ismétlés'));
+        quizMeta.appendChild(makeTag('Korábban tippelt'));
       } else {
-        quizMeta.appendChild(makeTag(`Ismétlés (#${rec.reps})`));
+        quizMeta.appendChild(makeTag(`Ismétlés #${rec.reps}`));
       }
 
       quizPrompt.textContent = q.prompt;
@@ -512,8 +744,11 @@
       quizFeedback.hidden = true;
       quizFeedback.className = 'quiz-feedback';
       quizFeedbackTitle.textContent = '';
-      quizFeedbackDetail.hidden = true;
-      quizFeedbackDetail.textContent = '';
+      quizExplanationBox.hidden = true;
+      quizExplanationText.textContent = '';
+      quizExplanationDetails.hidden = true;
+      quizExplanationDetails.open = false;
+      quizExplanationDetailsText.textContent = '';
       quizFeedbackSchedule.hidden = true;
       quizFeedbackSchedule.textContent = '';
 
@@ -523,7 +758,9 @@
       btnNextQuestion.hidden = true;
 
       const firstInput = quizOptions.querySelector('input');
-      if (firstInput && document.activeElement && document.activeElement !== document.body && document.activeElement.tagName !== 'SELECT') {
+      const activeEl = document.activeElement;
+      const keepFocusWhereItIs = !activeEl || activeEl === document.body || activeEl === searchInput || drawerOpen;
+      if (firstInput && !keepFocusWhereItIs) {
         firstInput.focus();
       }
     }
@@ -540,16 +777,17 @@
         quizFeedback.className = 'quiz-feedback is-wrong';
         quizFeedbackTitle.textContent = '';
         quizFeedbackTitle.appendChild(makeIconSvg('warn'));
-        quizFeedbackTitle.appendChild(document.createTextNode('Válassz legalább egy opciót, vagy kattints a Nem tudom gombra.'));
-        quizFeedbackDetail.hidden = true;
+        quizFeedbackTitle.appendChild(document.createTextNode('Válassz legalább egy opciót, vagy nyomd meg a Nem tudom gombot.'));
+        quizExplanationBox.hidden = true;
+        quizExplanationDetails.hidden = true;
         quizFeedbackSchedule.hidden = true;
+        announce('Válassz legalább egy opciót.');
         return;
       }
 
       graded = true;
       const res = gradeAnswer(activeQuestion, checked);
-      const now = Date.now();
-      const updatedRec = scheduleReview(progress[activeQuestion.id], res.isCorrect, confidence, now);
+      const updatedRec = scheduleReview(progress[activeQuestion.id], res.isCorrect, confidence, Date.now());
       progress[activeQuestion.id] = updatedRec;
       saveProgress();
 
@@ -596,29 +834,38 @@
 
       const correctLabels = activeQuestion.correct.map((i) => `${i + 1}.`).join(', ');
       if (res.isCorrect) {
-        const label = confidence === 'low' ? 'Helyes válasz (bizonytalan jelöléssel).' : 'Helyes válasz!';
+        const label = confidence === 'low' ? 'Helyes válasz (tippként jelölve, hamarabb visszakérdezzük).' : 'Helyes válasz!';
         quizFeedbackTitle.appendChild(document.createTextNode(label));
         announce(label);
       } else if (skipSelection) {
-        const label = `Megoldás megmutatva. Helyes válasz: ${correctLabels}`;
+        const label = `Megoldás megmutatva. Helyes: ${correctLabels}`;
         quizFeedbackTitle.appendChild(document.createTextNode(label));
         announce(label);
       } else {
         const label = confidence === 'high'
-          ? `Hibás válasz (magas magabiztosság: kiemelt ismétlésre téve). Helyes: ${correctLabels}`
+          ? `Hibás válasz. Helyes: ${correctLabels} (hamarosan újra kérdezzük).`
           : `Hibás válasz. Helyes: ${correctLabels}`;
         quizFeedbackTitle.appendChild(document.createTextNode(label));
         announce(label);
       }
 
       if (activeQuestion.explanation) {
-        quizFeedbackDetail.textContent = activeQuestion.explanation;
-        quizFeedbackDetail.hidden = false;
+        if (res.isCorrect) {
+          quizExplanationBox.hidden = true;
+          quizExplanationDetailsText.textContent = activeQuestion.explanation;
+          quizExplanationDetails.open = false;
+          quizExplanationDetails.hidden = false;
+        } else {
+          quizExplanationDetails.hidden = true;
+          quizExplanationText.textContent = activeQuestion.explanation;
+          quizExplanationBox.hidden = false;
+        }
       } else {
-        quizFeedbackDetail.hidden = true;
+        quizExplanationBox.hidden = true;
+        quizExplanationDetails.hidden = true;
       }
 
-      quizFeedbackSchedule.textContent = `Következő ütemezett ismétlés: ${formatIntervalHu(updatedRec.intervalMin)}`;
+      quizFeedbackSchedule.textContent = `Következő ismétlés: ${formatIntervalHu(updatedRec.intervalMin)}`;
       quizFeedbackSchedule.hidden = false;
 
       btnSubmitHigh.hidden = true;
@@ -629,26 +876,65 @@
     }
 
     // Event bindings
-    modeFilter.addEventListener('change', () => {
-      if (modeFilter.value !== 'topic' && topicFilter.value !== 'all' && modeFilter.value === 'interleaved') {
-        topicFilter.value = 'all';
-      }
-      showNextQuestion();
-    });
-    topicFilter.addEventListener('change', () => {
-      if (topicFilter.value !== 'all' && modeFilter.value === 'interleaved') {
-        modeFilter.value = 'topic';
-      }
-      showNextQuestion();
-    });
-    sourceFilter.addEventListener('change', showNextQuestion);
+    mobileMenuBtn.addEventListener('click', openDrawer);
+    mobileCloseBtn.addEventListener('click', () => closeDrawer(true));
+    sidebarBackdrop.addEventListener('click', () => closeDrawer(true));
 
-    emptyActionBtn.addEventListener('click', () => {
-      modeFilter.value = 'interleaved';
-      topicFilter.value = 'all';
-      sourceFilter.value = 'all';
+    focusToggleBtn.addEventListener('click', () => {
+      setFocusMode(!appShell.classList.contains('is-focus'));
+    });
+
+    if (getFlag(TIP_DISMISSED_KEY)) {
+      starterTip.hidden = true;
+    }
+    dismissTipBtn.addEventListener('click', () => {
+      starterTip.hidden = true;
+      setFlag(TIP_DISMISSED_KEY, true);
+    });
+
+    if (getFlag(FOCUS_KEY)) {
+      setFocusMode(true);
+    }
+
+    for (const btn of modeButtons) {
+      btn.addEventListener('click', () => {
+        activeMode = btn.dataset.mode;
+        activeTopic = 'all';
+        syncFilterControls();
+        showNextQuestion();
+        if (mobileMql.matches) closeDrawer(false);
+      });
+    }
+
+    for (const pill of sourcePills) {
+      pill.addEventListener('click', () => {
+        activeSource = pill.dataset.source;
+        syncFilterControls();
+        showNextQuestion();
+      });
+    }
+
+    topicAllBtn.addEventListener('click', () => {
+      activeTopic = 'all';
+      if (activeMode === 'topic') activeMode = 'interleaved';
+      syncFilterControls();
       showNextQuestion();
     });
+
+    searchInput.addEventListener('input', () => {
+      searchQuery = searchInput.value;
+      showNextQuestion();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchQuery = '';
+      searchInput.value = '';
+      showNextQuestion();
+      searchInput.focus();
+    });
+
+    resetFiltersBtn.addEventListener('click', resetAllFilters);
+    emptyActionBtn.addEventListener('click', resetAllFilters);
 
     quizForm.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -672,7 +958,32 @@
       a.click();
       a.remove();
       URL.revokeObjectURL(url);
-      announce('Haladás exportálva JSON fájlba.');
+      showNotice('Haladás exportálva a szakmasztar-haladas.json fájlba.', 'ok');
+    });
+
+    importBtn.addEventListener('click', () => {
+      importFileInput.value = '';
+      importFileInput.click();
+    });
+
+    importFileInput.addEventListener('change', async () => {
+      const file = importFileInput.files && importFileInput.files[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const res = parseImportedProgress(text, validIds);
+        if (!res.ok) {
+          showNotice(`Sikertelen importálás: ${res.error}`, 'error');
+          return;
+        }
+        progress = res.progress;
+        saveProgress();
+        showNextQuestion();
+        const extra = res.skippedCount > 0 ? ` (${res.skippedCount} ismeretlen bejegyzés kihagyva)` : '';
+        showNotice(`Betöltve: ${res.importedCount} kérdés haladása${extra}.`, 'ok');
+      } catch {
+        showNotice('Sikertelen importálás: a fájl nem olvasható.', 'error');
+      }
     });
 
     resetConfirmBtn.addEventListener('click', () => {
@@ -681,17 +992,23 @@
       sessionCorrect = 0;
       saveProgress();
       if (resetDialog && resetDialog.open) resetDialog.close();
-      modeFilter.value = 'interleaved';
-      topicFilter.value = 'all';
-      sourceFilter.value = 'all';
-      showNextQuestion();
-      announce('A tanulási haladás törölve lett.');
+      resetAllFilters();
+      showNotice('A tanulási haladás törölve lett ebből a böngészőből.', 'ok');
     });
 
     window.addEventListener('keydown', (e) => {
-      if (document.querySelector('dialog[open]')) return;
-      const tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : '';
-      if (tag === 'SELECT' || tag === 'TEXTAREA') return;
+      if (drawerOpen && e.key === 'Escape') {
+        e.preventDefault();
+        closeDrawer(true);
+        return;
+      }
+      if (drawerOpen || document.querySelector('dialog[open]')) return;
+
+      const target = e.target;
+      const tag = target && target.tagName ? target.tagName.toUpperCase() : '';
+      const inputType = target && target.type ? String(target.type).toLowerCase() : '';
+      const isTextField = tag === 'TEXTAREA' || tag === 'SELECT' || (tag === 'INPUT' && inputType !== 'radio' && inputType !== 'checkbox');
+      if (isTextField || (target && target.isContentEditable)) return;
 
       if (!graded && e.key >= '1' && e.key <= '6') {
         const idx = parseInt(e.key, 10) - 1;
@@ -710,13 +1027,12 @@
       } else if (!graded && (e.key === 'u' || e.key === 'U')) {
         e.preventDefault();
         submitAnswer('low', false);
-      } else if (graded && (e.key === 'n' || e.key === 'N' || (e.code === 'Space' && tag !== 'BUTTON' && tag !== 'A'))) {
+      } else if (graded && (e.key === 'n' || e.key === 'N' || (e.code === 'Space' && tag !== 'BUTTON' && tag !== 'A' && tag !== 'SUMMARY'))) {
         e.preventDefault();
         showNextQuestion();
       }
     });
 
-    populateTopics();
     showNextQuestion();
   });
 })(typeof window !== 'undefined' ? window : globalThis);
