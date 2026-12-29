@@ -968,3 +968,123 @@ dialog::backdrop {
     border: 2px solid Highlight;
   }
 }
+
+/* Design polish layer */
+#quizForm {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.quiz-card {
+  border-color: var(--border-subtle);
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.05);
+}
+
+.quiz-prompt {
+  font-size: clamp(1.15rem, 2.6vw, 1.45rem);
+  font-weight: 650;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.option-card {
+  border-color: var(--border-subtle);
+  padding: 14px 16px;
+}
+
+.option-card:has(input:checked):not(.is-correct):not(.is-wrong) {
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.quiz-actions {
+  margin-top: 4px;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.page-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.page-title::before {
+  content: "";
+  width: 6px;
+  height: 1.1em;
+  border-radius: 3px;
+  background-color: var(--primary);
+}
+
+.header-actions .btn {
+  min-height: 40px;
+  padding-inline: 12px;
+  font-size: 0.88rem;
+  border-color: var(--border-subtle);
+}
+
+.telemetry-cell {
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+
+.telemetry-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.mastery-panel,
+.state-banner {
+  border-color: var(--border-subtle);
+  border-radius: 16px;
+}
+
+@media (max-width: 639px) {
+  .header-inner {
+    padding-block: 10px;
+  }
+
+  .page-subtitle {
+    font-size: 0.8rem;
+  }
+
+  .telemetry-cell {
+    padding: 8px 12px;
+  }
+
+  .filter-bar {
+    gap: 8px;
+    padding-bottom: 10px;
+  }
+
+  .quiz-card {
+    padding: 16px;
+  }
+
+  .quiz-actions .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 639px) {
+  .site-header {
+    position: static;
+  }
+
+  .header-actions {
+    gap: 6px;
+  }
+
+  .header-actions .btn {
+    padding-inline: 9px;
+    font-size: 0.82rem;
+  }
+}
