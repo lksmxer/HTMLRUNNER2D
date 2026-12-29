@@ -12707,6 +12707,1547 @@
     ],
     "multi": true,
     "explanation": "A Zero Trust folyamatos ellenőrzésre és legkisebb jogosultságra épít; a WireGuard UDP 51820-at használ."
+  },
+  {
+    "id": "pred-61",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Egyenáramú hálózatok",
+    "prompt": "Mekkora az eredő ellenállás, ha 100 Ω és 100 Ω van párhuzamosan kötve?",
+    "options": [
+      "200 Ω",
+      "100 Ω",
+      "50 Ω",
+      "25 Ω"
+    ],
+    "correct": [
+      2
+    ],
+    "multi": false,
+    "explanation": "Azonos ellenállások párhuzamosan: R/2 = 50 Ω."
+  },
+  {
+    "id": "pred-62",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Egyenáramú hálózatok",
+    "prompt": "Mekkora a teljesítmény egy 12 V-os forráson, ha 2 A folyik át az ellenálláson?",
+    "options": [
+      "6 W",
+      "14 W",
+      "24 W",
+      "48 W"
+    ],
+    "correct": [
+      2
+    ],
+    "multi": false,
+    "explanation": "P = U·I = 12 V · 2 A = 24 W."
+  },
+  {
+    "id": "pred-63",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Egyenáramú hálózatok",
+    "prompt": "Feszültségosztóban R1 = 1 kΩ, R2 = 3 kΩ, Ube = 12 V. Mekkora a kimeneti feszültség R2-n?",
+    "options": [
+      "3 V",
+      "4 V",
+      "9 V",
+      "12 V"
+    ],
+    "correct": [
+      2
+    ],
+    "multi": false,
+    "explanation": "Uki = Ube·R2/(R1+R2) = 12·3/4 = 9 V."
+  },
+  {
+    "id": "pred-64",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Egyenáramú hálózatok",
+    "prompt": "Mit mond ki Kirchhoff csomóponti törvénye?",
+    "options": [
+      "A csomópontba befolyó áramok előjeles összege nulla.",
+      "A hurokban a feszültségek összege egyenlő az áramok összegével.",
+      "A csomóponti feszültség mindig nulla.",
+      "Az áram a legkisebb ellenállású ágon folyik."
+    ],
+    "correct": [
+      0
+    ],
+    "multi": false,
+    "explanation": "Töltésmegmaradás: befolyó és kifolyó áramok összege egyenlő."
+  },
+  {
+    "id": "pred-65",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Egyenáramú hálózatok",
+    "prompt": "Mekkora a 230 V-ra méretezett, 100 W-os izzó ellenállása?",
+    "options": [
+      "2,3 Ω",
+      "230 Ω",
+      "529 Ω",
+      "23 000 Ω"
+    ],
+    "correct": [
+      2
+    ],
+    "multi": false,
+    "explanation": "R = U²/P = 52900/100 = 529 Ω."
+  },
+  {
+    "id": "pred-66",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Egyenáramú hálózatok",
+    "prompt": "Melyik állítás igaz a soros kapcsolásra?",
+    "options": [
+      "Minden elemen azonos az áram.",
+      "Minden elemen azonos a feszültség.",
+      "Az eredő ellenállás kisebb a legkisebb tagnál.",
+      "Az áramok összeadódnak."
+    ],
+    "correct": [
+      0
+    ],
+    "multi": false,
+    "explanation": "Soros körben egyetlen áramút van, ezért az áram azonos."
+  },
+  {
+    "id": "pred-67",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Egyenáramú hálózatok",
+    "prompt": "Mi a Thevenin-helyettesítő kép?",
+    "options": [
+      "Feszültségforrás és soros ellenállás",
+      "Áramforrás és soros kondenzátor",
+      "Két párhuzamos feszültségforrás",
+      "Csak egy ideális vezeték"
+    ],
+    "correct": [
+      0
+    ],
+    "multi": false,
+    "explanation": "Lineáris hálózat két pontra nézve Uth és Rth soros kapcsolásával helyettesíthető."
+  },
+  {
+    "id": "pred-68",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Egyenáramú hálózatok",
+    "prompt": "Mikor ad le maximális teljesítményt a forrás a terhelésre?",
+    "options": [
+      "Ha Rterh = Rbelső",
+      "Ha Rterh = 0",
+      "Ha Rterh végtelen",
+      "Ha Rterh = 2·Rbelső"
+    ],
+    "correct": [
+      0
+    ],
+    "multi": false,
+    "explanation": "Teljesítményillesztés: a terhelés egyenlő a forrás belső ellenállásával."
+  },
+  {
+    "id": "pred-69",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Egyenáramú hálózatok",
+    "prompt": "Mekkora az eredő kapacitás, ha két 10 µF-os kondenzátort sorba kötünk?",
+    "options": [
+      "20 µF",
+      "10 µF",
+      "5 µF",
+      "2,5 µF"
+    ],
+    "correct": [
+      2
+    ],
+    "multi": false,
+    "explanation": "Soros kapacitás: C/2 = 5 µF."
+  },
+  {
+    "id": "pred-70",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Egyenáramú hálózatok",
+    "prompt": "Mekkora a töltés Q, ha C = 100 µF és U = 5 V?",
+    "options": [
+      "20 µC",
+      "50 µC",
+      "500 µC",
+      "5 mC"
+    ],
+    "correct": [
+      2
+    ],
+    "multi": false,
+    "explanation": "Q = C·U = 100 µF · 5 V = 500 µC."
+  },
+  {
+    "id": "pred-71",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Váltakozóáramú hálózatok",
+    "prompt": "Mekkora a hálózati 230 V effektív érték csúcsértéke?",
+    "options": [
+      "230 V",
+      "325 V",
+      "460 V",
+      "163 V"
+    ],
+    "correct": [
+      1
+    ],
+    "multi": false,
+    "explanation": "Upeak = Ueff·√2 ≈ 325 V."
+  },
+  {
+    "id": "pred-72",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Váltakozóáramú hálózatok",
+    "prompt": "Mekkora az 50 Hz-es jel periódusideje?",
+    "options": [
+      "2 ms",
+      "20 ms",
+      "50 ms",
+      "200 ms"
+    ],
+    "correct": [
+      1
+    ],
+    "multi": false,
+    "explanation": "T = 1/f = 1/50 s = 20 ms."
+  },
+  {
+    "id": "pred-73",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Váltakozóáramú hálózatok",
+    "prompt": "Mekkora az induktív reaktancia, ha L = 100 mH és f = 50 Hz?",
+    "options": [
+      "5 Ω",
+      "31,4 Ω",
+      "314 Ω",
+      "3140 Ω"
+    ],
+    "correct": [
+      1
+    ],
+    "multi": false,
+    "explanation": "XL = 2πfL = 2π·50·0,1 ≈ 31,4 Ω."
+  },
+  {
+    "id": "pred-74",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Váltakozóáramú hálózatok",
+    "prompt": "Mekkora a kapacitív reaktancia, ha C = 10 µF és f = 50 Hz?",
+    "options": [
+      "318 Ω",
+      "31,8 Ω",
+      "3,18 Ω",
+      "3180 Ω"
+    ],
+    "correct": [
+      0
+    ],
+    "multi": false,
+    "explanation": "XC = 1/(2πfC) = 1/(2π·50·10⁻⁵) ≈ 318 Ω."
+  },
+  {
+    "id": "pred-75",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Váltakozóáramú hálózatok",
+    "prompt": "Melyik a soros RLC kör rezonanciafrekvenciája?",
+    "options": [
+      "1/(2π√(LC))",
+      "2π√(LC)",
+      "1/(2πLC)",
+      "√(L/C)"
+    ],
+    "correct": [
+      0
+    ],
+    "multi": false,
+    "explanation": "Rezonancián XL = XC, innen f0 = 1/(2π√(LC))."
+  },
+  {
+    "id": "pred-76",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Váltakozóáramú hálózatok",
+    "prompt": "Mi a hatásos teljesítmény mértékegysége?",
+    "options": [
+      "W",
+      "VA",
+      "var",
+      "Hz"
+    ],
+    "correct": [
+      0
+    ],
+    "multi": false,
+    "explanation": "Hatásos: W, látszólagos: VA, meddő: var."
+  },
+  {
+    "id": "pred-77",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Váltakozóáramú hálózatok",
+    "prompt": "Mi a teljesítménytényező (cos φ) ohmos terhelésnél?",
+    "options": [
+      "0",
+      "0,5",
+      "1",
+      "végtelen"
+    ],
+    "correct": [
+      2
+    ],
+    "multi": false,
+    "explanation": "Ohmos terhelésnél a fázisszög 0, így cos φ = 1."
+  },
+  {
+    "id": "pred-78",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Váltakozóáramú hálózatok",
+    "prompt": "Mekkora az RC aluláteresztő szűrő határfrekvenciája R = 1 kΩ, C = 159 nF esetén?",
+    "options": [
+      "100 Hz",
+      "1 kHz",
+      "10 kHz",
+      "159 Hz"
+    ],
+    "correct": [
+      1
+    ],
+    "multi": false,
+    "explanation": "fh = 1/(2πRC) ≈ 1 kHz."
+  },
+  {
+    "id": "pred-79",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Váltakozóáramú hálózatok",
+    "prompt": "Mekkora az áttétel ideális transzformátornál, ha N1 = 1000 és N2 = 100 menet?",
+    "options": [
+      "10:1",
+      "1:10",
+      "100:1",
+      "1:1"
+    ],
+    "correct": [
+      0
+    ],
+    "multi": false,
+    "explanation": "Áttétel = N1/N2 = 10, a feszültség tizedére csökken."
+  },
+  {
+    "id": "pred-80",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Váltakozóáramú hálózatok",
+    "prompt": "Hány fok a fáziskésés egy kondenzátoron az áramhoz képest?",
+    "options": [
+      "Az áram siet 90°-ot a feszültséghez képest",
+      "A feszültség siet 90°-ot",
+      "Nincs fáziseltolás",
+      "Az áram késik 180°-ot"
+    ],
+    "correct": [
+      0
+    ],
+    "multi": false,
+    "explanation": "Kondenzátornál az áram 90°-ot siet a feszültséghez képest."
+  },
+  {
+    "id": "pred-81",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Elektronikai alapkapcsolások",
+    "prompt": "Mekkora szilícium dióda nyitófeszültsége közelítőleg?",
+    "options": [
+      "0,2 V",
+      "0,7 V",
+      "1,5 V",
+      "5 V"
+    ],
+    "correct": [
+      1
+    ],
+    "multi": false,
+    "explanation": "Si dióda küszöbfeszültsége kb. 0,6-0,7 V."
+  },
+  {
+    "id": "pred-82",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Elektronikai alapkapcsolások",
+    "prompt": "Mire használják a Zener-diódát?",
+    "options": [
+      "Feszültségstabilizálás",
+      "Jelerősítés",
+      "Frekvenciaváltás",
+      "Hőmérséklet-mérés"
+    ],
+    "correct": [
+      0
+    ],
+    "multi": false,
+    "explanation": "Záró irányban az átütési feszültségen stabil feszültséget ad."
+  },
+  {
+    "id": "pred-83",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Elektronikai alapkapcsolások",
+    "prompt": "Mi a kétutas (Graetz) egyenirányító előnye az egyutashoz képest?",
+    "options": [
+      "Kisebb a hullámosság és jobb a kihasználtság",
+      "Kevesebb dióda kell",
+      "Nem kell transzformátor",
+      "Nagyobb a kimeneti feszültség mindig kétszeres"
+    ],
+    "correct": [
+      0
+    ],
+    "multi": false,
+    "explanation": "Mindkét félperiódust hasznosítja, így kisebb szűrés kell."
+  },
+  {
+    "id": "pred-84",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Elektronikai alapkapcsolások",
+    "prompt": "Mi igaz az npn bipoláris tranzisztor aktív tartományára?",
+    "options": [
+      "A bázis-emitter dióda nyitott, a bázis-kollektor záró",
+      "Mindkét átmenet nyitott",
+      "Mindkét átmenet zárt",
+      "A bázis-kollektor nyitott, a bázis-emitter záró"
+    ],
+    "correct": [
+      0
+    ],
+    "multi": false,
+    "explanation": "Aktív tartományban erősít: UBE ≈ 0,7 V, a BC átmenet záróirányú."
+  },
+  {
+    "id": "pred-85",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Elektronikai alapkapcsolások",
+    "prompt": "Mekkora a kollektoráram, ha IB = 20 µA és β = 100?",
+    "options": [
+      "0,2 mA",
+      "2 mA",
+      "20 mA",
+      "200 mA"
+    ],
+    "correct": [
+      1
+    ],
+    "multi": false,
+    "explanation": "IC = β·IB = 100·20 µA = 2 mA."
+  },
+  {
+    "id": "pred-86",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Elektronikai alapkapcsolások",
+    "prompt": "Mi a tranzisztor szerepe kapcsolóüzemben?",
+    "options": [
+      "Telítés és lezárás között vált",
+      "Mindig aktív tartományban van",
+      "Csak a letörési tartományban működik",
+      "Mindig fél nyitva marad"
+    ],
+    "correct": [
+      0
+    ],
+    "multi": false,
+    "explanation": "Kapcsolóként telítésben (be) vagy zárásban (ki) használjuk."
+  },
+  {
+    "id": "pred-87",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Elektronikai alapkapcsolások",
+    "prompt": "Melyik a közös emitteres alapkapcsolás jellemzője?",
+    "options": [
+      "Feszültség- és áramerősítés, fázisfordítás",
+      "Csak áramerősítés, nincs fázisfordítás",
+      "Nincs erősítés",
+      "Csak feszültségerősítés fázisfordítás nélkül"
+    ],
+    "correct": [
+      0
+    ],
+    "multi": false,
+    "explanation": "Közös emitteres: nagy erősítés és 180°-os fázisfordítás."
+  },
+  {
+    "id": "pred-88",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Elektronikai alapkapcsolások",
+    "prompt": "Mire való a LED soros előtét-ellenállása?",
+    "options": [
+      "Az áram korlátozása",
+      "A színe módosítása",
+      "A feszültség növelése",
+      "A frekvencia beállítása"
+    ],
+    "correct": [
+      0
+    ],
+    "multi": false,
+    "explanation": "Az ellenállás korlátozza az áramot a megengedett értékre."
+  },
+  {
+    "id": "pred-89",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Elektronikai alapkapcsolások",
+    "prompt": "Milyen a MOSFET vezérlése?",
+    "options": [
+      "Feszültségvezérelt, a gate gyakorlatilag nem vesz fel áramot",
+      "Áramvezérelt, nagy bázisárammal",
+      "Hővezérelt",
+      "Fényvezérelt"
+    ],
+    "correct": [
+      0
+    ],
+    "multi": false,
+    "explanation": "MOSFET: a gate-source feszültség vezérli a csatornát."
+  },
+  {
+    "id": "pred-90",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Elektronikai alapkapcsolások",
+    "prompt": "Mi a kondenzátoros simítószűrő feladata egyenirányító után?",
+    "options": [
+      "A hullámosság csökkentése",
+      "A feszültség megfordítása",
+      "A frekvencia duplázása",
+      "Az áram korlátozása"
+    ],
+    "correct": [
+      0
+    ],
+    "multi": false,
+    "explanation": "A kondenzátor tölt a csúcsnál és kisüt a völgyben, így simít."
+  },
+  {
+    "id": "pred-91",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Műveleti erősítők",
+    "prompt": "Mekkora a nem invertáló erősítő feszültségerősítése, ha Rf = 9 kΩ és R1 = 1 kΩ?",
+    "options": [
+      "9",
+      "10",
+      "-9",
+      "-10"
+    ],
+    "correct": [
+      1
+    ],
+    "multi": false,
+    "explanation": "Au = 1 + Rf/R1 = 10."
+  },
+  {
+    "id": "pred-92",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Műveleti erősítők",
+    "prompt": "Mekkora az invertáló erősítő erősítése, ha Rf = 10 kΩ és R1 = 2 kΩ?",
+    "options": [
+      "5",
+      "-5",
+      "6",
+      "-6"
+    ],
+    "correct": [
+      1
+    ],
+    "multi": false,
+    "explanation": "Au = -Rf/R1 = -5."
+  },
+  {
+    "id": "pred-93",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Műveleti erősítők",
+    "prompt": "Mi az ideális műveleti erősítő bemeneti ellenállása?",
+    "options": [
+      "Végtelen",
+      "0 Ω",
+      "1 kΩ",
+      "Egyenlő a kimenetivel"
+    ],
+    "correct": [
+      0
+    ],
+    "multi": false,
+    "explanation": "Ideális esetben a bemeneti ellenállás végtelen, a kimeneti nulla."
+  },
+  {
+    "id": "pred-94",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Műveleti erősítők",
+    "prompt": "Mit tesz a komparátor?",
+    "options": [
+      "Két feszültséget hasonlít össze és kétállapotú kimenetet ad",
+      "Lineárisan erősít",
+      "Frekvenciát oszt",
+      "Egyenirányít"
+    ],
+    "correct": [
+      0
+    ],
+    "multi": false,
+    "explanation": "Visszacsatolás nélkül a kimenet telítésbe megy a bemenetek viszonya szerint."
+  },
+  {
+    "id": "pred-95",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Műveleti erősítők",
+    "prompt": "Mekkora a feszültségkövető erősítése?",
+    "options": [
+      "0",
+      "1",
+      "10",
+      "végtelen"
+    ],
+    "correct": [
+      1
+    ],
+    "multi": false,
+    "explanation": "A kimenet közvetlenül az invertáló bemenetre van kötve, Au = 1."
+  },
+  {
+    "id": "pred-96",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Műveleti erősítők",
+    "prompt": "Melyik áramkör valósít meg összegzést műveleti erősítővel?",
+    "options": [
+      "Invertáló összegző erősítő",
+      "Komparátor",
+      "Feszültségkövető",
+      "Differenciáló kapcsolás"
+    ],
+    "correct": [
+      0
+    ],
+    "multi": false,
+    "explanation": "Több bemeneti ellenálláson át az invertáló bemenetre kötött jelek összegződnek."
+  },
+  {
+    "id": "pred-97",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Műveleti erősítők",
+    "prompt": "Mi a virtuális zérus az invertáló erősítőnél?",
+    "options": [
+      "Az invertáló bemenet potenciálja közel 0 V",
+      "A kimenet mindig 0 V",
+      "Az ellenállás értéke nulla",
+      "A tápfeszültség nulla"
+    ],
+    "correct": [
+      0
+    ],
+    "multi": false,
+    "explanation": "Negatív visszacsatolásnál a két bemenet potenciálja azonos, itt a nem invertáló földön van."
+  },
+  {
+    "id": "pred-98",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Digitális technika",
+    "prompt": "Mi a 1011 (kettes) decimális értéke?",
+    "options": [
+      "9",
+      "10",
+      "11",
+      "13"
+    ],
+    "correct": [
+      2
+    ],
+    "multi": false,
+    "explanation": "8 + 2 + 1 = 11."
+  },
+  {
+    "id": "pred-99",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Digitális technika",
+    "prompt": "Mi a 0x2F (hexa) decimális értéke?",
+    "options": [
+      "31",
+      "47",
+      "63",
+      "15"
+    ],
+    "correct": [
+      1
+    ],
+    "multi": false,
+    "explanation": "2·16 + 15 = 47."
+  },
+  {
+    "id": "pred-100",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Digitális technika",
+    "prompt": "Mi az ÉS (AND) kapu kimenete, ha az egyik bemenet 0?",
+    "options": [
+      "0",
+      "1",
+      "Az másik bemenet",
+      "Határozatlan"
+    ],
+    "correct": [
+      0
+    ],
+    "multi": false,
+    "explanation": "AND: csak akkor 1, ha minden bemenet 1."
+  },
+  {
+    "id": "pred-101",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Digitális technika",
+    "prompt": "Mi a NAND kapu igazságtáblázata ismérve?",
+    "options": [
+      "Csak akkor 0, ha minden bemenet 1",
+      "Csak akkor 1, ha minden bemenet 1",
+      "Mindig 1",
+      "Mindig 0"
+    ],
+    "correct": [
+      0
+    ],
+    "multi": false,
+    "explanation": "A NAND az AND negáltja."
+  },
+  {
+    "id": "pred-102",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Digitális technika",
+    "prompt": "Melyik kapu univerzális?",
+    "options": [
+      "NAND",
+      "AND",
+      "OR",
+      "XOR"
+    ],
+    "correct": [
+      0
+    ],
+    "multi": false,
+    "explanation": "NAND kapukból minden más logikai függvény megvalósítható."
+  },
+  {
+    "id": "pred-103",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Digitális technika",
+    "prompt": "Mit mond ki a De Morgan azonosság?",
+    "options": [
+      "Nem(A ÉS B) = nemA VAGY nemB",
+      "A ÉS B = A VAGY B",
+      "Nem(A VAGY B) = A VAGY B",
+      "A ÉS nemA = 1"
+    ],
+    "correct": [
+      0
+    ],
+    "multi": false,
+    "explanation": "De Morgan: a negált ÉS a negáltak VAGY kapcsolata."
+  },
+  {
+    "id": "pred-104",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Digitális technika",
+    "prompt": "Mi a D flip-flop feladata?",
+    "options": [
+      "A bemenetet órajelre eltárolja",
+      "Összead két számot",
+      "A frekvenciát növeli",
+      "Szűri a zajt"
+    ],
+    "correct": [
+      0
+    ],
+    "multi": false,
+    "explanation": "Az órajel élén átveszi a D bemenet értékét."
+  },
+  {
+    "id": "pred-105",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Digitális technika",
+    "prompt": "Hány flip-flop kell egy 0-15 számlálóhoz?",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "8"
+    ],
+    "correct": [
+      1
+    ],
+    "multi": false,
+    "explanation": "16 állapothoz 4 bit kell."
+  },
+  {
+    "id": "pred-106",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Digitális technika",
+    "prompt": "Mi a multiplexer feladata?",
+    "options": [
+      "Több bemenet közül választ egyet a kimenetre",
+      "Egy bemenetet több kimenetre oszt",
+      "Összead két bitet",
+      "Tárol egy bitet"
+    ],
+    "correct": [
+      0
+    ],
+    "multi": false,
+    "explanation": "A címbemenetek választják ki, melyik adatbemenet kerül a kimenetre."
+  },
+  {
+    "id": "pred-107",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Digitális technika",
+    "prompt": "Hány különböző értéket vehet fel egy 8 bites szám?",
+    "options": [
+      "128",
+      "255",
+      "256",
+      "512"
+    ],
+    "correct": [
+      2
+    ],
+    "multi": false,
+    "explanation": "2⁸ = 256."
+  },
+  {
+    "id": "pred-108",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Távközlés és átviteltechnika",
+    "prompt": "Mi a decibel (dB) használatának lényege?",
+    "options": [
+      "Arányok logaritmikus kifejezése",
+      "Frekvencia mérése",
+      "Áram mérése",
+      "Ellenállás mérése"
+    ],
+    "correct": [
+      0
+    ],
+    "multi": false,
+    "explanation": "A dB két érték arányát logaritmikus skálán adja meg."
+  },
+  {
+    "id": "pred-109",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Távközlés és átviteltechnika",
+    "prompt": "Mennyi dB a teljesítmény megduplázódása?",
+    "options": [
+      "3 dB",
+      "6 dB",
+      "10 dB",
+      "20 dB"
+    ],
+    "correct": [
+      0
+    ],
+    "multi": false,
+    "explanation": "10·log(2) ≈ 3 dB."
+  },
+  {
+    "id": "pred-110",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Távközlés és átviteltechnika",
+    "prompt": "Mennyi dB a feszültség tízszeres növekedése?",
+    "options": [
+      "10 dB",
+      "20 dB",
+      "40 dB",
+      "100 dB"
+    ],
+    "correct": [
+      1
+    ],
+    "multi": false,
+    "explanation": "20·log(10) = 20 dB."
+  },
+  {
+    "id": "pred-111",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Távközlés és átviteltechnika",
+    "prompt": "Mi a multimódusú üvegszál jellemzője a monomódushoz képest?",
+    "options": [
+      "Nagyobb magátmérő, rövidebb távolság",
+      "Kisebb magátmérő, nagyobb távolság",
+      "Nem használ fényt",
+      "Csak rézvezeték"
+    ],
+    "correct": [
+      0
+    ],
+    "multi": false,
+    "explanation": "Multimódusú szál: 50 vagy 62,5 µm mag, rövid hatótáv."
+  },
+  {
+    "id": "pred-112",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Távközlés és átviteltechnika",
+    "prompt": "Melyik a Nyquist-Shannon mintavételi tétel lényege?",
+    "options": [
+      "A mintavételi frekvencia legalább a jel legnagyobb frekvenciájának kétszerese legyen",
+      "A mintavételi frekvencia fele a jelfrekvenciának",
+      "Tetszőleges mintavétel elég",
+      "Csak 8 kHz használható"
+    ],
+    "correct": [
+      0
+    ],
+    "multi": false,
+    "explanation": "Alias-hiba elkerülése: fs ≥ 2·fmax."
+  },
+  {
+    "id": "pred-113",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Távközlés és átviteltechnika",
+    "prompt": "Hány bit/s a hangátvitel PCM jele (8 kHz, 8 bit)?",
+    "options": [
+      "32 kbit/s",
+      "64 kbit/s",
+      "128 kbit/s",
+      "256 kbit/s"
+    ],
+    "correct": [
+      1
+    ],
+    "multi": false,
+    "explanation": "8000 · 8 = 64 000 bit/s."
+  },
+  {
+    "id": "pred-114",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Távközlés és átviteltechnika",
+    "prompt": "Mi az amplitúdómoduláció (AM) lényege?",
+    "options": [
+      "A vivő amplitúdóját a jel változtatja",
+      "A vivő frekvenciáját a jel változtatja",
+      "A vivő fázisát tolja el a jel",
+      "Digitális kódolás"
+    ],
+    "correct": [
+      0
+    ],
+    "multi": false,
+    "explanation": "AM: az információ a vivő amplitúdójában van."
+  },
+  {
+    "id": "pred-115",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Távközlés és átviteltechnika",
+    "prompt": "Melyik a TDM lényege?",
+    "options": [
+      "Időosztásos többszörözés",
+      "Frekvenciaosztás",
+      "Kódosztás",
+      "Hullámhosszosztás"
+    ],
+    "correct": [
+      0
+    ],
+    "multi": false,
+    "explanation": "TDM: a csatornák időrésekben osztoznak a közegen."
+  },
+  {
+    "id": "pred-116",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Számítógép-hálózatok",
+    "prompt": "Hány hoszt címezhető egy /24-es IPv4 hálózatban?",
+    "options": [
+      "254",
+      "256",
+      "255",
+      "512"
+    ],
+    "correct": [
+      0
+    ],
+    "multi": false,
+    "explanation": "2⁸ - 2 = 254 (hálózat- és broadcast cím nélkül)."
+  },
+  {
+    "id": "pred-117",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Számítógép-hálózatok",
+    "prompt": "Mi a 255.255.255.192 prefixe?",
+    "options": [
+      "/24",
+      "/25",
+      "/26",
+      "/27"
+    ],
+    "correct": [
+      2
+    ],
+    "multi": false,
+    "explanation": "192 = 11000000, így 24 + 2 = 26 bit."
+  },
+  {
+    "id": "pred-118",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Számítógép-hálózatok",
+    "prompt": "Mi a 192.168.1.0/26 broadcast címe?",
+    "options": [
+      "192.168.1.31",
+      "192.168.1.63",
+      "192.168.1.127",
+      "192.168.1.255"
+    ],
+    "correct": [
+      1
+    ],
+    "multi": false,
+    "explanation": "A /26 blokk mérete 64, a broadcast az utolsó cím: .63."
+  },
+  {
+    "id": "pred-119",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Számítógép-hálózatok",
+    "prompt": "Melyik protokoll old fel domain neveket IP-címre?",
+    "options": [
+      "DNS",
+      "DHCP",
+      "ARP",
+      "ICMP"
+    ],
+    "correct": [
+      0
+    ],
+    "multi": false,
+    "explanation": "A DNS a névfeloldásért felel."
+  },
+  {
+    "id": "pred-120",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Számítógép-hálózatok",
+    "prompt": "Melyik TCP-port tartozik a HTTPS-hez?",
+    "options": [
+      "80",
+      "443",
+      "22",
+      "25"
+    ],
+    "correct": [
+      1
+    ],
+    "multi": false,
+    "explanation": "HTTPS alapértelmezett portja a 443."
+  },
+  {
+    "id": "pred-121",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Számítógép-hálózatok",
+    "prompt": "Mit végez az ARP?",
+    "options": [
+      "IP-címhez MAC-címet keres",
+      "Domain névhez IP-t keres",
+      "Címet oszt ki dinamikusan",
+      "Útvonalat választ"
+    ],
+    "correct": [
+      0
+    ],
+    "multi": false,
+    "explanation": "ARP: IPv4-cím és MAC-cím összerendelése a helyi hálózaton."
+  },
+  {
+    "id": "pred-122",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Számítógép-hálózatok",
+    "prompt": "Mi a VLAN lényege?",
+    "options": [
+      "Fizikai kapcsolón belüli logikai hálózati szegmentálás",
+      "Vezeték nélküli titkosítás",
+      "IP-cím fordítás",
+      "Hibajavító kód"
+    ],
+    "correct": [
+      0
+    ],
+    "multi": false,
+    "explanation": "A VLAN külön broadcast tartományokat hoz létre ugyanazon a switchen."
+  },
+  {
+    "id": "pred-123",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Számítógép-hálózatok",
+    "prompt": "Melyik STP feladata?",
+    "options": [
+      "Hurokmentes topológia kialakítása kapcsolt hálózatban",
+      "Címfordítás",
+      "Névfeloldás",
+      "Forgalom titkosítása"
+    ],
+    "correct": [
+      0
+    ],
+    "multi": false,
+    "explanation": "A Spanning Tree Protocol a redundáns linkeket blokkolja a hurkok ellen."
+  },
+  {
+    "id": "pred-124",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Számítógép-hálózatok",
+    "prompt": "Melyik az OSI modell harmadik rétege?",
+    "options": [
+      "Adatkapcsolati",
+      "Hálózati",
+      "Szállítási",
+      "Viszony"
+    ],
+    "correct": [
+      1
+    ],
+    "multi": false,
+    "explanation": "3. réteg: hálózati (IP, útválasztás)."
+  },
+  {
+    "id": "pred-125",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Számítógép-hálózatok",
+    "prompt": "Mi a NAT célja?",
+    "options": [
+      "Privát címek lefordítása nyilvános címre",
+      "Hibás csomagok javítása",
+      "Vezeték nélküli titkosítás",
+      "Névfeloldás"
+    ],
+    "correct": [
+      0
+    ],
+    "multi": false,
+    "explanation": "A NAT lehetővé teszi, hogy privát címek osztozzanak nyilvános címen."
+  },
+  {
+    "id": "pred-126",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Számítógép-hálózatok",
+    "prompt": "Melyik protokollok tartoznak a szállítási rétegbe?",
+    "options": [
+      "TCP",
+      "UDP",
+      "IP",
+      "ICMP"
+    ],
+    "correct": [
+      0,
+      1
+    ],
+    "multi": true,
+    "explanation": "TCP és UDP a szállítási réteg protokolljai; IP és ICMP hálózati."
+  },
+  {
+    "id": "pred-127",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Számítógép-hálózatok",
+    "prompt": "Melyik dinamikus útválasztó protokoll használ költségként sávszélességet alapértelmezetten?",
+    "options": [
+      "OSPF",
+      "RIP",
+      "BGP",
+      "STP"
+    ],
+    "correct": [
+      0
+    ],
+    "multi": false,
+    "explanation": "OSPF költsége a sávszélességből számolódik; a RIP ugrásszámot használ."
+  },
+  {
+    "id": "pred-128",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "IT alapok és biztonság",
+    "prompt": "Melyik az erős jelszó ismérve?",
+    "options": [
+      "Hosszú, vegyes karakterű, egyedi",
+      "Név és születési év",
+      "Mindenhol ugyanaz",
+      "Csak számok"
+    ],
+    "correct": [
+      0
+    ],
+    "multi": false,
+    "explanation": "Hossz, egyediség és nem találgatható tartalom számít."
+  },
+  {
+    "id": "pred-129",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "IT alapok és biztonság",
+    "prompt": "Mi a kétfaktoros hitelesítés?",
+    "options": [
+      "Két különböző típusú bizonyíték a személyazonosságról",
+      "Kétszer beírt jelszó",
+      "Két jelszó ugyanabból a típusból",
+      "Titkosítás kétszer"
+    ],
+    "correct": [
+      0
+    ],
+    "multi": false,
+    "explanation": "Például tudás (jelszó) és birtoklás (telefon)."
+  },
+  {
+    "id": "pred-130",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "IT alapok és biztonság",
+    "prompt": "Melyik RAID szint tükrözés?",
+    "options": [
+      "RAID 0",
+      "RAID 1",
+      "RAID 5",
+      "RAID 6"
+    ],
+    "correct": [
+      1
+    ],
+    "multi": false,
+    "explanation": "RAID 1: két lemezen azonos adat."
+  },
+  {
+    "id": "pred-131",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "IT alapok és biztonság",
+    "prompt": "Melyik a phishing?",
+    "options": [
+      "Megtévesztő üzenet adatszerzés céljából",
+      "Hálózati terheléses támadás",
+      "Fizikai lopás",
+      "Merevlemez-hiba"
+    ],
+    "correct": [
+      0
+    ],
+    "multi": false,
+    "explanation": "Adathalászat: hamis levéllel vagy oldallal csalnak ki adatot."
+  },
+  {
+    "id": "pred-132",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "IT alapok és biztonság",
+    "prompt": "Mit tesz a tűzfal?",
+    "options": [
+      "Szabályok alapján szűri a hálózati forgalmat",
+      "Mentést készít",
+      "Gyorsítja a lemezt",
+      "Jelszavakat generál"
+    ],
+    "correct": [
+      0
+    ],
+    "multi": false,
+    "explanation": "A tűzfal engedélyezi vagy tiltja a forgalmat a szabályok szerint."
+  },
+  {
+    "id": "pred-133",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "IT alapok és biztonság",
+    "prompt": "Mit jelent a 3-2-1 mentési szabály?",
+    "options": [
+      "3 másolat, 2 különböző adathordozó, 1 külső helyen",
+      "3 jelszó, 2 felhasználó, 1 admin",
+      "3 szerver, 2 hálózat, 1 tűzfal",
+      "3 óra, 2 nap, 1 hét"
+    ],
+    "correct": [
+      0
+    ],
+    "multi": false,
+    "explanation": "Több másolat, több médium és egy telephelyen kívüli példány."
+  },
+  {
+    "id": "pred-134",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Programozás és adatbázis-kezelés",
+    "prompt": "Melyik SQL utasítás kér le adatot?",
+    "options": [
+      "SELECT",
+      "INSERT",
+      "UPDATE",
+      "DELETE"
+    ],
+    "correct": [
+      0
+    ],
+    "multi": false,
+    "explanation": "A SELECT lekérdezi a táblák adatait."
+  },
+  {
+    "id": "pred-135",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Programozás és adatbázis-kezelés",
+    "prompt": "Mire jó az SQL JOIN?",
+    "options": [
+      "Táblák összekapcsolására",
+      "Tábla törlésére",
+      "Jelszó titkosítására",
+      "Index törlésére"
+    ],
+    "correct": [
+      0
+    ],
+    "multi": false,
+    "explanation": "A JOIN kapcsolódó sorokat kombinál két vagy több táblából."
+  },
+  {
+    "id": "pred-136",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Programozás és adatbázis-kezelés",
+    "prompt": "Mi az elsődleges kulcs?",
+    "options": [
+      "Sorokat egyedileg azonosító mező",
+      "Titkosított oszlop",
+      "Idegen tábla neve",
+      "Rendezett lista"
+    ],
+    "correct": [
+      0
+    ],
+    "multi": false,
+    "explanation": "Egyedi és nem NULL érték azonosítja a sort."
+  },
+  {
+    "id": "pred-137",
+    "years": [
+      "Előrejelzés"
+    ],
+    "source": "predicted",
+    "topic": "Programozás és adatbázis-kezelés",
+    "prompt": "Mi a ciklus feladata programozásban?",
+    "options": [
+      "Utasítások ismétlése feltétel szerint",
+      "Változó törlése",
+      "Fájl titkosítása",
+      "Hálózat konfigurálása"
+    ],
+    "correct": [
+      0
+    ],
+    "multi": false,
+    "explanation": "A ciklus ismétel egy utasításblokkot, amíg a feltétel teljesül."
   }
 ];
   if (typeof module !== "undefined" && module.exports) {
