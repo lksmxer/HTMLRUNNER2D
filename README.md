@@ -22,7 +22,7 @@ A tanulási algoritmus PubMed-en dokumentált kognitív kutatásokra épül:
 
 - `index.html`: Egyoldalas tanulási felület szűrőkkel, valós idejű haladási mutatókkal, témakör-bontással és akadálymentes párbeszédablakokkal.
 - `learn.js`: Időzített ismétlő (SM-2 + hiperkorrekciós sorrend), témakör-keverő motor és `localStorage` mentés.
-- `questions.js`: 653 ellenőrzött kérdés (593 korábbi OSZTV vizsgafeladat 2016-2026-ból a [szakmasztar.hu](https://szakmasztar.hu/szakmai-versenyek/feladatok) oldalról + 60 várható 2027+ kérdés).
+- `questions.js`: 730 kérdés (593 korábbi OSZTV vizsgafeladat 2016-2026-ból a [szakmasztar.hu](https://szakmasztar.hu/szakmai-versenyek/feladatok) oldalról + 137 várható 2027+ kérdés).
 - `styles.css` és `theme.js`: WCAG AA kontrasztos világos/sötét téma és reszponzív elrendezés.
 - `tests/learn.test.mjs`: Egységtesztek és tartalom-ellenőrzések.
 
