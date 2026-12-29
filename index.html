@@ -1,160 +1,141 @@
 <!DOCTYPE html>
-<html lang="hu">
+<html lang="hu" class="dark" data-accent="purple">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="dark">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#141218">
+  <meta name="description" content="Ingyenes, böngészőben futó adaptív vizsgafelkészítő az Infokommunikációs hálózatépítő és -üzemeltető Szakma Sztár vizsgához 730 kérdéssel és részletes magyar magyarázatokkal.">
+  <link id="app-favicon-svg" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%234f378b'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='system-ui,sans-serif' font-size='28' font-weight='700' fill='%23eaddff'%3ESZ%3C/text%3E%3C/svg%3E">
+  <script>
+    try {
+      var r = document.documentElement;
+      var s = localStorage.getItem('szakmasztar_theme_v1');
+      var t = s === 'light' || s === 'dark' ? s : s === 'system' && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : s === 'system' ? 'light' : 'dark';
+      var a = localStorage.getItem('szakmasztar_accent_v1') || 'purple';
+      var dc = { purple: '#141218', blue: '#111318', sage: '#11140f', terracotta: '#1a110f' };
+      var lc = { purple: '#fef7ff', blue: '#f9f9ff', sage: '#f7fbf1', terracotta: '#fff8f6' };
+      var df = { purple: '#e6e0e9', blue: '#e2e2e9', sage: '#e1e4da', terracotta: '#f1dfda' };
+      var lf = { purple: '#1d1b20', blue: '#191c20', sage: '#191d17', terracotta: '#231917' };
+      if (!dc[a]) a = 'purple';
+      var bg = t === 'dark' ? dc[a] : lc[a];
+      var fg = t === 'dark' ? df[a] : lf[a];
+      r.classList.remove('light', 'dark');
+      r.classList.add(t);
+      r.dataset.accent = a;
+      r.style.backgroundColor = bg;
+      r.style.color = fg;
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', bg);
+    } catch (e) {}
+  </script>
   <title>Szakma Sztár Gyakorló | Infokommunikációs hálózatépítő és -üzemeltető</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%231ed760'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='Helvetica Neue,Arial,sans-serif' font-size='13' font-weight='700' fill='%23000000'%3ESZ%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Roboto+Flex:opsz,wght@8..144,400;8..144,500;8..144,600;8..144,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="theme.js" defer></script>
   <script src="questions.js" defer></script>
   <script src="learn.js" defer></script>
 </head>
 <body>
-  <a href="#main-content" class="skip-link">Ugrás a kérdéshez</a>
+  <a href="#main-content" class="skip-link">Ugrás a tartalomhoz</a>
 
-  <header class="mobile-topbar">
-    <button type="button" id="mobileMenuBtn" class="btn-pill btn-surface mobile-menu-btn" aria-expanded="false" aria-controls="appSidebar">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
-        <path d="M4 7h16M4 12h16M4 17h16"/>
-      </svg>
-      <span>Menü</span>
-    </button>
-    <div class="mobile-brand">
-      <span class="brand-monogram brand-monogram-sm" aria-hidden="true">SZ</span>
-      <span class="mobile-brand-title">Szakma Sztár Gyakorló</span>
+  <!-- Single frosted surface bar per view (sticky top header only). -->
+  <header class="app-header kinetic-frosted-bar">
+    <div class="header-inner">
+      <button type="button" class="brand-btn" data-nav-view="practice" aria-label="Szakma Sztár Gyakorló kezdőlap">
+        <svg class="brand-mark" width="30" height="30" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="18" fill="var(--primary-container)"/>
+          <rect x="8" y="8" width="48" height="48" rx="13" stroke="var(--primary)" stroke-opacity="0.38" stroke-width="2.5"/>
+          <text x="32" y="42" text-anchor="middle" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="27" font-weight="700" letter-spacing="-1" fill="var(--on-primary-container)">SZ</text>
+        </svg>
+        <span class="brand-name">Szakma Sztár</span>
+      </button>
+
+      <nav class="desktop-nav" aria-label="Fő navigáció">
+        <button type="button" class="nav-pill type-tab" data-nav-view="practice" aria-current="page">Gyakorlás</button>
+        <button type="button" class="nav-pill type-tab" data-nav-view="topics">Témakörök</button>
+        <button type="button" class="nav-pill type-tab" data-nav-view="progress">
+          <span>Haladás</span>
+          <span id="desktopDueBadge" class="nav-badge" hidden>0</span>
+        </button>
+        <button type="button" class="nav-pill type-tab" data-nav-view="settings">Beállítások</button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-tonal btn-header-pill type-tab" command="show-modal" commandfor="methodDialog">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 11v5M12 8h.01"/>
+          </svg>
+          <span>Módszer</span>
+        </button>
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Váltás világos módra">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <div id="sidebarBackdrop" class="sidebar-backdrop" hidden></div>
-
-  <div id="appShell" class="app-shell">
-    <aside id="appSidebar" class="sidebar" aria-label="Tanulási menü">
-      <div class="sidebar-head">
-        <span class="brand-monogram" aria-hidden="true">SZ</span>
-        <div class="brand-text">
-          <h1 class="brand-title">Szakma Sztár Gyakorló</h1>
-          <p class="brand-subtitle">Infokommunikációs hálózatépítő</p>
+  <main id="main-content" class="app-main" tabindex="-1">
+    <!-- View 1: Practice -->
+    <section id="view-practice" class="view-container" aria-labelledby="practiceTitle">
+      <div class="view-head-row">
+        <div class="section-header">
+          <p class="type-mono section-eyebrow">Infokommunikációs hálózatépítő</p>
+          <h1 id="practiceTitle" class="type-heading-lg">Gyakorlás</h1>
         </div>
-        <button type="button" id="mobileCloseBtn" class="btn-circle mobile-only" aria-label="Menü bezárása">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
-            <path d="M18 6L6 18M6 6l12 12"/>
+        <div class="header-deck-meta">
+          <span id="practiceDeckTag" class="meta-tag">730 kérdés</span>
+          <span id="practiceAccuracyTag" class="meta-tag">Ma: 0 válasz</span>
+        </div>
+      </div>
+
+      <div class="segmented-bar" role="group" aria-label="Tanulási mód">
+        <button type="button" class="seg-btn" data-mode="interleaved" aria-pressed="true">
+          <svg class="seg-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 6L9 17l-5-5"/>
           </svg>
+          <span>Vegyes</span>
+        </button>
+        <button type="button" class="seg-btn" data-mode="weak" aria-pressed="false">
+          <svg class="seg-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 6L9 17l-5-5"/>
+          </svg>
+          <span>Gyenge pontok</span>
+          <span id="weakCountBadge" class="seg-count">0</span>
+        </button>
+        <button type="button" class="seg-btn" data-mode="recent" aria-pressed="false">
+          <svg class="seg-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 6L9 17l-5-5"/>
+          </svg>
+          <span>Friss (2025+)</span>
         </button>
       </div>
 
-      <div class="sidebar-search">
-        <label for="searchInput" class="sidebar-label">Keresés a kérdésekben</label>
-        <div class="search-wrap">
-          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="7"/>
-            <path d="M20 20l-3.5-3.5"/>
-          </svg>
-          <input type="search" id="searchInput" class="search-input" placeholder="Pl. OSPF, VLAN, dióda..." autocomplete="off" spellcheck="false">
-          <button type="button" id="clearSearchBtn" class="search-clear" aria-label="Keresés törlése" hidden>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
-              <path d="M18 6L6 18M6 6l12 12"/>
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <nav class="sidebar-section" aria-label="Tanulási módok">
-        <h2 class="sidebar-heading">Gyakorlás</h2>
-        <div class="mode-list">
-          <button type="button" class="mode-btn" data-mode="interleaved" aria-current="true">
-            <span class="mode-btn-label">Vegyes gyakorlás</span>
-            <span class="mode-tag">Ajánlott</span>
-          </button>
-          <button type="button" class="mode-btn" data-mode="weak">
-            <span class="mode-btn-label">Gyenge pontok</span>
-            <span id="weakCountBadge" class="mode-count">0</span>
-          </button>
-          <button type="button" class="mode-btn" data-mode="recent">
-            <span class="mode-btn-label">Friss kérdések</span>
-            <span class="mode-tag">2025-2027+</span>
-          </button>
-        </div>
-      </nav>
-
-      <div class="sidebar-section" role="group" aria-label="Kérdések forrása">
-        <h2 class="sidebar-heading">Forrás</h2>
-        <div class="source-pills">
-          <button type="button" class="source-pill" data-source="all" aria-pressed="true">Összes</button>
-          <button type="button" class="source-pill" data-source="exam" aria-pressed="false">Vizsgák</button>
-          <button type="button" class="source-pill" data-source="recent" aria-pressed="false">2025-2026</button>
-          <button type="button" class="source-pill" data-source="predicted" aria-pressed="false">Várható</button>
-        </div>
-      </div>
-
-      <nav class="sidebar-section sidebar-topics" aria-label="Témakörök">
-        <div class="sidebar-section-head">
-          <h2 class="sidebar-heading">Témakörök</h2>
-          <button type="button" id="topicAllBtn" class="btn-link" hidden>Összes</button>
-        </div>
-        <ul id="topicNavList" class="topic-nav-list"></ul>
-      </nav>
-
-      <div class="sidebar-foot">
-        <div class="sidebar-foot-row">
-          <button type="button" class="btn-pill btn-surface btn-sm" command="show-modal" commandfor="methodDialog">Tanulási módszer</button>
-          <button type="button" class="btn-pill btn-surface btn-sm" command="show-modal" commandfor="creditsDialog">Készítők</button>
-        </div>
-        <div class="sidebar-foot-row sidebar-foot-backup">
-          <button type="button" id="exportProgressBtn" class="btn-pill btn-outline btn-sm">Export</button>
-          <button type="button" id="importProgressBtn" class="btn-pill btn-outline btn-sm">Import</button>
-          <button type="button" class="btn-pill btn-danger-ghost btn-sm" command="show-modal" commandfor="resetDialog">Törlés</button>
-          <input type="file" id="importFileInput" accept="application/json,.json" hidden>
-        </div>
-      </div>
-    </aside>
-
-    <main id="main-content" class="workspace" tabindex="-1">
-      <div class="workspace-bar">
-        <button type="button" id="focusToggleBtn" class="btn-pill btn-surface desktop-only" aria-expanded="true" aria-controls="appSidebar">
-          Fókusz mód
-        </button>
-
-        <dl class="stats-strip" aria-label="Tanulási mutatók">
-          <div class="stat-item">
-            <dt class="stat-label">Elsajátítva</dt>
-            <dd id="statMastered" class="stat-value">0 / 0</dd>
-          </div>
-          <div class="stat-item">
-            <dt class="stat-label">Esedékes</dt>
-            <dd id="statDue" class="stat-value stat-warn">0</dd>
-          </div>
-          <div class="stat-item">
-            <dt class="stat-label">Ma</dt>
-            <dd id="statSession" class="stat-value">0</dd>
-          </div>
-          <div class="stat-item">
-            <dt class="stat-label">Pontosság</dt>
-            <dd id="statAccuracy" class="stat-value">0%</dd>
-          </div>
-        </dl>
+      <div id="activeFilters" class="active-filters" hidden>
+        <div id="activeFilterChips" class="meta-tags"></div>
+        <button type="button" id="clearFiltersBtn" class="btn-ghost type-button-link">Szűrők törlése</button>
       </div>
 
       <div id="starterTip" class="starter-tip" role="note">
-        <p>Válaszd ki a helyes megoldást, majd kattints az Ellenőrzésre. Ha rontasz, rögtön megkapod a magyarázatot, és a program később újra kikérdezi.</p>
-        <button type="button" id="dismissTipBtn" class="btn-pill btn-ghost btn-sm">Rendben</button>
+        <p>Jelöld be a választ és nyomd meg az Ellenőrzést. Hibánál azonnal látszik a magyarázat, és a program hamarabb újra kikérdezi.</p>
+        <button type="button" id="dismissTipBtn" class="btn-secondary">Rendben</button>
       </div>
 
-      <div class="deck-row">
-        <p id="deckStatus" class="deck-status">Kérdésbank betöltése...</p>
-        <button type="button" id="resetFiltersBtn" class="btn-pill btn-ghost btn-sm" hidden>Szűrők törlése</button>
-      </div>
-
-      <div id="statusNotice" class="status-notice" role="status" aria-live="polite" hidden></div>
-
-      <div id="emptyBanner" class="state-banner" role="status" hidden>
+      <div id="emptyBanner" class="m3-card state-banner" role="status" hidden>
         <p id="emptyBannerText"></p>
-        <button type="button" id="emptyActionBtn" class="btn-pill btn-primary">Váltás Vegyes gyakorlásra</button>
+        <button type="button" id="emptyActionBtn" class="btn-primary">Váltás Vegyes módra</button>
       </div>
 
-      <section id="quizCard" class="quiz-card" aria-labelledby="quizPrompt">
-        <form id="quizForm" novalidate>
+      <article id="quizCard" class="m3-card quiz-card" aria-labelledby="quizPrompt">
+        <form id="quizForm" class="quiz-form" novalidate>
           <div class="quiz-card-head">
             <div id="quizMeta" class="meta-tags"></div>
             <h2 id="quizPrompt" class="quiz-prompt">Kérdés betöltése...</h2>
@@ -179,35 +160,337 @@
 
             <p id="quizFeedbackSchedule" class="quiz-feedback-schedule" hidden></p>
           </div>
-
-          <div class="quiz-actions">
-            <button type="submit" id="btnSubmitHigh" class="btn-pill btn-primary">Ellenőrzés</button>
-            <button type="button" id="btnSubmitLow" class="btn-pill btn-outline">Csak tippelek</button>
-            <button type="button" id="btnDontKnow" class="btn-pill btn-ghost">Nem tudom</button>
-            <button type="button" id="btnNextQuestion" class="btn-pill btn-primary" hidden>Következő kérdés</button>
-          </div>
         </form>
 
         <p class="controls-hint">
-          Billentyűk: <kbd>1</kbd>-<kbd>6</kbd> válasz, <kbd>Enter</kbd> ellenőrzés / tovább, <kbd>U</kbd> csak tippelek, <kbd>0</kbd> nem tudom, <kbd>N</kbd> következő.
+          Billentyűk: <kbd>1</kbd>-<kbd>6</kbd> válasz, <kbd>Enter</kbd> ellenőrzés vagy tovább, <kbd>U</kbd> tippelek, <kbd>0</kbd> nem tudom, <kbd>N</kbd> következő.
         </p>
-      </section>
+      </article>
+    </section>
 
-      <footer class="site-footer">
-        <span>Készítette: Erdővölgyi Bendegúz</span>
-        <div class="footer-links">
-          <a href="https://szakmasztar.hu/szakmai-versenyek/feladatok" target="_blank" rel="noopener noreferrer">Szakma Sztár feladatok</a>
-          <a href="https://github.com/lksmxer/HTMLRUNNER2D" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <!-- View 2: Topics & Search -->
+    <section id="view-topics" class="view-container view-container-wide" aria-labelledby="topicsTitle" hidden>
+      <div class="section-header">
+        <p class="type-mono section-eyebrow">Kérdésbank</p>
+        <h2 id="topicsTitle" class="type-heading-lg">Témakörök és keresés</h2>
+        <p class="type-body-lg section-intro">Keress bármelyik fogalomra, szűrj forrás szerint, vagy válassz egy konkrét témakört gyakorlásra.</p>
+      </div>
+
+      <div class="m3-card search-card">
+        <div>
+          <label for="searchInput" class="type-mono search-label">Keresés a 730 kérdésben</label>
+          <div class="search-wrap">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="M20 20l-3.5-3.5"/>
+            </svg>
+            <input type="search" id="searchInput" class="search-input" placeholder="Pl. OSPF, VLAN, Kirchhoff, dióda..." autocomplete="off" spellcheck="false">
+            <button type="button" id="clearSearchBtn" class="search-clear" aria-label="Keresés törlése" hidden>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                <path d="M18 6L6 18M6 6l12 12"/>
+              </svg>
+            </button>
+          </div>
         </div>
-      </footer>
 
-      <div id="liveAnnouncer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
-    </main>
+        <div class="source-pills" role="group" aria-label="Kérdések forrása">
+          <button type="button" class="chip-btn" data-source="all" aria-pressed="true">
+            <svg class="seg-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            <span>Összes</span>
+          </button>
+          <button type="button" class="chip-btn" data-source="exam" aria-pressed="false">
+            <svg class="seg-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            <span>Vizsgák (2016-2026)</span>
+          </button>
+          <button type="button" class="chip-btn" data-source="recent" aria-pressed="false">
+            <svg class="seg-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            <span>2025-2026 + Várható</span>
+          </button>
+          <button type="button" class="chip-btn" data-source="predicted" aria-pressed="false">
+            <svg class="seg-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            <span>Várható (2027+)</span>
+          </button>
+        </div>
+
+        <div id="searchResultsPanel" class="search-results" hidden>
+          <div class="search-results-head">
+            <p id="searchResultsCount" class="type-subtitle tabular-nums"></p>
+            <button type="button" id="startSearchDeckBtn" class="btn-primary">Találatok gyakorlása</button>
+          </div>
+          <ul id="searchPreviewList" class="search-preview-list"></ul>
+        </div>
+      </div>
+
+      <div id="topicsGrid" class="topics-grid"></div>
+    </section>
+
+    <!-- View 3: Progress -->
+    <section id="view-progress" class="view-container view-container-wide" aria-labelledby="progressTitle" hidden>
+      <div class="section-header">
+        <p class="type-mono section-eyebrow">Haladás</p>
+        <h2 id="progressTitle" class="type-heading-lg">Hol tartasz most</h2>
+        <p class="type-body-lg section-intro">Helyi mentés alapján számolt elsajátítás, esedékes ismétlések és témakörönkénti bontás.</p>
+      </div>
+
+      <dl class="metrics-grid" aria-label="Tanulási mutatók">
+        <div class="metric-card metric-card-accent">
+          <dt class="type-mono metric-label">Elsajátítva</dt>
+          <dd id="statMastered" class="type-heading-md metric-value">0 / 730</dd>
+          <p id="statMasteredSub" class="metric-sub">0% kész</p>
+        </div>
+        <div class="metric-card">
+          <dt class="type-mono metric-label">Ismétlésre vár</dt>
+          <dd id="statDue" class="type-heading-md metric-value">0</dd>
+          <p id="statDueSub" class="metric-sub">0 gyenge pont</p>
+        </div>
+        <div class="metric-card">
+          <dt class="type-mono metric-label">Mai válaszok</dt>
+          <dd id="statSession" class="type-heading-md metric-value">0</dd>
+          <p class="metric-sub">Jelenlegi alkalom</p>
+        </div>
+        <div class="metric-card">
+          <dt class="type-mono metric-label">Pontosság</dt>
+          <dd id="statAccuracy" class="type-heading-md metric-value">0%</dd>
+          <p id="statAccuracySub" class="metric-sub">0 helyes ma</p>
+        </div>
+      </dl>
+
+      <div class="progress-actions">
+        <button type="button" id="practiceWeakBtn" class="btn-primary">Gyenge pontok gyakorlása</button>
+        <button type="button" class="btn-secondary" data-export-progress>Exportálás (JSON)</button>
+      </div>
+
+      <div class="m3-card mastery-card">
+        <h3 class="type-title">Témakörönkénti eredmények</h3>
+        <ul id="progressTopicList" class="mastery-list"></ul>
+      </div>
+    </section>
+
+    <!-- View 4: Settings -->
+    <section id="view-settings" class="view-container view-container-settings" aria-labelledby="settingsTitle" hidden>
+      <div class="section-header">
+        <p class="type-mono section-eyebrow">Beállítások</p>
+        <h2 id="settingsTitle" class="type-heading-lg">Megjelenés és adatok</h2>
+        <p class="type-body-lg section-intro">Material You színtémák, helyi mentés átvitele és tudományos háttér.</p>
+      </div>
+
+      <div class="settings-stack">
+        <section class="m3-card settings-card" aria-labelledby="appearanceHeading">
+          <div class="settings-card-head">
+            <p class="type-mono">Megjelenés</p>
+            <h3 id="appearanceHeading" class="type-title">Mód és Material You szín</h3>
+            <p class="type-body-sm">Válassz sötét, világos vagy rendszerhez igazodó módot és négy tónusos paletta egyikét.</p>
+          </div>
+
+          <div class="theme-cards-grid" role="group" aria-label="Témamód">
+            <button type="button" class="theme-card" data-theme-pref="dark" aria-pressed="true">
+              <div class="theme-preview theme-preview-dark" aria-hidden="true">
+                <div class="tp-top">
+                  <span class="tp-bar tp-line-dark"></span>
+                  <span class="tp-dot"></span>
+                </div>
+                <div class="tp-sheet tp-sheet-dark">
+                  <span class="tp-bar tp-line-dark"></span>
+                  <span class="tp-pill"></span>
+                </div>
+              </div>
+              <div class="theme-card-foot">
+                <div>
+                  <p class="type-subtitle theme-card-title">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    <span>Sötét</span>
+                  </p>
+                  <p class="theme-card-sub">Tónusos antracit</p>
+                </div>
+                <span class="theme-check-badge" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+                </span>
+              </div>
+            </button>
+
+            <button type="button" class="theme-card" data-theme-pref="light" aria-pressed="false">
+              <div class="theme-preview theme-preview-light" aria-hidden="true">
+                <div class="tp-top">
+                  <span class="tp-bar tp-line-light"></span>
+                  <span class="tp-dot"></span>
+                </div>
+                <div class="tp-sheet tp-sheet-light">
+                  <span class="tp-bar tp-line-light"></span>
+                  <span class="tp-pill"></span>
+                </div>
+              </div>
+              <div class="theme-card-foot">
+                <div>
+                  <p class="type-subtitle theme-card-title">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                    <span>Világos</span>
+                  </p>
+                  <p class="theme-card-sub">Lágy világos felület</p>
+                </div>
+                <span class="theme-check-badge" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+                </span>
+              </div>
+            </button>
+
+            <button type="button" class="theme-card" data-theme-pref="system" aria-pressed="false">
+              <div class="theme-preview theme-preview-system" aria-hidden="true">
+                <div class="tp-top">
+                  <span class="tp-bar tp-line-dark"></span>
+                  <span class="tp-dot"></span>
+                </div>
+                <div class="tp-sheet tp-sheet-sys">
+                  <span class="tp-bar tp-line-sys"></span>
+                  <span class="tp-pill"></span>
+                </div>
+              </div>
+              <div class="theme-card-foot">
+                <div>
+                  <p class="type-subtitle theme-card-title">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+                    <span>Rendszer</span>
+                  </p>
+                  <p class="theme-card-sub">Eszközhöz igazodik</p>
+                </div>
+                <span class="theme-check-badge" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+                </span>
+              </div>
+            </button>
+          </div>
+
+          <div class="accent-section">
+            <p class="type-subtitle">Színtéma</p>
+            <div class="accent-pills" role="group" aria-label="Színtéma választó">
+              <button type="button" class="accent-pill" data-accent-choice="purple" aria-pressed="true">
+                <span class="swatch-dot swatch-purple" aria-hidden="true"></span>
+                <span>Lila</span>
+              </button>
+              <button type="button" class="accent-pill" data-accent-choice="blue" aria-pressed="false">
+                <span class="swatch-dot swatch-blue" aria-hidden="true"></span>
+                <span>Pixel kék</span>
+              </button>
+              <button type="button" class="accent-pill" data-accent-choice="sage" aria-pressed="false">
+                <span class="swatch-dot swatch-sage" aria-hidden="true"></span>
+                <span>Zsálya zöld</span>
+              </button>
+              <button type="button" class="accent-pill" data-accent-choice="terracotta" aria-pressed="false">
+                <span class="swatch-dot swatch-terracotta" aria-hidden="true"></span>
+                <span>Terrakotta</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="m3-card settings-card" aria-labelledby="dataHeading">
+          <div class="settings-card-head">
+            <p class="type-mono">Adatok</p>
+            <h3 id="dataHeading" class="type-title">Biztonsági mentés és visszaállítás</h3>
+            <p class="type-body-sm">Minden eredmény kizárólag ebben a böngészőben tárolódik. JSON fájllal átviheted másik eszközre.</p>
+          </div>
+
+          <div class="settings-actions">
+            <button type="button" id="exportProgressBtn" class="btn-secondary" data-export-progress>Exportálás (JSON)</button>
+            <button type="button" id="importProgressBtn" class="btn-secondary">Importálás (JSON)</button>
+            <button type="button" class="btn-danger" command="show-modal" commandfor="resetDialog">Haladás törlése</button>
+            <input type="file" id="importFileInput" accept="application/json,.json" hidden>
+          </div>
+        </section>
+
+        <section class="m3-card settings-card" aria-labelledby="aboutHeading">
+          <div class="settings-card-head">
+            <p class="type-mono">Névjegy</p>
+            <h3 id="aboutHeading" class="type-title">Szakma Sztár Gyakorló</h3>
+            <p class="type-body-sm">Készítette: Erdővölgyi Bendegúz. 730 kérdés (593 korábbi OSZTV vizsgafeladat 2016-2026-ból és 137 várható 2027+ kérdés), mindegyikhez magyar magyarázattal.</p>
+          </div>
+
+          <div class="about-links">
+            <button type="button" class="btn-tonal" command="show-modal" commandfor="methodDialog">Tanulási módszer (PubMed)</button>
+            <a class="text-link" href="https://szakmasztar.hu/szakmai-versenyek/feladatok" target="_blank" rel="noopener noreferrer">Szakma Sztár feladatok</a>
+            <a class="text-link" href="https://github.com/lksmxer/HTMLRUNNER2D" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <div id="liveAnnouncer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+  </main>
+
+  <footer id="siteFooter" class="site-footer has-action-bar">
+    <span>Készítette: Erdővölgyi Bendegúz</span>
+    <div class="site-footer-links">
+      <a href="https://szakmasztar.hu/szakmai-versenyek/feladatok" target="_blank" rel="noopener noreferrer">Szakma Sztár feladatok</a>
+      <a href="https://github.com/lksmxer/HTMLRUNNER2D" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </footer>
+
+  <!-- Sticky BottomActionBar (Practice view only, matches KineticLog) -->
+  <div id="practiceActionBar" class="bottom-action-bar kinetic-solid-bar shadow-up-bar">
+    <div class="bottom-action-inner">
+      <div class="bottom-bar-meta">
+        <p id="barDeckTitle" class="type-subtitle">Vegyes gyakorlás</p>
+        <p id="barDeckSub" class="type-body-sm bottom-bar-sub tabular-nums">730 kérdés</p>
+      </div>
+      <div class="bottom-bar-actions">
+        <button type="button" id="btnDontKnow" class="btn-ghost">Nem tudom</button>
+        <button type="button" id="btnSubmitLow" class="btn-secondary">Csak tippelek</button>
+        <button type="submit" form="quizForm" id="btnSubmitHigh" class="btn-primary btn-fab type-button">Ellenőrzés</button>
+        <button type="button" id="btnNextQuestion" class="btn-primary btn-fab type-button" hidden>Következő kérdés</button>
+      </div>
+    </div>
   </div>
+
+  <!-- Solid Mobile M3 Bottom Navigation Bar -->
+  <nav class="mobile-bottom-nav kinetic-solid-bar" aria-label="Mobil navigáció">
+    <div class="mobile-bottom-grid">
+      <button type="button" class="mnav-btn" data-nav-view="practice" aria-current="page">
+        <span class="mnav-pill">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          </svg>
+        </span>
+        <span class="mnav-label">Gyakorlás</span>
+      </button>
+
+      <button type="button" class="mnav-btn" data-nav-view="topics">
+        <span class="mnav-pill">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5"/>
+          </svg>
+        </span>
+        <span class="mnav-label">Témakörök</span>
+      </button>
+
+      <button type="button" class="mnav-btn" data-nav-view="progress">
+        <span class="mnav-pill">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 17l6-6 4 4 8-8"/>
+            <path d="M17 7h4v4"/>
+          </svg>
+          <span id="navDueDot" class="mnav-dot" hidden aria-hidden="true"></span>
+        </span>
+        <span class="mnav-label">Haladás</span>
+      </button>
+
+      <button type="button" class="mnav-btn" data-nav-view="settings">
+        <span class="mnav-pill">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </span>
+        <span class="mnav-label">Beállítások</span>
+      </button>
+    </div>
+  </nav>
+
+  <div id="statusNotice" class="status-toast" role="status" aria-live="polite" hidden></div>
 
   <dialog id="methodDialog" closedby="any" aria-labelledby="methodDialogTitle">
     <div class="dialog-head">
-      <h2 id="methodDialogTitle" class="dialog-title">Tudományos tanulási módszer (PubMed)</h2>
+      <h2 id="methodDialogTitle" class="type-title dialog-title">Tudományos tanulási módszer (PubMed)</h2>
     </div>
     <div class="dialog-body">
       <p>Az alkalmazás működése PubMed-en dokumentált kutatásokra épül, hogy a legkevesebb idő alatt rögzüljön a vizsgaanyag:</p>
@@ -226,37 +509,23 @@
     </div>
     <div class="dialog-foot">
       <form method="dialog">
-        <button type="submit" class="btn-pill btn-primary" autofocus>Bezárás</button>
-      </form>
-    </div>
-  </dialog>
-
-  <dialog id="creditsDialog" closedby="any" aria-labelledby="creditsDialogTitle">
-    <div class="dialog-head">
-      <h2 id="creditsDialogTitle" class="dialog-title">Készítők</h2>
-    </div>
-    <div class="dialog-body">
-      <p>Erdővölgyi Bendegúz</p>
-    </div>
-    <div class="dialog-foot">
-      <form method="dialog">
-        <button type="submit" class="btn-pill btn-primary" autofocus>Bezárás</button>
+        <button type="submit" class="btn-primary" autofocus>Bezárás</button>
       </form>
     </div>
   </dialog>
 
   <dialog id="resetDialog" closedby="any" aria-labelledby="resetDialogTitle">
     <div class="dialog-head">
-      <h2 id="resetDialogTitle" class="dialog-title">Törlöd a tanulási haladást?</h2>
+      <h2 id="resetDialogTitle" class="type-title dialog-title">Törlöd a tanulási haladást?</h2>
     </div>
     <div class="dialog-body">
-      <p>Minden elmentett ismétlési időzítés és hibastatisztika törlődik ebből a böngészőből. Ha később vissza szeretnéd tölteni, előbb használd az Export gombot.</p>
+      <p>Minden elmentett ismétlési időzítés és hibastatisztika törlődik ebből a böngészőből. Ha később vissza szeretnéd tölteni, előbb használd az Exportálás gombot.</p>
     </div>
     <div class="dialog-foot">
       <form method="dialog">
-        <button type="submit" class="btn-pill btn-outline" autofocus>Mégse</button>
+        <button type="submit" class="btn-secondary" autofocus>Mégse</button>
       </form>
-      <button type="button" id="confirmResetBtn" class="btn-pill btn-danger">Törlés véglegesítése</button>
+      <button type="button" id="confirmResetBtn" class="btn-danger">Törlés véglegesítése</button>
     </div>
   </dialog>
 </body>

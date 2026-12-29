@@ -177,7 +177,7 @@ test('gradeAnswer and computeStats return accurate results', () => {
   assert.equal(stats.unseenCount, 1);
 });
 
-test('repo satisfies cleanup, heading, dark-only, attribution, and PubMed license checks', () => {
+test('repo satisfies cleanup, heading, Material You themes, attribution, and PubMed license checks', () => {
   for (const removed of ['RUNNER.html', 'game.js', '359fdd4591021fa0e6aa9521810b42a2.gif', 'donne.gif']) {
     assert.equal(fs.existsSync(path.join(repoRoot, removed)), false, `runner artifact still exists: ${removed}`);
   }
@@ -201,6 +201,13 @@ test('repo satisfies cleanup, heading, dark-only, attribution, and PubMed licens
   assert.ok(indexContent.includes('Erdővölgyi Bendegúz'));
   const h1Matches = indexContent.match(/<h1\b/gi) || [];
   assert.equal(h1Matches.length, 1, `expected strictly 1 <h1> in index.html, got ${h1Matches.length}`);
-  assert.ok(!indexContent.includes('data-theme-toggle'), 'light/dark toggle should be removed');
-  assert.ok(indexContent.includes('content="dark"'), 'meta color-scheme must be dark');
+  assert.ok(indexContent.includes('data-theme-toggle'), 'theme toggle missing');
+  assert.ok(indexContent.includes('Plus+Jakarta+Sans'), 'Plus Jakarta Sans font missing');
+  assert.ok(indexContent.includes('Roboto+Flex'), 'Roboto Flex font missing');
+
+  const cssContent = fs.readFileSync(path.join(repoRoot, 'styles.css'), 'utf8');
+  for (const accent of ['purple', 'blue', 'sage', 'terracotta']) {
+    assert.ok(cssContent.includes(`[data-accent="${accent}"].dark`), `missing ${accent} dark palette`);
+    assert.ok(cssContent.includes(`[data-accent="${accent}"].light`), `missing ${accent} light palette`);
+  }
 });

@@ -1,82 +1,52 @@
-# Design System: Szakma Sztár Gyakorló
+# Szakma Sztár Gyakorló Design Direction (Material 3 Expressive)
 
-Adapted from the user-supplied Spotify-inspired dark design specification for the **Infokommunikációs hálózatépítő és -üzemeltető** exam-prep web app.
+Identity: Szakma Sztár Gyakorló is a local-first exam-prep web app for the **Infokommunikációs hálózatépítő és -üzemeltető** OSZTV exam, modeled directly on KineticLog's Google Material You (Material 3 Expressive) tonal surface system, warm geometric humanist typography, four switchable accent themes, and thumb-friendly bottom navigation.
 
-## Design Read & Dials
+Dial: ENERGY 2 / RHYTHM 2 / MOTION 1
 
-Reading this as: focused adaptive exam-prep web app for Hungarian networking and electronics students, in a dark charcoal audio-console language, dial `ENERGY 2 / RHYTHM 2 / MOTION 1`.
+## Typography (R-06)
 
-- **ENERGY 2 (Balanced):** calm charcoal surfaces keep long study sessions comfortable; one vivid green accent (`#1ed760`) anchors the brand mark, active states, and the primary action.
-- **RHYTHM 2 (Consistent with breaks):** structured sidebar navigation pairs with a single spacious quiz card, a compact single-row stat strip, and quiet footer links.
-- **MOTION 1 (Hover and focus states only):** subtle hover/active transitions and mobile drawer slide; disabled under `prefers-reduced-motion: reduce`.
+- `Plus Jakarta Sans` (`500`, `600`, `700`) for page headings, question prompts, card titles, and KPI numbers.
+- `Roboto Flex` (`400`, `500`, `600`, `700`) for prose, navigation, labels, answer options, and metadata.
+- Offline fallback stack: `system-ui, -apple-system, sans-serif`.
+- Zero monospace fonts and zero all-caps wide-tracked eyebrow labels anywhere in the UI. Numeric counters, progress ratios, and review schedules use proportional `tabular-nums` so numbers never jitter.
 
-## Antislop R-37 Owner Overrides
+## Palette System (R-01, R-21, R-25, R-29)
 
-Confirmed during design alignment:
+Authentic Material 3 tonal surface ladders in both Dark (default) and Light modes, plus four selectable Material You accents in `Beállítások`: **Purple** (default), **Pixel Blue**, **Sage Green**, and **Warm Terracotta**.
 
-1. **Dark-only theme (R-21):** light-mode toggle removed; near-black surfaces follow the supplied direction strictly.
-2. **Full-pill buttons and pill search (R-11 override):** buttons and source filters use `9999px` pill radius and search uses `500px`; cards, answer options, and dialogs stay `8px` and metadata tags stay `4px` to preserve clear shape hierarchy.
-3. **Readable Hungarian button casing (R-06 applied):** uppercase with wide letter-spacing (1.4px to 2px) from the original reference is dropped so Hungarian button labels scan naturally at a glance.
-4. **Brand mark (R-23):** circular `#1ed760` monogram badge with `#000000` `"SZ"` initials (matching the inline SVG favicon); decorative left stripe removed.
+| Theme (mode) | Canvas | Track | Primary / On-Primary | Ink / Track | Subtle / Track | Key Border / Track |
+| --- | --- | --- | --- | --- | --- | --- |
+| Purple (dark) | `#141218` | `#211f26` | `#d0bcff` / `#381e72` | `#e6e0e9` | `#a8a1b2` | `#938f99` |
+| Purple (light) | `#fef7ff` | `#f3edf7` | `#6750a4` / `#ffffff` | `#1d1b20` | `#5e5966` | `#79747e` |
+| Pixel Blue (dark) | `#111318` | `#1d2024` | `#aac7ff` / `#0a305f` | `#e2e2e9` | `#a0a4b0` | `#8e9099` |
+| Pixel Blue (light) | `#f9f9ff` | `#ededf4` | `#415f91` / `#ffffff` | `#191c20` | `#585c66` | `#74777f` |
+| Sage Green (dark) | `#11140f` | `#1d211b` | `#a3d398` / `#0d3812` | `#e1e4da` | `#9ea698` | `#8c9388` |
+| Sage Green (light) | `#f7fbf1` | `#ecefe6` | `#3c6939` / `#ffffff` | `#191d17` | `#555e52` | `#72796e` |
+| Terracotta (dark) | `#1a110f` | `#271d1b` | `#ffb5a0` / `#561f0f` | `#f1dfda` | `#b69f99` | `#a08c87` |
+| Terracotta (light) | `#fff8f6` | `#fceae5` | `#8f4c38` / `#ffffff` | `#231917` | `#685550` | `#85736e` |
 
-## Color Tokens (WCAG AA Verified)
+Graded answer semantic containers (always paired with icons and Hungarian labels):
 
-All text pairings meet >= 4.5:1; UI borders and focus indicators meet >= 3.0:1.
+- Dark: Correct `#16291c` / `#9be69b` / `#7dd87d`; Wrong `#331c1e` / `#f8c8c5` / `#f2b8b5`; Missed/Due `#2e2414` / `#fad38c` / `#f5c16c`.
+- Light: Correct `#e3f4e7` / `#135229` / `#1b6d38`; Wrong `#fce8e6` / `#8c1d18` / `#b3261e`; Missed/Due `#fdf0d5` / `#6e4000` / `#8a5200`.
 
-| Token | Value | Role |
-|-------|-------|------|
-| `--bg` | `#121212` | Page background (Level 0) |
-| `--surface` | `#181818` | Sidebar, quiz card, dialogs (Level 1) |
-| `--surface-alt` | `#1f1f1f` | Inputs, option rows, secondary pills |
-| `--surface-elev` | `#252525` | Selected option, active navigation row |
-| `--surface-hover` | `#2a2a2a` | Hover background for interactive rows |
-| `--border-subtle` | `#363636` | Dividers and quiet container edges |
-| `--border-control` | `#7c7c7c` | Outlined controls and input focus rings (>= 3.67:1 on surfaces) |
-| `--text` | `#ffffff` | Primary text and headings |
-| `--text-secondary` | `#cbcbcb` | Explanations and supporting prose |
-| `--text-muted` | `#b3b3b3` | Labels, counts, inactive links, hints |
-| `--accent` | `#1ed760` | Primary CTA, active progress fill, focus outline, correct border |
-| `--accent-hover` | `#3be477` | Hover fill for primary green pill |
-| `--on-accent` | `#000000` | Text and monogram on `#1ed760` (10.94:1) |
-| `--ok-bg` | `#11291a` | Graded correct surface tint |
-| `--ok-text` | `#9bf0b5` | Graded correct text |
-| `--danger` | `#f3727f` | Error border, destructive action border/text |
-| `--danger-bg` | `#2e1619` | Graded wrong surface tint |
-| `--danger-text` | `#ffb3ba` | Graded wrong text |
-| `--warn` | `#ffa42b` | Missed correct answer / due count indicator |
-| `--warn-bg` | `#2c200e` | Missed correct option tint |
-| `--warn-text` | `#ffd08a` | Missed correct option text |
-| `--info` | `#539df5` | Multi-select notice tag and informational links |
+## Elevation, Surfaces, and Radius Ladder (R-10, R-11, R-12, R-13)
 
-## Elevation & Depth
+- Borderless Material 3 tonal hierarchy (`--canvas` -> `--surface-low` -> `--surface-track` -> `--surface-toggle` -> `--surface-highest`) separates content instead of heavy outlines or nested bordered boxes.
+- Cards: `24px` (`.m3-card`). Dialogs and elevated panels: `28px` (`.m3-card-elevated`).
+- KPI cards and theme preview cards: `20px`. Answer option rows and M3 Extended FABs: `16px` (`.m3-fab`).
+- Source, topic, and status metadata tags: `10px`. Buttons, segmented tabs, nav pills, and search field: `9999px` stadium pills.
+- Frosted backdrop blur (`.kinetic-frosted-bar`) is capped at **1 element** per view: the sticky top `<header>`. The sticky `BottomActionBar` and mobile M3 Navigation Bar (`76px` tall, `64x32` active pill) use solid `--surface-low`.
+- Shadows appear only on floating chrome (`.shadow-up-bar`, `.m3-fab`, dialogs). Zero decorative glows, radial orbs, or background grids.
 
-Shadows act as elevation markers on dark backgrounds rather than decoration on every element:
+## App Shell & Navigation
 
-- **Base (Level 0):** `#121212` flat.
-- **Card (Level 1):** `#181818` with `0 8px 8px rgba(0, 0, 0, 0.3)` (`--shadow-card`) on the primary quiz card.
-- **Dialog / Drawer (Level 3):** `#181818` with `0 8px 24px rgba(0, 0, 0, 0.5)` (`--shadow-dialog`).
-- **Inset Control Border:** `0 1px 0 rgb(18, 18, 18), inset 0 0 0 1px rgb(124, 124, 124)` (`--shadow-input-inset`) on the pill search input.
+- **4 destinations:** `Gyakorlás` (active quiz + sticky `BottomActionBar`), `Témakörök` (live search, source pills, 9 topic cards), `Haladás` (4 `MetricCard`s + 9-topic mastery breakdown), and `Beállítások` (Dark/Light/System cards, 4 Material You accent pills, JSON Export/Import/Reset, About/PubMed).
+- Desktop (`>= 768px`): `64px` frosted top header with centered pill navigation tabs, `Módszer` tonal pill, and circular sun/moon toggle.
+- Mobile (`< 768px`): compact frosted header + solid `76px` 4-column M3 Bottom Navigation Bar with `BottomActionBar` docked cleanly above it.
 
-## Typography
+## Brand Mark, Icons, and Copy (R-02, R-04, R-15, R-16, R-23)
 
-No external fonts or CDNs are loaded (static GitHub Pages compatibility):
-
-- **UI & Body:** `"Helvetica Neue", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif`.
-- **Mono (numeric telemetry, keycaps, formulas only):** `ui-monospace, "Cascadia Code", Consolas, monospace` with `font-variant-numeric: tabular-nums`.
-- **Hierarchy:** `1.05rem` bold sidebar app title (`<h1>`), `clamp(1.2rem, 2.5vw, 1.55rem)` bold question prompt (`<h2>`), `1rem` body/options, `0.875rem` buttons and navigation, `0.78rem` metadata labels. Normal sentence casing throughout.
-
-## Radii & Layout
-
-- **Radii:** `4px` metadata tags, `8px` quiz card / answer cards / explanation panels / dialogs, `500px` search input, `9999px` pill buttons & source chips, `50%` circular monogram & icon close button.
-- **Breakpoints:**
-  - **Mobile (`< 640px`):** compact top bar with labeled `Menü` button opening a slide-over drawer (`min(304px, 86vw)`), 2x2 summary strip, stacked full-width 48px pill quiz actions, keyboard hint hidden on touch.
-  - **Tablet (`640px - 895px`):** compact top bar + slide-over drawer, 1x4 summary strip, horizontal quiz action row, 720px max content width.
-  - **Desktop (`>= 896px`):** 296px fixed scrollable left sidebar + focused workspace (max 780px); `Fókusz mód` button collapses the sidebar into full-width study mode.
-
-## Interaction & State Rules
-
-- Enabled controls use `cursor: pointer`; disabled controls use `cursor: not-allowed`.
-- Focus indicator: `3px solid #1ed760` with `2px` offset on `:focus-visible`.
-- Every status (selected, correct, wrong, missed, empty, error) pairs color with shape, icon, or explicit Hungarian text.
-- Pre-grading selection uses a crisp white border (`#ffffff`) and `#252525` fill so it never looks like a green graded answer.
-- Zero external assets, zero emojis, zero em dashes.
+- `BrandMark` renders a geometric `SZ` squircle bound to CSS theme tokens (`--primary-container`, `--primary`, `--on-primary-container`) alongside a dynamically regenerated SVG favicon matching the active theme and accent.
+- Clean stroke icons always pair with visible text or `aria-label` names; zero decorative emojis, zero em dashes, zero fabricated stats, and sole creator attribution (`Erdővölgyi Bendegúz`).
