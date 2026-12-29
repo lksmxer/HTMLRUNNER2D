@@ -2,7 +2,6 @@
 (function (root) {
   const STORAGE_KEY = 'szakmasztar_srs_v1';
   const TIP_DISMISSED_KEY = 'szakmasztar_tip_dismissed_v1';
-  const FOCUS_KEY = 'szakmasztar_focus_v1';
   const MIN_MS = 60 * 1000;
   const MAX_INTERVAL_MIN = 45 * 24 * 60;
 
@@ -199,14 +198,14 @@
 
   function getQuestionPriority(q, progress, now) {
     const rec = progress[q.id];
-    if (!rec || !rec.seen) return 1.5; // New item
+    if (!rec || !rec.seen) return 1.5;
     if (rec.dueAt <= now) {
-      if (!rec.lastCorrect && rec.lastConf === 'high') return 4.0; // Hypercorrection priority
-      if (!rec.lastCorrect) return 3.0; // Low-confidence error
-      if (rec.lastConf === 'low') return 2.5; // Uncertain correct recall
-      return 2.0; // Due spaced review
+      if (!rec.lastCorrect && rec.lastConf === 'high') return 4.0;
+      if (!rec.lastCorrect) return 3.0;
+      if (rec.lastConf === 'low') return 2.5;
+      return 2.0;
     }
-    return 0.0; // Not due yet
+    return 0.0;
   }
 
   function selectNextQuestion(pool, progress = {}, opts = {}, randomFn = Math.random) {
@@ -328,34 +327,29 @@
     const allQuestions = Array.isArray(root.SZAKMASZTAR_QUESTIONS) ? root.SZAKMASZTAR_QUESTIONS : [];
     const validIds = new Set(allQuestions.map((q) => q.id));
 
-    const appShell = document.getElementById('appShell');
-    const appSidebar = document.getElementById('appSidebar');
-    const sidebarBackdrop = document.getElementById('sidebarBackdrop');
-    const mobileTopbar = document.querySelector('.mobile-topbar');
-    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-    const mobileCloseBtn = document.getElementById('mobileCloseBtn');
-    const focusToggleBtn = document.getElementById('focusToggleBtn');
-    const mainContent = document.getElementById('main-content');
+    const VALID_VIEWS = new Set(['practice', 'topics', 'progress', 'settings']);
+    const viewSections = {
+      practice: document.getElementById('view-practice'),
+      topics: document.getElementById('view-topics'),
+      progress: document.getElementById('view-progress'),
+      settings: document.getElementById('view-settings'),
+    };
+    const navButtons = Array.from(document.querySelectorAll('[data-nav-view]'));
+    const practiceActionBar = document.getElementById('practiceActionBar');
+    const siteFooter = document.getElementById('siteFooter');
+    const desktopDueBadge = document.getElementById('desktopDueBadge');
+    const navDueDot = document.getElementById('navDueDot');
 
-    const searchInput = document.getElementById('searchInput');
-    const clearSearchBtn = document.getElementById('clearSearchBtn');
-    const modeButtons = Array.from(document.querySelectorAll('.mode-btn[data-mode]'));
+    const practiceDeckTag = document.getElementById('practiceDeckTag');
+    const practiceAccuracyTag = document.getElementById('practiceAccuracyTag');
+    const modeButtons = Array.from(document.querySelectorAll('.seg-btn[data-mode]'));
     const weakCountBadge = document.getElementById('weakCountBadge');
-    const sourcePills = Array.from(document.querySelectorAll('.source-pill[data-source]'));
-    const topicAllBtn = document.getElementById('topicAllBtn');
-    const topicNavList = document.getElementById('topicNavList');
-
-    const statMastered = document.getElementById('statMastered');
-    const statDue = document.getElementById('statDue');
-    const statSession = document.getElementById('statSession');
-    const statAccuracy = document.getElementById('statAccuracy');
+    const activeFilters = document.getElementById('activeFilters');
+    const activeFilterChips = document.getElementById('activeFilterChips');
+    const clearFiltersBtn = document.getElementById('clearFiltersBtn');
 
     const starterTip = document.getElementById('starterTip');
     const dismissTipBtn = document.getElementById('dismissTipBtn');
-    const deckStatus = document.getElementById('deckStatus');
-    const resetFiltersBtn = document.getElementById('resetFiltersBtn');
-    const statusNotice = document.getElementById('statusNotice');
-
     const emptyBanner = document.getElementById('emptyBanner');
     const emptyBannerText = document.getElementById('emptyBannerText');
     const emptyActionBtn = document.getElementById('emptyActionBtn');
@@ -373,19 +367,39 @@
     const quizExplanationDetailsText = document.getElementById('quizExplanationDetailsText');
     const quizFeedbackSchedule = document.getElementById('quizFeedbackSchedule');
 
+    const barDeckTitle = document.getElementById('barDeckTitle');
+    const barDeckSub = document.getElementById('barDeckSub');
     const btnSubmitHigh = document.getElementById('btnSubmitHigh');
     const btnSubmitLow = document.getElementById('btnSubmitLow');
     const btnDontKnow = document.getElementById('btnDontKnow');
     const btnNextQuestion = document.getElementById('btnNextQuestion');
 
-    const exportBtn = document.getElementById('exportProgressBtn');
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const sourcePills = Array.from(document.querySelectorAll('.chip-btn[data-source]'));
+    const searchResultsPanel = document.getElementById('searchResultsPanel');
+    const searchResultsCount = document.getElementById('searchResultsCount');
+    const startSearchDeckBtn = document.getElementById('startSearchDeckBtn');
+    const searchPreviewList = document.getElementById('searchPreviewList');
+    const topicsGrid = document.getElementById('topicsGrid');
+
+    const statMastered = document.getElementById('statMastered');
+    const statMasteredSub = document.getElementById('statMasteredSub');
+    const statDue = document.getElementById('statDue');
+    const statDueSub = document.getElementById('statDueSub');
+    const statSession = document.getElementById('statSession');
+    const statAccuracy = document.getElementById('statAccuracy');
+    const statAccuracySub = document.getElementById('statAccuracySub');
+    const practiceWeakBtn = document.getElementById('practiceWeakBtn');
+    const progressTopicList = document.getElementById('progressTopicList');
+
+    const exportButtons = Array.from(document.querySelectorAll('[data-export-progress]'));
     const importBtn = document.getElementById('importProgressBtn');
     const importFileInput = document.getElementById('importFileInput');
     const resetConfirmBtn = document.getElementById('confirmResetBtn');
     const resetDialog = document.getElementById('resetDialog');
+    const statusNotice = document.getElementById('statusNotice');
     const liveAnnouncer = document.getElementById('liveAnnouncer');
-
-    const mobileMql = window.matchMedia('(max-width: 895px)');
 
     let progress = loadProgress();
     let sessionAnswered = 0;
@@ -398,7 +412,7 @@
     let activeTopic = 'all';
     let activeSource = 'all';
     let searchQuery = '';
-    let drawerOpen = false;
+    let activeView = 'practice';
     let noticeTimer = null;
 
     function getFlag(key) {
@@ -447,23 +461,24 @@
     function showNotice(msg, kind = 'ok') {
       if (noticeTimer) clearTimeout(noticeTimer);
       statusNotice.textContent = msg;
-      statusNotice.className = `status-notice ${kind === 'error' ? 'is-error' : 'is-ok'}`;
+      statusNotice.className = `status-toast ${kind === 'error' ? 'is-error' : 'is-ok'}`;
       statusNotice.hidden = false;
       announce(msg);
       noticeTimer = setTimeout(() => {
         statusNotice.hidden = true;
-      }, 6000);
+      }, 4500);
     }
 
-    function makeIconSvg(kind) {
+    function makeIconSvg(kind, size = 16) {
       const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-      svg.setAttribute('width', '16');
-      svg.setAttribute('height', '16');
+      svg.setAttribute('width', String(size));
+      svg.setAttribute('height', String(size));
       svg.setAttribute('viewBox', '0 0 24 24');
       svg.setAttribute('fill', 'none');
       svg.setAttribute('stroke', 'currentColor');
       svg.setAttribute('stroke-width', '2.5');
       svg.setAttribute('stroke-linecap', 'round');
+      svg.setAttribute('stroke-linejoin', 'round');
       svg.setAttribute('aria-hidden', 'true');
       const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
       if (kind === 'check') {
@@ -484,64 +499,76 @@
       return span;
     }
 
-    // Drawer and desktop focus mode
-    function setFocusMode(enabled) {
-      appShell.classList.toggle('is-focus', enabled);
-      focusToggleBtn.setAttribute('aria-expanded', enabled ? 'false' : 'true');
-      focusToggleBtn.textContent = enabled ? 'Menü mutatása' : 'Fókusz mód';
-      setFlag(FOCUS_KEY, enabled);
+    function sourceLabel(src) {
+      if (src === 'exam') return 'Vizsgák';
+      if (src === 'recent') return '2025-2026 + Várható';
+      if (src === 'predicted') return 'Várható (2027+)';
+      return 'Összes';
     }
 
-    function openDrawer() {
-      if (!mobileMql.matches || drawerOpen) return;
-      drawerOpen = true;
-      appSidebar.classList.add('is-open');
-      appSidebar.setAttribute('role', 'dialog');
-      appSidebar.setAttribute('aria-modal', 'true');
-      sidebarBackdrop.hidden = false;
-      mobileMenuBtn.setAttribute('aria-expanded', 'true');
-      mainContent.inert = true;
-      mobileTopbar.inert = true;
-      mobileCloseBtn.focus();
+    function describeDeckTitle() {
+      if (activeTopic !== 'all') return activeTopic;
+      if (activeMode === 'weak') return 'Gyenge pontok';
+      if (activeMode === 'recent') return 'Friss (2025+)';
+      return 'Vegyes gyakorlás';
     }
 
-    function closeDrawer(restoreFocus = true) {
-      if (!drawerOpen) return;
-      drawerOpen = false;
-      appSidebar.classList.remove('is-open');
-      appSidebar.removeAttribute('role');
-      appSidebar.removeAttribute('aria-modal');
-      sidebarBackdrop.hidden = true;
-      mobileMenuBtn.setAttribute('aria-expanded', 'false');
-      mainContent.inert = false;
-      mobileTopbar.inert = false;
-      if (restoreFocus && mobileMql.matches) {
-        mobileMenuBtn.focus();
+    function syncActionBarVisibility() {
+      const show = activeView === 'practice' && activeQuestion !== null;
+      practiceActionBar.hidden = !show;
+      siteFooter.classList.toggle('has-action-bar', show);
+    }
+
+    function switchView(nextView) {
+      const target = VALID_VIEWS.has(nextView) ? nextView : 'practice';
+      activeView = target;
+      for (const [name, section] of Object.entries(viewSections)) {
+        if (section) section.hidden = name !== target;
       }
-    }
-
-    mobileMql.addEventListener('change', (e) => {
-      if (!e.matches && drawerOpen) {
-        closeDrawer(false);
-      }
-    });
-
-    function syncFilterControls() {
-      for (const btn of modeButtons) {
-        const isCurrent = btn.dataset.mode === activeMode && activeTopic === 'all';
-        if (isCurrent) {
-          btn.setAttribute('aria-current', 'true');
+      for (const btn of navButtons) {
+        if (btn.classList.contains('brand-btn')) continue;
+        if (btn.dataset.navView === target) {
+          btn.setAttribute('aria-current', 'page');
         } else {
           btn.removeAttribute('aria-current');
         }
       }
+      if (target === 'topics') {
+        renderTopicsView();
+      } else if (target === 'progress') {
+        renderTelemetry();
+      }
+      syncActionBarVisibility();
+      if (typeof window.history !== 'undefined' && window.history.replaceState) {
+        const hash = target === 'practice' ? '' : `#${target}`;
+        if (window.location.hash !== hash) {
+          window.history.replaceState(null, '', hash || window.location.pathname + window.location.search);
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+    function syncFilterControls() {
+      for (const btn of modeButtons) {
+        const isCurrent = btn.dataset.mode === activeMode && activeTopic === 'all';
+        btn.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
+      }
       for (const pill of sourcePills) {
         pill.setAttribute('aria-pressed', pill.dataset.source === activeSource ? 'true' : 'false');
       }
-      topicAllBtn.hidden = activeTopic === 'all';
       clearSearchBtn.hidden = searchQuery.length === 0;
-      const hasCustomFilters = activeMode !== 'interleaved' || activeTopic !== 'all' || activeSource !== 'all' || searchQuery.trim().length > 0;
-      resetFiltersBtn.hidden = !hasCustomFilters;
+
+      activeFilterChips.textContent = '';
+      if (activeTopic !== 'all') {
+        activeFilterChips.appendChild(makeTag(`Témakör: ${activeTopic}`, 'info'));
+      }
+      if (activeSource !== 'all') {
+        activeFilterChips.appendChild(makeTag(`Forrás: ${sourceLabel(activeSource)}`, 'info'));
+      }
+      if (searchQuery.trim()) {
+        activeFilterChips.appendChild(makeTag(`Keresés: "${searchQuery.trim()}"`, 'info'));
+      }
+      activeFilters.hidden = activeFilterChips.children.length === 0;
     }
 
     function resetAllFilters() {
@@ -551,62 +578,202 @@
       searchQuery = '';
       searchInput.value = '';
       syncFilterControls();
+      renderTopicsView();
       showNextQuestion();
+    }
+
+    function renderTopicsView() {
+      const stats = computeStats(allQuestions, progress, Date.now());
+      const pool = filterQuestions(allQuestions, {
+        mode: 'interleaved',
+        topic: 'all',
+        source: activeSource,
+        query: searchQuery,
+        progress,
+      });
+
+      const hasQueryOrSource = searchQuery.trim().length > 0 || activeSource !== 'all';
+      if (hasQueryOrSource) {
+        searchResultsPanel.hidden = false;
+        searchResultsCount.textContent = `${pool.length} találat`;
+        startSearchDeckBtn.disabled = pool.length === 0;
+        startSearchDeckBtn.textContent = pool.length > 0 ? `Találatok gyakorlása (${pool.length})` : 'Nincs találat';
+
+        searchPreviewList.textContent = '';
+        for (const q of pool.slice(0, 8)) {
+          const li = document.createElement('li');
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'search-preview-btn';
+
+          const promptEl = document.createElement('span');
+          promptEl.className = 'search-preview-prompt';
+          promptEl.textContent = q.prompt;
+
+          const metaEl = document.createElement('span');
+          metaEl.className = 'search-preview-meta';
+          const srcTxt = q.source === 'predicted'
+            ? 'Várható (2027+)'
+            : `OSZTV ${Array.isArray(q.years) ? q.years.slice().sort((a, b) => b - a).join(', ') : ''}`;
+          metaEl.textContent = `${q.topic} | ${srcTxt}`;
+
+          btn.appendChild(promptEl);
+          btn.appendChild(metaEl);
+          btn.addEventListener('click', () => {
+            activeMode = 'interleaved';
+            activeTopic = 'all';
+            syncFilterControls();
+            renderQuestion(q);
+            updateDeckLabels(pool.length);
+            switchView('practice');
+          });
+
+          li.appendChild(btn);
+          searchPreviewList.appendChild(li);
+        }
+      } else {
+        searchResultsPanel.hidden = true;
+      }
+
+      topicsGrid.textContent = '';
+      for (const item of stats.perTopic) {
+        const card = document.createElement('article');
+        card.className = 'm3-card topic-card';
+
+        const head = document.createElement('div');
+        head.className = 'topic-card-head';
+
+        const titleWrap = document.createElement('div');
+        const h3 = document.createElement('h3');
+        h3.className = 'type-title topic-card-title';
+        h3.textContent = item.topic;
+        const sub = document.createElement('p');
+        sub.className = 'topic-card-sub';
+        sub.textContent = `${item.mastered} / ${item.total} elsajátítva`;
+        titleWrap.appendChild(h3);
+        titleWrap.appendChild(sub);
+        head.appendChild(titleWrap);
+
+        if (item.due > 0) {
+          head.appendChild(makeTag(`${item.due} esedékes`, 'warn'));
+        }
+
+        const bar = document.createElement('progress');
+        bar.className = 'm3-progress';
+        bar.max = item.total;
+        bar.value = item.mastered;
+        bar.setAttribute('aria-label', `${item.topic}: ${item.mastered} / ${item.total}`);
+
+        const foot = document.createElement('div');
+        foot.className = 'topic-card-foot';
+        const pct = item.total > 0 ? Math.round((item.mastered / item.total) * 100) : 0;
+        const pctEl = document.createElement('span');
+        pctEl.className = 'type-mono';
+        pctEl.style.color = 'var(--ink-subtle)';
+        pctEl.textContent = `${pct}% kész`;
+
+        const practiceBtn = document.createElement('button');
+        practiceBtn.type = 'button';
+        practiceBtn.className = 'btn-tonal';
+        practiceBtn.textContent = 'Gyakorlás';
+        practiceBtn.addEventListener('click', () => {
+          activeTopic = item.topic;
+          activeMode = 'topic';
+          searchQuery = '';
+          searchInput.value = '';
+          syncFilterControls();
+          showNextQuestion();
+          switchView('practice');
+        });
+
+        foot.appendChild(pctEl);
+        foot.appendChild(practiceBtn);
+
+        card.appendChild(head);
+        card.appendChild(bar);
+        card.appendChild(foot);
+        topicsGrid.appendChild(card);
+      }
+    }
+
+    function updateDeckLabels(poolCount) {
+      const title = describeDeckTitle();
+      const acc = sessionAnswered > 0 ? Math.round((sessionCorrect / sessionAnswered) * 100) : 0;
+      practiceDeckTag.textContent = `${poolCount} kérdés`;
+      practiceAccuracyTag.textContent = sessionAnswered > 0
+        ? `Ma: ${sessionAnswered} válasz (${acc}%)`
+        : 'Ma: 0 válasz';
+      barDeckTitle.textContent = title;
+      barDeckSub.textContent = `${poolCount} kérdés | Ma: ${sessionAnswered} (${acc}%)`;
     }
 
     function renderTelemetry() {
       const stats = computeStats(allQuestions, progress, Date.now());
+      const pct = stats.total > 0 ? Math.round((stats.mastered / stats.total) * 100) : 0;
+      const acc = sessionAnswered > 0 ? Math.round((sessionCorrect / sessionAnswered) * 100) : 0;
 
       statMastered.textContent = `${stats.mastered} / ${stats.total}`;
+      statMasteredSub.textContent = `${pct}% kész`;
       statDue.textContent = String(stats.dueCount);
+      statDueSub.textContent = `${stats.weakCount} gyenge pont`;
       statSession.textContent = String(sessionAnswered);
-      statAccuracy.textContent = sessionAnswered > 0
-        ? `${Math.round((sessionCorrect / sessionAnswered) * 100)}%`
-        : '0%';
+      statAccuracy.textContent = `${acc}%`;
+      statAccuracySub.textContent = `${sessionCorrect} helyes ma`;
 
       weakCountBadge.textContent = String(stats.weakCount);
       weakCountBadge.classList.toggle('has-weak', stats.weakCount > 0);
 
-      topicNavList.textContent = '';
+      desktopDueBadge.textContent = String(stats.dueCount);
+      desktopDueBadge.hidden = stats.dueCount === 0;
+      navDueDot.hidden = stats.dueCount === 0;
+
+      practiceWeakBtn.disabled = stats.weakCount === 0;
+      practiceWeakBtn.textContent = stats.weakCount > 0
+        ? `Gyenge pontok gyakorlása (${stats.weakCount})`
+        : 'Nincs gyenge pont még';
+
+      progressTopicList.textContent = '';
       for (const item of stats.perTopic) {
         const li = document.createElement('li');
+        li.className = 'mastery-row';
+
+        const head = document.createElement('div');
+        head.className = 'mastery-row-head';
+
+        const nameWrap = document.createElement('div');
+        const name = document.createElement('p');
+        name.className = 'type-subtitle';
+        name.textContent = item.topic;
+        const meta = document.createElement('p');
+        meta.className = 'mastery-row-meta';
+        meta.textContent = `${item.mastered} / ${item.total} elsajátítva` + (item.due > 0 ? ` | ${item.due} esedékes` : '');
+        nameWrap.appendChild(name);
+        nameWrap.appendChild(meta);
+
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'topic-nav-btn';
-        btn.dataset.topic = item.topic;
-        if (activeTopic === item.topic) {
-          btn.setAttribute('aria-current', 'true');
-        }
-
-        const head = document.createElement('span');
-        head.className = 'topic-nav-head';
-        const name = document.createElement('span');
-        name.className = 'topic-nav-name';
-        name.textContent = item.topic;
-        const count = document.createElement('span');
-        count.className = 'topic-nav-count';
-        count.textContent = `${item.mastered}/${item.total}`;
-        head.appendChild(name);
-        head.appendChild(count);
-
-        const bar = document.createElement('progress');
-        bar.className = 'topic-progress-bar';
-        bar.max = item.total;
-        bar.value = item.mastered;
-        bar.setAttribute('aria-hidden', 'true');
-
-        btn.appendChild(head);
-        btn.appendChild(bar);
+        btn.className = 'btn-secondary';
+        btn.textContent = 'Gyakorlás';
         btn.addEventListener('click', () => {
           activeTopic = item.topic;
           activeMode = 'topic';
           syncFilterControls();
           showNextQuestion();
-          if (mobileMql.matches) closeDrawer(false);
+          switchView('practice');
         });
 
-        li.appendChild(btn);
-        topicNavList.appendChild(li);
+        head.appendChild(nameWrap);
+        head.appendChild(btn);
+
+        const bar = document.createElement('progress');
+        bar.className = 'm3-progress';
+        bar.max = item.total;
+        bar.value = item.mastered;
+        bar.setAttribute('aria-label', `${item.topic}: ${item.mastered} / ${item.total}`);
+
+        li.appendChild(head);
+        li.appendChild(bar);
+        progressTopicList.appendChild(li);
       }
     }
 
@@ -620,36 +787,23 @@
       });
     }
 
-    function describeDeckContext() {
-      const parts = [];
-      if (activeTopic !== 'all') parts.push(activeTopic);
-      else if (activeMode === 'weak') parts.push('Gyenge pontok');
-      else if (activeMode === 'recent') parts.push('Friss kérdések');
-      else parts.push('Vegyes gyakorlás');
-
-      if (activeSource === 'exam') parts.push('Vizsgák');
-      else if (activeSource === 'recent') parts.push('2025-2026');
-      else if (activeSource === 'predicted') parts.push('Várható');
-
-      if (searchQuery.trim()) parts.push(`"${searchQuery.trim()}"`);
-      return parts.join(', ');
-    }
-
     function showNextQuestion() {
       syncFilterControls();
       renderTelemetry();
 
       if (allQuestions.length === 0) {
+        activeQuestion = null;
         quizCard.hidden = true;
         emptyBanner.hidden = false;
         emptyBannerText.textContent = 'A kérdésbank (questions.js) nem töltődött be.';
         emptyActionBtn.hidden = true;
-        deckStatus.textContent = '0 elérhető kérdés';
+        updateDeckLabels(0);
+        syncActionBarVisibility();
         return;
       }
 
       const pool = getActivePool();
-      deckStatus.textContent = `${pool.length} kérdés (${describeDeckContext()})`;
+      updateDeckLabels(pool.length);
 
       if (pool.length === 0) {
         activeQuestion = null;
@@ -658,11 +812,12 @@
         if (searchQuery.trim()) {
           emptyBannerText.textContent = `Nincs találat erre a keresésre: "${searchQuery.trim()}".`;
         } else if (activeMode === 'weak') {
-          emptyBannerText.textContent = 'Még nincs elrontott vagy tippelt kérdésed. Kezdd a Vegyes gyakorlással!';
+          emptyBannerText.textContent = 'Még nincs elrontott vagy tippelt kérdésed. Kezdd a Vegyes móddal!';
         } else {
           emptyBannerText.textContent = 'Ezzel a szűrőkombinációval nincs kérdés.';
         }
         emptyActionBtn.hidden = false;
+        syncActionBarVisibility();
         return;
       }
 
@@ -676,6 +831,7 @@
         interleave: activeMode !== 'topic',
       });
       renderQuestion(q);
+      syncActionBarVisibility();
     }
 
     function renderQuestion(q) {
@@ -683,6 +839,8 @@
       graded = false;
       lastQuestionId = q.id;
       lastTopic = q.topic;
+      quizCard.hidden = false;
+      emptyBanner.hidden = true;
 
       const rec = progress[q.id];
       quizMeta.textContent = '';
@@ -699,9 +857,9 @@
       if (!rec || !rec.seen) {
         quizMeta.appendChild(makeTag('Új kérdés'));
       } else if (!rec.lastCorrect) {
-        quizMeta.appendChild(makeTag('Korábbi hiba, kiemelt ismétlés'));
+        quizMeta.appendChild(makeTag('Korábbi hiba', 'warn'));
       } else if (rec.lastConf === 'low') {
-        quizMeta.appendChild(makeTag('Korábban tippelt'));
+        quizMeta.appendChild(makeTag('Korábban tippelt', 'warn'));
       } else {
         quizMeta.appendChild(makeTag(`Ismétlés #${rec.reps}`));
       }
@@ -724,6 +882,20 @@
         input.name = 'quizOption';
         input.value = String(idx);
         input.id = `opt-${idx}`;
+        input.className = 'visually-hidden';
+
+        const controlBox = document.createElement('span');
+        controlBox.className = q.multi ? 'm3-control-box' : 'm3-control-box is-radio';
+        controlBox.setAttribute('aria-hidden', 'true');
+        if (q.multi) {
+          const checkSvg = makeIconSvg('check', 14);
+          checkSvg.classList.add('m3-control-check');
+          controlBox.appendChild(checkSvg);
+        } else {
+          const dot = document.createElement('span');
+          dot.className = 'm3-control-dot';
+          controlBox.appendChild(dot);
+        }
 
         const content = document.createElement('span');
         content.className = 'option-content';
@@ -737,6 +909,7 @@
         content.appendChild(textRow);
 
         label.appendChild(input);
+        label.appendChild(controlBox);
         label.appendChild(content);
         quizOptions.appendChild(label);
       });
@@ -756,13 +929,6 @@
       btnSubmitLow.hidden = false;
       btnDontKnow.hidden = false;
       btnNextQuestion.hidden = true;
-
-      const firstInput = quizOptions.querySelector('input');
-      const activeEl = document.activeElement;
-      const keepFocusWhereItIs = !activeEl || activeEl === document.body || activeEl === searchInput || drawerOpen;
-      if (firstInput && !keepFocusWhereItIs) {
-        firstInput.focus();
-      }
     }
 
     function submitAnswer(confidence, skipSelection = false) {
@@ -794,6 +960,7 @@
       sessionAnswered += 1;
       if (res.isCorrect) sessionCorrect += 1;
       renderTelemetry();
+      updateDeckLabels(getActivePool().length);
 
       const cards = quizOptions.querySelectorAll('.option-card');
       cards.forEach((card) => {
@@ -821,7 +988,7 @@
         if (badgeText) {
           const status = document.createElement('span');
           status.className = 'option-status';
-          status.appendChild(makeIconSvg(badgeKind));
+          status.appendChild(makeIconSvg(badgeKind, 14));
           status.appendChild(document.createTextNode(badgeText));
           content.appendChild(status);
         }
@@ -872,79 +1039,15 @@
       btnSubmitLow.hidden = true;
       btnDontKnow.hidden = true;
       btnNextQuestion.hidden = false;
-      btnNextQuestion.focus();
+      btnNextQuestion.focus({ preventScroll: true });
+
+      if (!res.isCorrect || skipSelection) {
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        quizFeedback.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
+      }
     }
 
-    // Event bindings
-    mobileMenuBtn.addEventListener('click', openDrawer);
-    mobileCloseBtn.addEventListener('click', () => closeDrawer(true));
-    sidebarBackdrop.addEventListener('click', () => closeDrawer(true));
-
-    focusToggleBtn.addEventListener('click', () => {
-      setFocusMode(!appShell.classList.contains('is-focus'));
-    });
-
-    if (getFlag(TIP_DISMISSED_KEY)) {
-      starterTip.hidden = true;
-    }
-    dismissTipBtn.addEventListener('click', () => {
-      starterTip.hidden = true;
-      setFlag(TIP_DISMISSED_KEY, true);
-    });
-
-    if (getFlag(FOCUS_KEY)) {
-      setFocusMode(true);
-    }
-
-    for (const btn of modeButtons) {
-      btn.addEventListener('click', () => {
-        activeMode = btn.dataset.mode;
-        activeTopic = 'all';
-        syncFilterControls();
-        showNextQuestion();
-        if (mobileMql.matches) closeDrawer(false);
-      });
-    }
-
-    for (const pill of sourcePills) {
-      pill.addEventListener('click', () => {
-        activeSource = pill.dataset.source;
-        syncFilterControls();
-        showNextQuestion();
-      });
-    }
-
-    topicAllBtn.addEventListener('click', () => {
-      activeTopic = 'all';
-      if (activeMode === 'topic') activeMode = 'interleaved';
-      syncFilterControls();
-      showNextQuestion();
-    });
-
-    searchInput.addEventListener('input', () => {
-      searchQuery = searchInput.value;
-      showNextQuestion();
-    });
-
-    clearSearchBtn.addEventListener('click', () => {
-      searchQuery = '';
-      searchInput.value = '';
-      showNextQuestion();
-      searchInput.focus();
-    });
-
-    resetFiltersBtn.addEventListener('click', resetAllFilters);
-    emptyActionBtn.addEventListener('click', resetAllFilters);
-
-    quizForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      submitAnswer('high', false);
-    });
-    btnSubmitLow.addEventListener('click', () => submitAnswer('low', false));
-    btnDontKnow.addEventListener('click', () => submitAnswer('low', true));
-    btnNextQuestion.addEventListener('click', showNextQuestion);
-
-    exportBtn.addEventListener('click', () => {
+    function exportProgressJson() {
       const payload = JSON.stringify({
         exportedAt: new Date().toISOString(),
         progress,
@@ -959,7 +1062,85 @@
       a.remove();
       URL.revokeObjectURL(url);
       showNotice('Haladás exportálva a szakmasztar-haladas.json fájlba.', 'ok');
+    }
+
+    // Event bindings
+    for (const btn of navButtons) {
+      btn.addEventListener('click', () => {
+        switchView(btn.dataset.navView);
+      });
+    }
+
+    if (getFlag(TIP_DISMISSED_KEY)) {
+      starterTip.hidden = true;
+    }
+    dismissTipBtn.addEventListener('click', () => {
+      starterTip.hidden = true;
+      setFlag(TIP_DISMISSED_KEY, true);
     });
+
+    for (const btn of modeButtons) {
+      btn.addEventListener('click', () => {
+        activeMode = btn.dataset.mode;
+        activeTopic = 'all';
+        syncFilterControls();
+        showNextQuestion();
+      });
+    }
+
+    for (const pill of sourcePills) {
+      pill.addEventListener('click', () => {
+        activeSource = pill.dataset.source;
+        syncFilterControls();
+        renderTopicsView();
+        showNextQuestion();
+      });
+    }
+
+    searchInput.addEventListener('input', () => {
+      searchQuery = searchInput.value;
+      syncFilterControls();
+      renderTopicsView();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchQuery = '';
+      searchInput.value = '';
+      syncFilterControls();
+      renderTopicsView();
+      searchInput.focus();
+    });
+
+    startSearchDeckBtn.addEventListener('click', () => {
+      activeTopic = 'all';
+      activeMode = 'interleaved';
+      syncFilterControls();
+      showNextQuestion();
+      switchView('practice');
+    });
+
+    practiceWeakBtn.addEventListener('click', () => {
+      activeMode = 'weak';
+      activeTopic = 'all';
+      syncFilterControls();
+      showNextQuestion();
+      switchView('practice');
+    });
+
+    clearFiltersBtn.addEventListener('click', resetAllFilters);
+    emptyActionBtn.addEventListener('click', resetAllFilters);
+
+    quizForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      submitAnswer('high', false);
+    });
+    btnSubmitLow.addEventListener('click', () => submitAnswer('low', false));
+    btnDontKnow.addEventListener('click', () => submitAnswer('low', true));
+    btnNextQuestion.addEventListener('click', showNextQuestion);
+
+    for (const btn of exportButtons) {
+      btn.addEventListener('click', exportProgressJson);
+    }
 
     importBtn.addEventListener('click', () => {
       importFileInput.value = '';
@@ -979,6 +1160,7 @@
         progress = res.progress;
         saveProgress();
         showNextQuestion();
+        if (activeView === 'topics') renderTopicsView();
         const extra = res.skippedCount > 0 ? ` (${res.skippedCount} ismeretlen bejegyzés kihagyva)` : '';
         showNotice(`Betöltve: ${res.importedCount} kérdés haladása${extra}.`, 'ok');
       } catch {
@@ -997,12 +1179,7 @@
     });
 
     window.addEventListener('keydown', (e) => {
-      if (drawerOpen && e.key === 'Escape') {
-        e.preventDefault();
-        closeDrawer(true);
-        return;
-      }
-      if (drawerOpen || document.querySelector('dialog[open]')) return;
+      if (activeView !== 'practice' || document.querySelector('dialog[open]')) return;
 
       const target = e.target;
       const tag = target && target.tagName ? target.tagName.toUpperCase() : '';
@@ -1033,6 +1210,13 @@
       }
     });
 
+    const initialHash = window.location.hash.replace(/^#/, '');
     showNextQuestion();
+    renderTopicsView();
+    if (VALID_VIEWS.has(initialHash)) {
+      switchView(initialHash);
+    } else {
+      syncActionBarVisibility();
+    }
   });
 })(typeof window !== 'undefined' ? window : globalThis);

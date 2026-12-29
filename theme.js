@@ -1,6 +1,170 @@
-// Dialog light-dismiss and declarative invoker command fallbacks for older browsers.
-(function () {
+// Material You theme manager (dark/light/system + 4 accent palettes), dynamic SVG favicon, and dialog fallbacks.
+(function (root) {
+  const THEME_KEY = 'szakmasztar_theme_v1';
+  const ACCENT_KEY = 'szakmasztar_accent_v1';
+
+  const PALETTES = {
+    purple: {
+      dark: { canvas: '#141218', ink: '#e6e0e9', pc: '#4f378b', pri: '#d0bcff', onPc: '#eaddff' },
+      light: { canvas: '#fef7ff', ink: '#1d1b20', pc: '#eaddff', pri: '#6750a4', onPc: '#21005d' },
+    },
+    blue: {
+      dark: { canvas: '#111318', ink: '#e2e2e9', pc: '#284777', pri: '#aac7ff', onPc: '#d6e3ff' },
+      light: { canvas: '#f9f9ff', ink: '#191c20', pc: '#d6e3ff', pri: '#415f91', onPc: '#001b3e' },
+    },
+    sage: {
+      dark: { canvas: '#11140f', ink: '#e1e4da', pc: '#255025', pri: '#a3d398', onPc: '#bef0b2' },
+      light: { canvas: '#f7fbf1', ink: '#191d17', pc: '#bef0b2', pri: '#3c6939', onPc: '#002204' },
+    },
+    terracotta: {
+      dark: { canvas: '#1a110f', ink: '#f1dfda', pc: '#723523', pri: '#ffb5a0', onPc: '#ffdbd1' },
+      light: { canvas: '#fff8f6', ink: '#231917', pc: '#ffdbd1', pri: '#8f4c38', onPc: '#3a0b01' },
+    },
+  };
+
+  const VALID_PREFS = new Set(['dark', 'light', 'system']);
+  const VALID_ACCENTS = new Set(Object.keys(PALETTES));
+  const mql = typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+    ? window.matchMedia('(prefers-color-scheme: dark)')
+    : null;
+
+  function readStorage(key) {
+    try {
+      return localStorage.getItem(key);
+    } catch {
+      return null;
+    }
+  }
+
+  function writeStorage(key, value) {
+    try {
+      localStorage.setItem(key, value);
+    } catch {
+      // Storage unavailable; apply in memory for this session.
+    }
+  }
+
+  function getThemePreference() {
+    const saved = readStorage(THEME_KEY);
+    return VALID_PREFS.has(saved) ? saved : 'dark';
+  }
+
+  function getAccent() {
+    const saved = readStorage(ACCENT_KEY);
+    return VALID_ACCENTS.has(saved) ? saved : 'purple';
+  }
+
+  function resolveMode(pref) {
+    if (pref === 'light' || pref === 'dark') return pref;
+    return mql && !mql.matches ? 'light' : 'dark';
+  }
+
+  function buildFaviconDataUri(p) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="18" fill="${p.pc}"/><rect x="8" y="8" width="48" height="48" rx="13" fill="none" stroke="${p.pri}" stroke-opacity="0.35" stroke-width="2"/><text x="32" y="42" text-anchor="middle" font-family="Plus Jakarta Sans,system-ui,sans-serif" font-size="28" font-weight="700" letter-spacing="-1" fill="${p.onPc}">SZ</text></svg>`;
+    return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+  }
+
+  function syncControls(pref, mode, accent) {
+    if (typeof document === 'undefined') return;
+    for (const btn of document.querySelectorAll('[data-theme-toggle]')) {
+      const nextLabel = mode === 'dark' ? 'Váltás világos módra' : 'Váltás sötét módra';
+      btn.setAttribute('aria-label', nextLabel);
+      btn.setAttribute('title', nextLabel);
+    }
+    for (const card of document.querySelectorAll('[data-theme-pref]')) {
+      card.setAttribute('aria-pressed', card.getAttribute('data-theme-pref') === pref ? 'true' : 'false');
+    }
+    for (const pill of document.querySelectorAll('[data-accent-choice]')) {
+      pill.setAttribute('aria-pressed', pill.getAttribute('data-accent-choice') === accent ? 'true' : 'false');
+    }
+  }
+
+  function applyTheme(pref = getThemePreference(), accent = getAccent()) {
+    const safePref = VALID_PREFS.has(pref) ? pref : 'dark';
+    const safeAccent = VALID_ACCENTS.has(accent) ? accent : 'purple';
+    const mode = resolveMode(safePref);
+    const palette = PALETTES[safeAccent][mode];
+
+    if (typeof document !== 'undefined') {
+      const el = document.documentElement;
+      el.classList.remove('dark', 'light');
+      el.classList.add(mode);
+      el.dataset.accent = safeAccent;
+      el.style.backgroundColor = palette.canvas;
+      el.style.color = palette.ink;
+
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', palette.canvas);
+
+      const favicon = document.getElementById('app-favicon-svg');
+      if (favicon) favicon.setAttribute('href', buildFaviconDataUri(palette));
+    }
+
+    syncControls(safePref, mode, safeAccent);
+    return { preference: safePref, mode, accent: safeAccent };
+  }
+
+  function setThemePreference(pref) {
+    const safePref = VALID_PREFS.has(pref) ? pref : 'dark';
+    writeStorage(THEME_KEY, safePref);
+    return applyTheme(safePref, getAccent());
+  }
+
+  function setAccent(accent) {
+    const safeAccent = VALID_ACCENTS.has(accent) ? accent : 'purple';
+    writeStorage(ACCENT_KEY, safeAccent);
+    return applyTheme(getThemePreference(), safeAccent);
+  }
+
+  function toggleMode() {
+    const mode = resolveMode(getThemePreference());
+    return setThemePreference(mode === 'dark' ? 'light' : 'dark');
+  }
+
+  const ThemeManager = {
+    THEME_KEY,
+    ACCENT_KEY,
+    PALETTES,
+    getThemePreference,
+    getAccent,
+    resolveMode,
+    applyTheme,
+    setThemePreference,
+    setAccent,
+    toggleMode,
+  };
+
+  if (root) {
+    root.ThemeManager = ThemeManager;
+  }
+
+  if (typeof document === 'undefined') return;
+
   document.addEventListener('DOMContentLoaded', () => {
+    applyTheme(getThemePreference(), getAccent());
+
+    for (const btn of document.querySelectorAll('[data-theme-toggle]')) {
+      btn.addEventListener('click', () => {
+        toggleMode();
+      });
+    }
+    for (const card of document.querySelectorAll('[data-theme-pref]')) {
+      card.addEventListener('click', () => {
+        setThemePreference(card.getAttribute('data-theme-pref'));
+      });
+    }
+    for (const pill of document.querySelectorAll('[data-accent-choice]')) {
+      pill.addEventListener('click', () => {
+        setAccent(pill.getAttribute('data-accent-choice'));
+      });
+    }
+
+    if (mql && typeof mql.addEventListener === 'function') {
+      mql.addEventListener('change', () => {
+        if (getThemePreference() === 'system') applyTheme('system', getAccent());
+      });
+    }
+
     // Fallback light-dismiss for browsers without <dialog closedby="any"> (e.g. Safari)
     if (typeof HTMLDialogElement !== 'undefined' && !('closedBy' in HTMLDialogElement.prototype)) {
       const isOutside = (e, dialog) => {
@@ -34,4 +198,12 @@
       }
     }
   });
-})();
+
+  if (typeof window !== 'undefined') {
+    window.addEventListener('storage', (e) => {
+      if (e.key === THEME_KEY || e.key === ACCENT_KEY) {
+        applyTheme(getThemePreference(), getAccent());
+      }
+    });
+  }
+})(typeof window !== 'undefined' ? window : globalThis);
