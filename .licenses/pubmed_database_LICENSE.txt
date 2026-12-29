@@ -1,5 +1,6 @@
 PubMed Database Skill Attribution & Terms Notice
 Recorded: 2026-12-29T18:40:00Z
+Updated: 2026-12-29T23:19:10Z
 
 Please review the official NCBI PubMed disclaimer and terms of use:
 - https://pubmed.ncbi.nlm.nih.gov/disclaimer/
@@ -14,3 +15,19 @@ Retrieved PubMed PMIDs referenced for evidence-based learning mechanics:
 - https://pubmed.ncbi.nlm.nih.gov/28671026/
 - https://pubmed.ncbi.nlm.nih.gov/24910566/
 - https://pubmed.ncbi.nlm.nih.gov/34634998/
+
+Retrieved PubMed PMIDs referenced for study environment ergonomics (polarity, color, contours, typography, breaks):
+- https://pubmed.ncbi.nlm.nih.gov/23654206/
+- https://pubmed.ncbi.nlm.nih.gov/19562598/
+- https://pubmed.ncbi.nlm.nih.gov/33898909/
+- https://pubmed.ncbi.nlm.nih.gov/27567792/
+- https://pubmed.ncbi.nlm.nih.gov/20001133/
+- https://pubmed.ncbi.nlm.nih.gov/21564123/
+- https://pubmed.ncbi.nlm.nih.gov/22808136/
+- https://pubmed.ncbi.nlm.nih.gov/16913943/
+- https://pubmed.ncbi.nlm.nih.gov/17462678/
+- https://pubmed.ncbi.nlm.nih.gov/29866314/
+- https://pubmed.ncbi.nlm.nih.gov/33652273/
+- https://pubmed.ncbi.nlm.nih.gov/33813064/
+- https://pubmed.ncbi.nlm.nih.gov/35963776/
+- https://pubmed.ncbi.nlm.nih.gov/36473088/

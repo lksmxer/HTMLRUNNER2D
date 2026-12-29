@@ -10,11 +10,11 @@
     },
     blue: {
       dark: { canvas: '#111318', ink: '#e2e2e9', pc: '#284777', pri: '#aac7ff', onPc: '#d6e3ff' },
-      light: { canvas: '#f9f9ff', ink: '#191c20', pc: '#d6e3ff', pri: '#415f91', onPc: '#001b3e' },
+      light: { canvas: '#f6f7fa', ink: '#181d24', pc: '#d6e3ff', pri: '#375687', onPc: '#001b3e' },
     },
     sage: {
       dark: { canvas: '#11140f', ink: '#e1e4da', pc: '#255025', pri: '#a3d398', onPc: '#bef0b2' },
-      light: { canvas: '#f7fbf1', ink: '#191d17', pc: '#bef0b2', pri: '#3c6939', onPc: '#002204' },
+      light: { canvas: '#f6f7f2', ink: '#1a2018', pc: '#c8e8c0', pri: '#346334', onPc: '#09260b' },
     },
     terracotta: {
       dark: { canvas: '#1a110f', ink: '#f1dfda', pc: '#723523', pri: '#ffb5a0', onPc: '#ffdbd1' },
@@ -46,17 +46,17 @@
 
   function getThemePreference() {
     const saved = readStorage(THEME_KEY);
-    return VALID_PREFS.has(saved) ? saved : 'dark';
+    return VALID_PREFS.has(saved) ? saved : 'light';
   }
 
   function getAccent() {
     const saved = readStorage(ACCENT_KEY);
-    return VALID_ACCENTS.has(saved) ? saved : 'purple';
+    return VALID_ACCENTS.has(saved) ? saved : 'sage';
   }
 
   function resolveMode(pref) {
     if (pref === 'light' || pref === 'dark') return pref;
-    return mql && !mql.matches ? 'light' : 'dark';
+    return mql && mql.matches ? 'dark' : 'light';
   }
 
   function buildFaviconDataUri(p) {
@@ -77,11 +77,16 @@
     for (const pill of document.querySelectorAll('[data-accent-choice]')) {
       pill.setAttribute('aria-pressed', pill.getAttribute('data-accent-choice') === accent ? 'true' : 'false');
     }
+    const sysSub = document.getElementById('systemModeSub');
+    if (sysSub) {
+      const osState = mql && mql.matches ? 'sötét' : 'világos';
+      sysSub.textContent = `Eszközhöz igazodik (most ${osState})`;
+    }
   }
 
   function applyTheme(pref = getThemePreference(), accent = getAccent()) {
-    const safePref = VALID_PREFS.has(pref) ? pref : 'dark';
-    const safeAccent = VALID_ACCENTS.has(accent) ? accent : 'purple';
+    const safePref = VALID_PREFS.has(pref) ? pref : 'light';
+    const safeAccent = VALID_ACCENTS.has(accent) ? accent : 'sage';
     const mode = resolveMode(safePref);
     const palette = PALETTES[safeAccent][mode];
 
@@ -92,6 +97,9 @@
       el.dataset.accent = safeAccent;
       el.style.backgroundColor = palette.canvas;
       el.style.color = palette.ink;
+
+      const csMeta = document.querySelector('meta[name="color-scheme"]');
+      if (csMeta) csMeta.setAttribute('content', safePref === 'system' ? 'light dark' : mode);
 
       const meta = document.querySelector('meta[name="theme-color"]');
       if (meta) meta.setAttribute('content', palette.canvas);
@@ -105,13 +113,13 @@
   }
 
   function setThemePreference(pref) {
-    const safePref = VALID_PREFS.has(pref) ? pref : 'dark';
+    const safePref = VALID_PREFS.has(pref) ? pref : 'light';
     writeStorage(THEME_KEY, safePref);
     return applyTheme(safePref, getAccent());
   }
 
   function setAccent(accent) {
-    const safeAccent = VALID_ACCENTS.has(accent) ? accent : 'purple';
+    const safeAccent = VALID_ACCENTS.has(accent) ? accent : 'sage';
     writeStorage(ACCENT_KEY, safeAccent);
     return applyTheme(getThemePreference(), safeAccent);
   }

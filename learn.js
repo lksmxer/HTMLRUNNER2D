@@ -2,7 +2,10 @@
 (function (root) {
   const STORAGE_KEY = 'szakmasztar_srs_v1';
   const TIP_DISMISSED_KEY = 'szakmasztar_tip_dismissed_v1';
+  const FOCUS_MODE_KEY = 'szakmasztar_focus_v1';
+  const BREAK_CUE_KEY = 'szakmasztar_break_cue_v1';
   const MIN_MS = 60 * 1000;
+  const EYE_BREAK_MS = 20 * 60 * 1000;
   const MAX_INTERVAL_MIN = 45 * 24 * 60;
 
   function gradeAnswer(question, selectedIndices) {
@@ -302,8 +305,18 @@
     };
   }
 
+  function shouldSuggestEyeBreak(studyStartMs, nowMs = Date.now(), enabled = true) {
+    return Boolean(
+      enabled &&
+      Number.isFinite(studyStartMs) &&
+      Number.isFinite(nowMs) &&
+      (nowMs - studyStartMs) >= EYE_BREAK_MS
+    );
+  }
+
   const LearnCore = {
     STORAGE_KEY,
+    EYE_BREAK_MS,
     gradeAnswer,
     scheduleReview,
     filterQuestions,
@@ -312,6 +325,7 @@
     selectNextQuestion,
     formatIntervalHu,
     computeStats,
+    shouldSuggestEyeBreak,
   };
 
   if (typeof module !== 'undefined' && module.exports) {
@@ -341,7 +355,12 @@
     const navDueDot = document.getElementById('navDueDot');
 
     const practiceDeckTag = document.getElementById('practiceDeckTag');
-    const practiceAccuracyTag = document.getElementById('practiceAccuracyTag');
+    const focusToggleBtn = document.getElementById('focusToggleBtn');
+    const focusExitBar = document.getElementById('focusExitBar');
+    const focusExitBtn = document.getElementById('focusExitBtn');
+    const eyeBreakBanner = document.getElementById('eyeBreakBanner');
+    const dismissBreakBtn = document.getElementById('dismissBreakBtn');
+    const breakCueToggle = document.getElementById('breakCueToggle');
     const modeButtons = Array.from(document.querySelectorAll('.seg-btn[data-mode]'));
     const weakCountBadge = document.getElementById('weakCountBadge');
     const activeFilters = document.getElementById('activeFilters');
@@ -356,6 +375,7 @@
 
     const quizCard = document.getElementById('quizCard');
     const quizForm = document.getElementById('quizForm');
+    const quizMetaLine = document.getElementById('quizMetaLine');
     const quizMeta = document.getElementById('quizMeta');
     const quizPrompt = document.getElementById('quizPrompt');
     const quizOptions = document.getElementById('quizOptions');
@@ -414,6 +434,25 @@
     let searchQuery = '';
     let activeView = 'practice';
     let noticeTimer = null;
+    let focusMode = getFlag(FOCUS_MODE_KEY);
+    let breakCueEnabled = readBreakPref();
+    let studyStartMs = Date.now();
+
+    function readBreakPref() {
+      try {
+        return localStorage.getItem(BREAK_CUE_KEY) !== '0';
+      } catch {
+        return true;
+      }
+    }
+
+    function writeBreakPref(enabled) {
+      try {
+        localStorage.setItem(BREAK_CUE_KEY, enabled ? '1' : '0');
+      } catch {
+        // Storage unavailable; keep state in memory only.
+      }
+    }
 
     function getFlag(key) {
       try {
@@ -519,6 +558,23 @@
       siteFooter.classList.toggle('has-action-bar', show);
     }
 
+    function applyFocusMode(on) {
+      focusMode = Boolean(on);
+      setFlag(FOCUS_MODE_KEY, focusMode);
+      const active = focusMode && activeView === 'practice';
+      if (active) {
+        document.documentElement.dataset.focus = 'true';
+      } else {
+        delete document.documentElement.dataset.focus;
+      }
+      if (focusToggleBtn) {
+        focusToggleBtn.setAttribute('aria-pressed', focusMode ? 'true' : 'false');
+      }
+      if (focusExitBar) {
+        focusExitBar.hidden = !active;
+      }
+    }
+
     function switchView(nextView) {
       const target = VALID_VIEWS.has(nextView) ? nextView : 'practice';
       activeView = target;
@@ -539,6 +595,7 @@
         renderTelemetry();
       }
       syncActionBarVisibility();
+      applyFocusMode(focusMode);
       if (typeof window.history !== 'undefined' && window.history.replaceState) {
         const hash = target === 'practice' ? '' : `#${target}`;
         if (window.location.hash !== hash) {
@@ -698,13 +755,9 @@
 
     function updateDeckLabels(poolCount) {
       const title = describeDeckTitle();
-      const acc = sessionAnswered > 0 ? Math.round((sessionCorrect / sessionAnswered) * 100) : 0;
       practiceDeckTag.textContent = `${poolCount} kérdés`;
-      practiceAccuracyTag.textContent = sessionAnswered > 0
-        ? `Ma: ${sessionAnswered} válasz (${acc}%)`
-        : 'Ma: 0 válasz';
       barDeckTitle.textContent = title;
-      barDeckSub.textContent = `${poolCount} kérdés | Ma: ${sessionAnswered} (${acc}%)`;
+      barDeckSub.textContent = `${poolCount} kérdés`;
     }
 
     function renderTelemetry() {
@@ -802,6 +855,10 @@
         return;
       }
 
+      if (eyeBreakBanner) {
+        eyeBreakBanner.hidden = !shouldSuggestEyeBreak(studyStartMs, Date.now(), breakCueEnabled);
+      }
+
       const pool = getActivePool();
       updateDeckLabels(pool.length);
 
@@ -843,26 +900,30 @@
       emptyBanner.hidden = true;
 
       const rec = progress[q.id];
-      quizMeta.textContent = '';
-      if (q.source === 'predicted') {
-        quizMeta.appendChild(makeTag('Várható kérdés (2027+)', 'source'));
-      } else {
-        const yrs = Array.isArray(q.years) ? q.years.slice().sort((a, b) => b - a).join(', ') : '';
-        quizMeta.appendChild(makeTag(`OSZTV ${yrs}`, 'source'));
+      const yrs = Array.isArray(q.years) ? q.years.slice().sort((a, b) => b - a).join(', ') : '';
+      const sourceText = q.source === 'predicted' ? 'Várható kérdés (2027+)' : `OSZTV ${yrs}`;
+      const statusText = !rec || !rec.seen
+        ? 'Új kérdés'
+        : !rec.lastCorrect
+          ? 'Korábbi hiba'
+          : rec.lastConf === 'low'
+            ? 'Korábban tippelt'
+            : `Ismétlés #${rec.reps}`;
+
+      if (quizMetaLine) {
+        quizMetaLine.textContent = [sourceText, q.topic, statusText].join(' · ');
       }
-      quizMeta.appendChild(makeTag(q.topic));
+
+      quizMeta.textContent = '';
       if (q.multi) {
         quizMeta.appendChild(makeTag('Több válasz is helyes', 'info'));
       }
-      if (!rec || !rec.seen) {
-        quizMeta.appendChild(makeTag('Új kérdés'));
-      } else if (!rec.lastCorrect) {
+      if (rec && rec.seen && !rec.lastCorrect) {
         quizMeta.appendChild(makeTag('Korábbi hiba', 'warn'));
-      } else if (rec.lastConf === 'low') {
+      } else if (rec && rec.seen && rec.lastConf === 'low') {
         quizMeta.appendChild(makeTag('Korábban tippelt', 'warn'));
-      } else {
-        quizMeta.appendChild(makeTag(`Ismétlés #${rec.reps}`));
       }
+      quizMeta.hidden = quizMeta.children.length === 0;
 
       quizPrompt.textContent = q.prompt;
       quizOptions.textContent = '';
@@ -1079,6 +1140,34 @@
       setFlag(TIP_DISMISSED_KEY, true);
     });
 
+    if (focusToggleBtn) {
+      focusToggleBtn.addEventListener('click', () => {
+        applyFocusMode(!focusMode);
+        if (focusMode && focusExitBtn) focusExitBtn.focus({ preventScroll: true });
+      });
+    }
+    if (focusExitBtn) {
+      focusExitBtn.addEventListener('click', () => {
+        applyFocusMode(false);
+        if (focusToggleBtn) focusToggleBtn.focus({ preventScroll: true });
+      });
+    }
+    if (breakCueToggle) {
+      breakCueToggle.checked = breakCueEnabled;
+      breakCueToggle.addEventListener('change', () => {
+        breakCueEnabled = breakCueToggle.checked;
+        writeBreakPref(breakCueEnabled);
+        studyStartMs = Date.now();
+        if (!breakCueEnabled && eyeBreakBanner) eyeBreakBanner.hidden = true;
+      });
+    }
+    if (dismissBreakBtn) {
+      dismissBreakBtn.addEventListener('click', () => {
+        studyStartMs = Date.now();
+        if (eyeBreakBanner) eyeBreakBanner.hidden = true;
+      });
+    }
+
     for (const btn of modeButtons) {
       btn.addEventListener('click', () => {
         activeMode = btn.dataset.mode;
@@ -1187,6 +1276,20 @@
       const isTextField = tag === 'TEXTAREA' || tag === 'SELECT' || (tag === 'INPUT' && inputType !== 'radio' && inputType !== 'checkbox');
       if (isTextField || (target && target.isContentEditable)) return;
 
+      if (e.key === 'f' || e.key === 'F') {
+        e.preventDefault();
+        applyFocusMode(!focusMode);
+        if (focusMode && focusExitBtn) focusExitBtn.focus({ preventScroll: true });
+        else if (!focusMode && focusToggleBtn) focusToggleBtn.focus({ preventScroll: true });
+        return;
+      }
+      if (e.key === 'Escape' && focusMode) {
+        e.preventDefault();
+        applyFocusMode(false);
+        if (focusToggleBtn) focusToggleBtn.focus({ preventScroll: true });
+        return;
+      }
+
       if (!graded && e.key >= '1' && e.key <= '6') {
         const idx = parseInt(e.key, 10) - 1;
         const input = document.getElementById(`opt-${idx}`);
@@ -1217,6 +1320,7 @@
       switchView(initialHash);
     } else {
       syncActionBarVisibility();
+      applyFocusMode(focusMode);
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
