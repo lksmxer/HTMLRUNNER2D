@@ -1,0 +1,16 @@
+PubMed Database Skill Attribution & Terms Notice
+Recorded: 2026-12-29T18:40:00Z
+
+Please review the official NCBI PubMed disclaimer and terms of use:
+- https://pubmed.ncbi.nlm.nih.gov/disclaimer/
+- https://www.ncbi.nlm.nih.gov/home/about/policies/
+
+Always check the individual license of any papers retrieved through PubMed/PMC for reuse or redistribution restrictions.
+
+Retrieved PubMed PMIDs referenced for evidence-based learning mechanics:
+- https://pubmed.ncbi.nlm.nih.gov/25150680/
+- https://pubmed.ncbi.nlm.nih.gov/39250798/
+- https://pubmed.ncbi.nlm.nih.gov/31556629/
+- https://pubmed.ncbi.nlm.nih.gov/28671026/
+- https://pubmed.ncbi.nlm.nih.gov/24910566/
+- https://pubmed.ncbi.nlm.nih.gov/34634998/

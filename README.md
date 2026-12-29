@@ -1,20 +1,37 @@
-Ez egy egyszerű HTML játék, ahol egy dinoszaurusz karakter ugrál át akadályokon. A játékot a szóköz billentyű vagy egy gombkattintás vezérli. A játék akkor ér véget, amikor a dinoszaurusz összeütközik egy akadállyal. Minden játék után egy kérdést tesznek fel, és ha a válasz helyes, a pontszám egyel nő. Ha a válasz helytelen, a pontszám nullára csökken. A legmagasabb pontszámot a böngésző helyi tárolójában tárolják.
+# Szakma Sztár Gyakorló (Infokommunikációs hálózatépítő és -üzemeltető)
 
+Adaptív vizsgafelkészítő alkalmazás a Szakma Sztár (OSZTV) **Infokommunikációs hálózatépítő és -üzemeltető** szakma korábbi (2016-2026) és várható (2027+) írásbeli feladatsoraival.
 
-Bagyarázat a JavaScript kódhoz:
+## Tudományos alapok (PubMed)
 
-A dino, obstacle és scoreElement a dinoszaurusz, akadály és pontszám megjelenítő elemekre utalnak.
+A tanulási algoritmus PubMed-en dokumentált kognitív kutatásokra épül:
 
-Az onkeyup eseményfigyelő a testen aktiválja az jump funkciót, amikor a szóköz (key code 32) lenyomva van.
+- **Aktív felidézés (Testing effect):** A válasz előhívása hatékonyabb memórianyomot képez, mint a passzív újraolvasás ([PMID 25150680](https://pubmed.ncbi.nlm.nih.gov/25150680/), [PMID 24910566](https://pubmed.ncbi.nlm.nih.gov/24910566/), [PMID 34634998](https://pubmed.ncbi.nlm.nih.gov/34634998/)).
+- **Időzített ismétlés és hiperkorrekció:** A nagy elemszámú (n = 26 258) vizsgálat igazolta az időzített ismétlés előnyét, valamint a magabiztosan elrontott válaszok kiemelt újratesztelésének hatékonyságát azonnali visszajelzéssel ([PMID 39250798](https://pubmed.ncbi.nlm.nih.gov/39250798/), [PMID 28671026](https://pubmed.ncbi.nlm.nih.gov/28671026/)).
+- **Kevert gyakorlás (Interleaving):** Az összetéveszthető műszaki témakörök kevert gyakorlása javítja a megkülönböztető képességet és a problémamegoldást ([PMID 31556629](https://pubmed.ncbi.nlm.nih.gov/31556629/)).
 
-Az jump funkció hozzáad egy "jump" osztályt a dinoszauruszhoz, ami elindít egy CSS animációt, amelynek hatására a dinoszaurusz úgy tűnik, mintha ugrana. 600 millimásodperc után az "jump" osztályt eltávolítják.
+## Működés és billentyűparancsok
 
-A resetGame funkció visszaállítja a játékot úgy, hogy leállítja az akadály animációját, véletlenszerűen beállítja a magasságát, és beállít egy ütközésdetektáló intervallumot, amely minden 10 millimásodpercben ellenőrzi, hogy a dinoszaurusz és az akadály összeütköznek-e.
+- `1`-`6`: válaszlehetőség kijelölése.
+- `Enter`: válasz ellenőrzése **Biztos** magabiztossággal (értékelés után továbblépés).
+- `U`: válasz ellenőrzése **Bizonytalan** jelöléssel.
+- `0`: **Nem tudom** (azonnali megoldásmegjelenítés és rövid távú ismétlés ütemezése).
+- `N` vagy `Szóköz`: következő kérdés értékelés után.
 
-A gameOver funkció leállítja az akadály animációját, törli az ütközésdetektáló intervallumot, és véletlenszerűen feltesz egy kérdést egy előre meghatározott listáról. Ha a válasz helyes, a pontszám egyel nő és a játék visszaáll. Ha a válasz helytelen, a pontszám nullára csökken és a játék visszaáll.
+## Fájlok
 
-A játék a resetGame funkció hívásával indul.
+- `index.html`: Egyoldalas tanulási felület szűrőkkel, valós idejű haladási mutatókkal, témakör-bontással és akadálymentes párbeszédablakokkal.
+- `learn.js`: Időzített ismétlő (SM-2 + hiperkorrekciós sorrend), témakör-keverő motor és `localStorage` mentés.
+- `questions.js`: 653 ellenőrzött kérdés (593 korábbi OSZTV vizsgafeladat 2016-2026-ból a [szakmasztar.hu](https://szakmasztar.hu/szakmai-versenyek/feladatok) oldalról + 60 várható 2027+ kérdés).
+- `styles.css` és `theme.js`: WCAG AA kontrasztos világos/sötét téma és reszponzív elrendezés.
+- `tests/learn.test.mjs`: Egységtesztek és tartalom-ellenőrzések.
 
-Készítette:
-  Simák Balázs és
-  Erdővölgyi Bendegúz
+## Tesztelés
+
+```bash
+node --test tests/learn.test.mjs
+```
+
+## Készítette
+
+Erdővölgyi Bendegúz

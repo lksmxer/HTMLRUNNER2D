@@ -1,63 +1,215 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hu">
 <head>
-    <title>HTML RUNNER</title>
-    <style>
-body {
-    background-color: #6495ed;
-    background-image: url('https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/3e3bbc0d-a4a8-4b8e-b45f-8911ccbf8549/de2mzey-2b56b81c-16ba-4964-8a5d-155d6a886e76.gif?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiJcL2ZcLzNlM2JiYzBkLWE0YTgtNGI4ZS1iNDVmLTg5MTFjY2JmODU0OVwvZGUybXpleS0yYjU2YjgxYy0xNmJhLTQ5NjQtOGE1ZC0xNTVkNmE4ODZlNzYuZ2lmIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.1q3fBDf_TsDgvOhS0Hpgp8XixRl6cwU-3Pem1jnjOCA');
-    background-size: cover;
-    font-family: 'Arial', sans-serif;
-}
-
-.play, .options {
-    font-size: 60px;
-    color: white;
-    margin: 50px;
-    text-align: center;
-}
-
-button {
-    background-color: #ff4500;
-    border: 2px solid white;
-    color: white;
-    padding: 15px 32px;
-    text-align: center;
-    text-decoration: none;
-    display: inline-block;
-    font-size: 24px;
-    margin: 4px 2px;
-    cursor: pointer;
-    transition-duration: 0.4s;
-}
-
-button:hover {
-    background-color: white;
-    color: #ff4500;
-}
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem('color-scheme');
+      if (saved === 'light' || saved === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch {}
+  </script>
+  <title>Szakma Sztár Gyakorló | Infokommunikációs hálózatépítő és -üzemeltető</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d4ed8'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-size='15' font-weight='700' fill='%23ffffff'%3ESZ%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="theme.js" defer></script>
+  <script src="questions.js" defer></script>
+  <script src="learn.js" defer></script>
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Ugrás a kérdéshez</a>
 
-<div class="play"><a><button class="play" type="button" onclick="location.href='RUNNER.html'"><b>Játssz</b></button></a></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-brand">
+        <h1 class="page-title">Szakma Sztár Gyakorló</h1>
+        <p class="page-subtitle">Infokommunikációs hálózatépítő és -üzemeltető (2016-2026 + 2027+)</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-subtle" command="show-modal" commandfor="methodDialog">Tanulási módszer</button>
+        <button type="button" class="btn btn-subtle" command="show-modal" commandfor="creditsDialog">Készítők</button>
+        <button type="button" class="btn btn-subtle theme-toggle" data-theme-toggle>
+          <svg class="btn-icon theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="btn-icon theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <span class="theme-label-dark">Sötét mód</span>
+          <span class="theme-label-light">Világos mód</span>
+        </button>
+      </div>
+    </div>
+  </header>
 
-<div class="options"><a><button class="play" type="button" onclick="alert('Az ugrás gombal és a space bar-ral ugorhatsz \n,ha nekimész egy akadájnak válaszolnod kell egy kérdésre a html-el kapcsolatban. \n\nAz Ok Gomb jelenti hogy szerinted az állítás igaz \na Mégse pedig azt hogy szerinted hamis!')"><b>Információk</b></button></a></div>
+  <main id="main-content" class="page-main" tabindex="-1">
+    <dl class="telemetry-grid" aria-label="Tanulási mutatók">
+      <div class="telemetry-cell">
+        <dt class="telemetry-label">Elsajátítva</dt>
+        <dd id="statMastered" class="telemetry-value">0 / 0</dd>
+      </div>
+      <div class="telemetry-cell">
+        <dt class="telemetry-label">Ismétlésre vár</dt>
+        <dd id="statDue" class="telemetry-value telemetry-accent">0</dd>
+      </div>
+      <div class="telemetry-cell">
+        <dt class="telemetry-label">Mai válaszok</dt>
+        <dd id="statSession" class="telemetry-value">0</dd>
+      </div>
+      <div class="telemetry-cell">
+        <dt class="telemetry-label">Pontosság</dt>
+        <dd id="statAccuracy" class="telemetry-value">0%</dd>
+      </div>
+    </dl>
 
-<div class="options"><button class="play" type="button" onclick="alert('Simák Balázs \nErdővölgyi Bendegúz \nRadics Ádám')"><b>Készítők</b></button></div>
+    <section class="filter-bar" aria-label="Tanulási beállítások">
+      <div class="field-group">
+        <label for="modeFilter" class="field-label">Tanulási mód</label>
+        <select id="modeFilter" class="select-input">
+          <option value="interleaved">Vegyes gyorsítás (ajánlott)</option>
+          <option value="weak">Gyenge pontok (hibák és bizonytalanok)</option>
+          <option value="recent">Új KKK fókusz (2025-2027+)</option>
+          <option value="topic">Témakör blokk</option>
+        </select>
+      </div>
 
-<div class="options"><button class="play" type="button" onclick="alert('A játék maga JavaScript-ben lett megírva,\nA weblap pedig HTML és CSS-el!')"><b>Felhasznált nyelvek</b></button></div>
+      <div class="field-group">
+        <label for="topicFilter" class="field-label">Témakör</label>
+        <select id="topicFilter" class="select-input">
+          <option value="all">Összes témakör</option>
+        </select>
+      </div>
 
-<div class="options">
-    <button class="play" type="button" onclick="if(confirm('Biztos vagy benne?\nHa már a weblapunkon vagy semmit se fog csinálni ez a gomb!')) {window.location.href='https://lksmxer.github.io/HTMLRUNNER2D/'}">
-        <b>Weblapunk</b>
-    </button>
-</div>
+      <div class="field-group">
+        <label for="sourceFilter" class="field-label">Forrás</label>
+        <select id="sourceFilter" class="select-input">
+          <option value="all">Összes kérdés</option>
+          <option value="exam">Korábbi vizsgák (2016-2026)</option>
+          <option value="recent">Új KKK vizsgák (2025-2026)</option>
+          <option value="archive">Korábbi vizsgák (2016-2024)</option>
+          <option value="predicted">Várható kérdések (2027+)</option>
+        </select>
+      </div>
+    </section>
 
-<div class="options">
-    <button class="play" type="button" onclick="if(confirm('Biztos vagy benne?')) {window.location.href='https://github.com/lksmxer/HTMLRUNNER2D'}">
-        <b>GitHub</b>
-    </button>
-</div>
+    <p id="deckStatus" class="deck-status">Kérdésbank betöltése...</p>
 
+    <div id="emptyBanner" class="state-banner" role="status" hidden>
+      <p id="emptyBannerText"></p>
+      <button type="button" id="emptyActionBtn" class="btn btn-primary">Váltás Vegyes gyorsításra</button>
+    </div>
+
+    <section id="quizCard" class="quiz-card" aria-labelledby="quizPrompt">
+      <form id="quizForm" novalidate>
+        <div class="quiz-card-head">
+          <div id="quizMeta" class="meta-tags"></div>
+          <h2 id="quizPrompt" class="quiz-prompt">Kérdés betöltése...</h2>
+        </div>
+
+        <fieldset id="quizOptions" class="options-fieldset">
+          <legend class="visually-hidden">Válaszlehetőségek</legend>
+        </fieldset>
+
+        <div id="quizFeedback" class="quiz-feedback" aria-live="polite" hidden>
+          <p id="quizFeedbackTitle" class="quiz-feedback-title"></p>
+          <p id="quizFeedbackDetail" class="quiz-feedback-detail" hidden></p>
+          <p id="quizFeedbackSchedule" class="quiz-feedback-schedule" hidden></p>
+        </div>
+
+        <div class="quiz-actions">
+          <button type="submit" id="btnSubmitHigh" class="btn btn-primary">Ellenőrzés (Biztos)</button>
+          <button type="button" id="btnSubmitLow" class="btn">Ellenőrzés (Bizonytalan)</button>
+          <button type="button" id="btnDontKnow" class="btn btn-subtle">Nem tudom (Mutasd a választ)</button>
+          <button type="button" id="btnNextQuestion" class="btn btn-primary" hidden>Következő kérdés</button>
+        </div>
+      </form>
+
+      <p class="controls-hint">
+        Billentyűk: <kbd>1</kbd>-<kbd>6</kbd> válasz, <kbd>Enter</kbd> ellenőrzés (biztos) vagy tovább, <kbd>U</kbd> bizonytalan, <kbd>0</kbd> nem tudom, <kbd>N</kbd> következő.
+      </p>
+    </section>
+
+    <details class="mastery-panel">
+      <summary class="mastery-summary">Témakörönkénti haladás és mentés</summary>
+      <div class="mastery-content">
+        <ul id="topicProgressList" class="topic-progress-list"></ul>
+        <div class="progress-tools">
+          <button type="button" id="exportProgressBtn" class="btn">Haladás exportálása (JSON)</button>
+          <button type="button" class="btn btn-danger" command="show-modal" commandfor="resetDialog">Haladás törlése</button>
+        </div>
+      </div>
+    </details>
+
+    <div id="liveAnnouncer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Készítette: Erdővölgyi Bendegúz</span>
+      <div class="footer-links">
+        <a href="https://szakmasztar.hu/szakmai-versenyek/feladatok" target="_blank" rel="noopener noreferrer">Szakma Sztár feladatok</a>
+        <a href="https://github.com/lksmxer/HTMLRUNNER2D" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="methodDialog" closedby="any" aria-labelledby="methodDialogTitle">
+    <div class="dialog-head">
+      <h1 id="methodDialogTitle" class="dialog-title">Tudományos tanulási módszer (PubMed)</h1>
+    </div>
+    <div class="dialog-body">
+      <p>Az alkalmazás működése szakirodalmi (PubMed) vizsgálatokra épül a leggyorsabb és legtartósabb vizsgafelkészülés érdekében:</p>
+      <ul>
+        <li>
+          <strong>Aktív felidézés (Testing effect):</strong> A saját válaszadás előhívása, akár találgatással is, erősebb memórianyomot épít, mint az anyag passzív újraolvasása (<a href="https://pubmed.ncbi.nlm.nih.gov/25150680/" target="_blank" rel="noopener noreferrer">PMID 25150680</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/34634998/" target="_blank" rel="noopener noreferrer">PMID 34634998</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/24910566/" target="_blank" rel="noopener noreferrer">PMID 24910566</a>).
+        </li>
+        <li>
+          <strong>Időzített ismétlés + magabiztossági korrekció:</strong> Randomizált vizsgálatban (n = 26 258) a közbeiktatott ismétlés jelentősen javította a megtartást (d = 0,62), és a magas magabiztossággal elrontott kérdések kiemelt újratesztelése gyorsítja a hibák javítását (<a href="https://pubmed.ncbi.nlm.nih.gov/39250798/" target="_blank" rel="noopener noreferrer">PMID 39250798</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/28671026/" target="_blank" rel="noopener noreferrer">PMID 28671026</a>).
+        </li>
+        <li>
+          <strong>Kevert gyakorlás (Interleaving):</strong> Az összetéveszthető műszaki témakörök (pl. egyen- és váltakozóáram, BJT/FET, hálózati protokollok) kevert gyakorlása javítja a megkülönböztető képességet (metaanalízis, 59 tanulmány, Hedges' g = 0,42; <a href="https://pubmed.ncbi.nlm.nih.gov/31556629/" target="_blank" rel="noopener noreferrer">PMID 31556629</a>).
+        </li>
+      </ul>
+      <p>PubMed felhasználási feltételek: <a href="https://pubmed.ncbi.nlm.nih.gov/disclaimer/" target="_blank" rel="noopener noreferrer">NCBI Disclaimer</a> és <a href="https://www.ncbi.nlm.nih.gov/home/about/policies/" target="_blank" rel="noopener noreferrer">NCBI Policies</a>.</p>
+    </div>
+    <div class="dialog-foot">
+      <form method="dialog">
+        <button type="submit" class="btn btn-primary" autofocus>Bezárás</button>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog id="creditsDialog" closedby="any" aria-labelledby="creditsDialogTitle">
+    <div class="dialog-head">
+      <h1 id="creditsDialogTitle" class="dialog-title">Készítők</h1>
+    </div>
+    <div class="dialog-body">
+      <p>Erdővölgyi Bendegúz</p>
+    </div>
+    <div class="dialog-foot">
+      <form method="dialog">
+        <button type="submit" class="btn btn-primary" autofocus>Bezárás</button>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog id="resetDialog" closedby="any" aria-labelledby="resetDialogTitle">
+    <div class="dialog-head">
+      <h1 id="resetDialogTitle" class="dialog-title">Törlöd a tanulási haladást?</h1>
+    </div>
+    <div class="dialog-body">
+      <p>Minden elmentett ismétlési időzítés és hibastatisztika törlődik ebből a böngészőből. Ez a művelet nem vonható vissza.</p>
+    </div>
+    <div class="dialog-foot">
+      <form method="dialog">
+        <button type="submit" class="btn" autofocus>Mégse</button>
+      </form>
+      <button type="button" id="confirmResetBtn" class="btn btn-danger">Törlés véglegesítése</button>
+    </div>
+  </dialog>
 </body>
 </html>
