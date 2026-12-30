@@ -32,9 +32,9 @@
     } catch (e) {}
   </script>
   <title>Szakma Sztár Gyakorló | Infokommunikációs hálózatépítő és -üzemeltető</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Roboto+Flex:opsz,wght@8..144,400;8..144,500;8..144,600;8..144,700&display=swap" rel="stylesheet">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="stylesheet" href="styles.css">
   <script src="theme.js" defer></script>
   <script src="questions.js" defer></script>
@@ -73,7 +73,7 @@
           </svg>
           <span>Módszer</span>
         </button>
-        <button type="button" class="icon-btn" data-theme-toggle aria-label="Váltás világos módra">
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Váltás sötét módra">
           <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"/>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
@@ -91,7 +91,7 @@
     <section id="view-practice" class="view-container" aria-labelledby="practiceTitle">
       <div class="view-head-row">
         <div class="section-header">
-          <h1 id="practiceTitle" class="type-heading-md">Gyakorlás</h1>
+          <h1 id="practiceTitle" class="type-heading-md" tabindex="-1">Gyakorlás</h1>
         </div>
         <div class="header-deck-meta">
           <span id="practiceDeckTag" class="meta-tag">730 kérdés</span>
@@ -128,7 +128,7 @@
 
       <div id="activeFilters" class="active-filters" hidden>
         <div id="activeFilterChips" class="meta-tags"></div>
-        <button type="button" id="clearFiltersBtn" class="btn-ghost type-button-link">Szűrők törlése</button>
+        <button type="button" id="clearFiltersBtn" class="btn-ghost">Szűrők törlése</button>
       </div>
 
       <div id="starterTip" class="starter-tip" role="note">
@@ -197,7 +197,7 @@
     <section id="view-topics" class="view-container view-container-wide" aria-labelledby="topicsTitle" hidden>
       <div class="section-header">
         <p class="type-mono section-eyebrow">Kérdésbank</p>
-        <h2 id="topicsTitle" class="type-heading-lg">Témakörök és keresés</h2>
+        <h2 id="topicsTitle" class="type-heading-lg" tabindex="-1">Témakörök és keresés</h2>
         <p class="type-body-lg section-intro">Keress bármelyik fogalomra, szűrj forrás szerint, vagy válassz egy konkrét témakört gyakorlásra.</p>
       </div>
 
@@ -253,7 +253,7 @@
     <section id="view-progress" class="view-container view-container-wide" aria-labelledby="progressTitle" hidden>
       <div class="section-header">
         <p class="type-mono section-eyebrow">Haladás</p>
-        <h2 id="progressTitle" class="type-heading-lg">Hol tartasz most</h2>
+        <h2 id="progressTitle" class="type-heading-lg" tabindex="-1">Hol tartasz most</h2>
         <p class="type-body-lg section-intro">Helyi mentés alapján számolt elsajátítás, esedékes ismétlések és témakörönkénti bontás.</p>
       </div>
 
@@ -280,6 +280,31 @@
         </div>
       </dl>
 
+      <section class="m3-card goal-card" aria-labelledby="goalHeading">
+        <div class="goal-head">
+          <h3 id="goalHeading" class="type-title">Napi cél</h3>
+          <p id="goalProgressText" class="goal-meta">0 / 20 kérdés ma</p>
+        </div>
+        <progress id="goalProgressBar" class="m3-progress" max="20" value="0" aria-label="Napi cél haladása"></progress>
+        <div class="goal-controls">
+          <div class="goal-stepper" role="group" aria-label="Napi kérdésszám módosítása">
+            <label for="dailyGoalInput" class="goal-label">Napi kérdés</label>
+            <button type="button" id="goalDecBtn" class="btn-secondary btn-compact" aria-label="Napi cél csökkentése 5-tel">-5</button>
+            <input type="number" id="dailyGoalInput" class="goal-number-input" min="10" max="100" step="5" value="20" inputmode="numeric">
+            <button type="button" id="goalIncBtn" class="btn-secondary btn-compact" aria-label="Napi cél növelése 5-tel">+5</button>
+          </div>
+          <div class="goal-date-row">
+            <label for="examDateInput" class="goal-label">Vizsga dátuma (opcionális)</label>
+            <input type="date" id="examDateInput" class="date-input">
+            <button type="button" id="clearExamDateBtn" class="btn-ghost btn-compact" hidden>Törlés</button>
+          </div>
+        </div>
+        <div id="examPacingNote" class="goal-pacing-note" hidden>
+          <p id="examPacingText"></p>
+          <button type="button" id="applyPacingBtn" class="btn-tonal btn-compact">Cél beállítása</button>
+        </div>
+      </section>
+
       <div class="progress-actions">
         <button type="button" id="practiceWeakBtn" class="btn-primary">Gyenge pontok gyakorlása</button>
         <button type="button" class="btn-secondary" data-export-progress>Exportálás (JSON)</button>
@@ -295,7 +320,7 @@
     <section id="view-settings" class="view-container view-container-settings" aria-labelledby="settingsTitle" hidden>
       <div class="section-header">
         <p class="type-mono section-eyebrow">Beállítások</p>
-        <h2 id="settingsTitle" class="type-heading-lg">Megjelenés és adatok</h2>
+        <h2 id="settingsTitle" class="type-heading-lg" tabindex="-1">Megjelenés és adatok</h2>
         <p class="type-body-lg section-intro">Material You színtémák, helyi mentés átvitele és tudományos háttér.</p>
       </div>
 
@@ -554,6 +579,9 @@
         </li>
         <li>
           <strong>Fókusz mód és kevesebb zavaró elem:</strong> A felesleges felületelemek és az állandó önellenőrző mutatók elrejtése csökkenti a felesleges kognitív terhelést (<a href="https://europepmc.org/article/PMC/PMC5132380" target="_blank" rel="noopener noreferrer">PMC5132380</a>, <a href="https://europepmc.org/article/PMC/PMC4456454" target="_blank" rel="noopener noreferrer">PMC4456454</a>, <a href="https://europepmc.org/article/PMC/PMC11868410" target="_blank" rel="noopener noreferrer">PMC11868410</a>).
+        </li>
+        <li>
+          <strong>Napi cél és mobil ismétlés (sorozat nélkül):</strong> A mérsékelt napi kérdésszám és az opcionális vizsgadátum szerinti tempó támogatja a rendszeres, mobil eszközön végzett ismétlést sorozatszámláló kényszere nélkül (<a href="https://pubmed.ncbi.nlm.nih.gov/38031724/" target="_blank" rel="noopener noreferrer">PMID 38031724</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/30151970/" target="_blank" rel="noopener noreferrer">PMID 30151970</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/34135654/" target="_blank" rel="noopener noreferrer">PMID 34135654</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/27139205/" target="_blank" rel="noopener noreferrer">PMID 27139205</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/33062495/" target="_blank" rel="noopener noreferrer">PMID 33062495</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/17907866/" target="_blank" rel="noopener noreferrer">PMID 17907866</a>).
         </li>
         <li>
           <strong>Kikapcsolható 20-20-20 szempihenő:</strong> A rövid szünetekről szóló eredmények vegyesek (2 hetes emlékeztető csökkentette a szárazszem-panaszokat, de egy 40 perces olvasási kísérletben nem mutatkozott azonnali előny), ezért ez az emlékeztető csak kérdések között jelenik meg és a Beállításokban kikapcsolható (<a href="https://pubmed.ncbi.nlm.nih.gov/35963776/" target="_blank" rel="noopener noreferrer">PMID 35963776</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/36473088/" target="_blank" rel="noopener noreferrer">PMID 36473088</a>, <a href="https://clinicaltrials.gov/study/NCT07896395" target="_blank" rel="noopener noreferrer">NCT07896395</a>, <a href="https://clinicaltrials.gov/study/NCT05829174" target="_blank" rel="noopener noreferrer">NCT05829174</a>).

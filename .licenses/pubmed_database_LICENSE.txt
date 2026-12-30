@@ -1,6 +1,6 @@
 PubMed Database Skill Attribution & Terms Notice
 Recorded: 2026-12-29T18:40:00Z
-Updated: 2026-12-29T23:19:10Z
+Updated: 2026-12-30T13:39:29Z
 
 Please review the official NCBI PubMed disclaimer and terms of use:
 - https://pubmed.ncbi.nlm.nih.gov/disclaimer/
@@ -31,3 +31,11 @@ Retrieved PubMed PMIDs referenced for study environment ergonomics (polarity, co
 - https://pubmed.ncbi.nlm.nih.gov/33813064/
 - https://pubmed.ncbi.nlm.nih.gov/35963776/
 - https://pubmed.ncbi.nlm.nih.gov/36473088/
+
+Retrieved PubMed PMIDs referenced for daily study goals and mobile spaced repetition:
+- https://pubmed.ncbi.nlm.nih.gov/38031724/
+- https://pubmed.ncbi.nlm.nih.gov/30151970/
+- https://pubmed.ncbi.nlm.nih.gov/34135654/
+- https://pubmed.ncbi.nlm.nih.gov/27139205/
+- https://pubmed.ncbi.nlm.nih.gov/33062495/
+- https://pubmed.ncbi.nlm.nih.gov/17907866/

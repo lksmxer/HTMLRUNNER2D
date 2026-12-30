@@ -12,7 +12,7 @@ const repoRoot = path.resolve(__dirname, '..');
 const { SZAKMASZTAR_QUESTIONS } = require(path.join(repoRoot, 'questions.js'));
 const LearnCore = require(path.join(repoRoot, 'learn.js'));
 
-test('question bank covers 2016-2026 past exams plus predicted 2027+ questions with valid schema and explanations', () => {
+test('question bank covers 2016-2026 past exams plus predicted 2027+ questions with unique options and explanations', () => {
   assert.ok(Array.isArray(SZAKMASZTAR_QUESTIONS));
   assert.equal(SZAKMASZTAR_QUESTIONS.length, 730, `expected 730 questions, got ${SZAKMASZTAR_QUESTIONS.length}`);
 
@@ -30,10 +30,16 @@ test('question bank covers 2016-2026 past exams plus predicted 2027+ questions w
     assert.ok(typeof q.topic === 'string' && q.topic.length >= 3);
     assert.ok(typeof q.prompt === 'string' && q.prompt.length >= 10, `short prompt in ${q.id}`);
     assert.ok(Array.isArray(q.options) && q.options.length >= 2, `options missing in ${q.id}`);
+
+    const seenOpts = new Set();
     for (const opt of q.options) {
       assert.ok(typeof opt === 'string' && opt.trim().length > 0);
       assert.ok(!opt.includes('—'));
+      const norm = opt.trim().toLowerCase();
+      assert.ok(!seenOpts.has(norm), `duplicate option in ${q.id}: ${opt}`);
+      seenOpts.add(norm);
     }
+
     assert.ok(!q.prompt.includes('—'));
     assert.ok(typeof q.explanation === 'string' && q.explanation.trim().length >= 25, `missing/short explanation in ${q.id}`);
     assert.ok(!q.explanation.includes('—'), `em dash in explanation for ${q.id}`);
@@ -93,6 +99,51 @@ test('scheduleReview implements confidence-weighted SRS and hypercorrection inte
   assert.equal(r3.reps, 3);
 });
 
+test('isWeakRecord lets mastered cards exit weak queue after recovery', () => {
+  assert.equal(LearnCore.isWeakRecord(null), false);
+  assert.equal(LearnCore.isWeakRecord({ reps: 0, lapses: 1, lastCorrect: false, lastConf: 'high' }), true);
+  assert.equal(LearnCore.isWeakRecord({ reps: 1, lapses: 1, lastCorrect: true, lastConf: 'high' }), true);
+  assert.equal(LearnCore.isWeakRecord({ reps: 2, lapses: 1, lastCorrect: true, lastConf: 'high' }), false);
+  assert.equal(LearnCore.isWeakRecord({ reps: 5, lapses: 2, lastCorrect: true, lastConf: 'high' }), false);
+  assert.equal(LearnCore.isWeakRecord({ reps: 3, lapses: 0, lastCorrect: true, lastConf: 'low' }), true);
+
+  const sample = SZAKMASZTAR_QUESTIONS.slice(0, 2);
+  const now = 1_700_000_000_000;
+  const progress = {
+    [sample[0].id]: { reps: 5, intervalMin: 10000, ease: 2.9, dueAt: now + 60000, lastConf: 'high', lastCorrect: true, lapses: 1, seen: 6 },
+    [sample[1].id]: { reps: 1, intervalMin: 720, ease: 2.4, dueAt: now + 60000, lastConf: 'high', lastCorrect: true, lapses: 1, seen: 2 },
+  };
+  const weakPool = LearnCore.filterQuestions(sample, { mode: 'weak', progress });
+  assert.deepEqual(weakPool.map((q) => q.id), [sample[1].id]);
+  const stats = LearnCore.computeStats(sample, progress, now);
+  assert.equal(stats.weakCount, 1);
+  assert.equal(stats.mastered, 1);
+});
+
+test('daily goal helpers clamp targets, format local dates, and compute DST-safe pacing', () => {
+  assert.equal(LearnCore.DEFAULT_DAILY_GOAL, 20);
+  assert.equal(LearnCore.clampDailyGoal(5), 10);
+  assert.equal(LearnCore.clampDailyGoal(27.6), 28);
+  assert.equal(LearnCore.clampDailyGoal(250), 100);
+  assert.equal(LearnCore.clampDailyGoal('invalid'), 20);
+
+  const localSample = new Date(2026, 2, 5, 23, 30);
+  assert.equal(LearnCore.localDateKey(localSample), '2026-03-05');
+
+  const spring = LearnCore.computeDailyPacing(100, '2026-03-31', '2026-03-21');
+  assert.deepEqual(spring, { daysLeft: 10, perDay: 10, suggestedGoal: 10 });
+
+  const heavy = LearnCore.computeDailyPacing(730, '2027-01-04', '2026-12-30');
+  assert.deepEqual(heavy, { daysLeft: 5, perDay: 146, suggestedGoal: 100 });
+
+  const zeroLeft = LearnCore.computeDailyPacing(0, '2027-01-10', '2026-12-30');
+  assert.deepEqual(zeroLeft, { daysLeft: 11, perDay: 0, suggestedGoal: 10 });
+
+  assert.equal(LearnCore.computeDailyPacing(50, '2026-12-30', '2026-12-30'), null);
+  assert.equal(LearnCore.computeDailyPacing(50, '2026-12-20', '2026-12-30'), null);
+  assert.equal(LearnCore.computeDailyPacing(50, '2026-02-31', '2026-02-01'), null);
+});
+
 test('selectNextQuestion prioritizes confident errors and interleaves topics', () => {
   const now = 1_700_000_000_000;
   const pool = [
@@ -128,21 +179,25 @@ test('filterQuestions supports keyword search across prompt, options, and explan
   assert.ok(recentPool.every((q) => q.source === 'predicted' || q.years.some((y) => y >= 2025)));
 });
 
-test('parseImportedProgress validates export envelopes, raw maps, invalid JSON, and unknown IDs', () => {
+test('parseImportedProgress validates export envelopes, optional goal, raw maps, invalid JSON, and bad dueAt', () => {
   const validIds = new Set(['q1', 'q2']);
   const wrapped = JSON.stringify({
-    exportedAt: '2026-12-29T00:00:00.000Z',
+    exportedAt: '2026-12-30T00:00:00.000Z',
+    goal: { dailyGoal: 35, examDate: '2027-04-20' },
     progress: {
       q1: { reps: 2, intervalMin: 2880, ease: 2.6, dueAt: 1700000000000, lastConf: 'high', lastCorrect: true, lapses: 0, seen: 2 },
+      q2: { reps: 1, intervalMin: 60, ease: 2.5, dueAt: 'NaN', lastConf: 'high', lastCorrect: true, lapses: 0, seen: 1 },
       unknown: { reps: 1, intervalMin: 60, ease: 2.5, dueAt: 1700000000000, lastConf: 'low', lastCorrect: true, lapses: 0, seen: 1 },
     },
   });
   const okWrapped = LearnCore.parseImportedProgress(wrapped, validIds);
   assert.equal(okWrapped.ok, true);
   assert.equal(okWrapped.importedCount, 1);
-  assert.equal(okWrapped.skippedCount, 1);
+  assert.equal(okWrapped.skippedCount, 2);
   assert.equal(okWrapped.progress.q1.reps, 2);
+  assert.equal(okWrapped.progress.q2, undefined);
   assert.equal(okWrapped.progress.unknown, undefined);
+  assert.deepEqual(okWrapped.goal, { dailyGoal: 35, examDate: '2027-04-20' });
 
   const rawMap = JSON.stringify({
     q2: { reps: 0, intervalMin: 2, ease: 2.3, dueAt: 1700000000000, lastConf: 'high', lastCorrect: false, lapses: 1, seen: 1 },
@@ -150,6 +205,7 @@ test('parseImportedProgress validates export envelopes, raw maps, invalid JSON, 
   const okRaw = LearnCore.parseImportedProgress(rawMap, validIds);
   assert.equal(okRaw.ok, true);
   assert.equal(okRaw.importedCount, 1);
+  assert.equal(okRaw.goal, null);
 
   assert.equal(LearnCore.parseImportedProgress('not json', validIds).ok, false);
   assert.equal(LearnCore.parseImportedProgress('[]', validIds).ok, false);
@@ -186,16 +242,37 @@ test('shouldSuggestEyeBreak respects the 20-minute interval and enabled flag', (
   assert.equal(LearnCore.shouldSuggestEyeBreak(NaN, start + 30 * 60 * 1000, true), false);
 });
 
-test('repo satisfies cleanup, heading, Material You themes, attribution, and scientific database license checks', () => {
-  for (const removed of ['RUNNER.html', 'game.js', '359fdd4591021fa0e6aa9521810b42a2.gif', 'donne.gif']) {
-    assert.equal(fs.existsSync(path.join(repoRoot, removed)), false, `runner artifact still exists: ${removed}`);
-  }
-  for (const licenseFile of [
-    'pubmed_database_LICENSE.txt',
-    'clinical_trials_database_LICENSE.txt',
-    'literature_search_europepmc_LICENSE.txt',
+test('repo satisfies offline PWA, Capacitor APK, audit cleanup, attribution, and scientific database license checks', () => {
+  for (const removed of [
+    'RUNNER.html',
+    'game.js',
+    '359fdd4591021fa0e6aa9521810b42a2.gif',
+    'donne.gif',
+    '.github/workflows/jekyll-gh-pages.yml',
   ]) {
-    assert.equal(fs.existsSync(path.join(repoRoot, '.licenses', licenseFile)), true, `missing .licenses/${licenseFile}`);
+    assert.equal(fs.existsSync(path.join(repoRoot, removed)), false, `obsolete file still exists: ${removed}`);
+  }
+
+  for (const required of [
+    'manifest.json',
+    'sw.js',
+    'fonts/fonts.css',
+    'fonts/plus-jakarta-sans-latin.woff2',
+    'fonts/plus-jakarta-sans-latin-ext.woff2',
+    'fonts/roboto-flex-latin.woff2',
+    'fonts/roboto-flex-latin-ext.woff2',
+    'icons/icon-192.png',
+    'icons/icon-512.png',
+    'icons/icon-maskable-512.png',
+    'capacitor.config.json',
+    'scripts/prepare-web.mjs',
+    '.github/workflows/static.yml',
+    '.github/workflows/android-build.yml',
+    '.licenses/pubmed_database_LICENSE.txt',
+    '.licenses/clinical_trials_database_LICENSE.txt',
+    '.licenses/literature_search_europepmc_LICENSE.txt',
+  ]) {
+    assert.equal(fs.existsSync(path.join(repoRoot, required)), true, `missing required file: ${required}`);
   }
 
   const files = ['index.html', 'styles.css', 'theme.js', 'learn.js', 'questions.js', 'README.md', 'DESIGN.md'];
@@ -218,16 +295,41 @@ test('repo satisfies cleanup, heading, Material You themes, attribution, and sci
   assert.equal(h1Matches.length, 1, `expected strictly 1 <h1> in index.html, got ${h1Matches.length}`);
   assert.ok(indexContent.includes('class="light" data-accent="sage"'), 'default light sage study theme missing');
   assert.ok(indexContent.includes('<meta name="color-scheme"'), 'color-scheme meta tag missing');
+  assert.ok(indexContent.includes('href="fonts/fonts.css"'), 'local fonts.css link missing');
+  assert.ok(!indexContent.includes('fonts.googleapis.com'), 'external Google Fonts link should be removed');
+  assert.ok(indexContent.includes('href="manifest.json"'), 'PWA manifest link missing');
+  assert.ok(indexContent.includes('aria-label="Váltás sötét módra"'), 'initial light-mode toggle label missing');
+  assert.ok(indexContent.includes('id="dailyGoalInput"'), 'dailyGoalInput missing');
+  assert.ok(indexContent.includes('id="examDateInput"'), 'examDateInput missing');
+  assert.ok(!indexContent.includes('type-button-link'), 'dead class type-button-link still present');
   assert.ok(indexContent.includes('id="focusToggleBtn"'), 'focus toggle button missing');
   assert.ok(indexContent.includes('id="eyeBreakBanner"'), 'eye break banner missing');
   assert.ok(indexContent.includes('id="breakCueToggle"'), 'break cue toggle missing');
-  assert.ok(indexContent.includes('data-theme-toggle'), 'theme toggle missing');
-  assert.ok(indexContent.includes('Plus+Jakarta+Sans'), 'Plus Jakarta Sans font missing');
-  assert.ok(indexContent.includes('Roboto+Flex'), 'Roboto Flex font missing');
+
+  const learnContent = fs.readFileSync(path.join(repoRoot, 'learn.js'), 'utf8');
+  assert.ok(learnContent.includes('e.ctrlKey || e.metaKey || e.altKey'), 'keyboard modifier guard missing');
+  assert.ok(learnContent.includes('isWeakRecord'), 'shared isWeakRecord helper missing');
 
   const cssContent = fs.readFileSync(path.join(repoRoot, 'styles.css'), 'utf8');
   for (const accent of ['purple', 'blue', 'sage', 'terracotta']) {
     assert.ok(cssContent.includes(`[data-accent="${accent}"].dark`), `missing ${accent} dark palette`);
     assert.ok(cssContent.includes(`[data-accent="${accent}"].light`), `missing ${accent} light palette`);
+  }
+  for (const dead of [
+    '.type-key',
+    '.m3-card-elevated',
+    '.surface-accent-tint',
+    '.filter-chip',
+    '.meta-tag-source',
+    '--on-primary-muted',
+    '--accent-mid',
+    '--accent-dim',
+    '--button-smoke',
+    '--hairline-bar',
+    '--positive',
+    '--warning',
+    '--danger',
+  ]) {
+    assert.ok(!cssContent.includes(dead), `unused CSS token/selector still present: ${dead}`);
   }
 });

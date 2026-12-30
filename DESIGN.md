@@ -1,14 +1,15 @@
 # Szakma Sztár Gyakorló Design Direction (Evidence-Based Material 3 Expressive)
 
-Identity: Szakma Sztár Gyakorló is a local-first exam-prep web app for the **Infokommunikációs hálózatépítő és -üzemeltető** OSZTV exam. It keeps KineticLog's Material You (Material 3 Expressive) tonal surface craft while tuning polarity, colors, contour curvature, reading measure, and distraction-free focus strictly to findings retrieved from PubMed, Europe PMC, and ClinicalTrials.gov.
+Identity: Szakma Sztár Gyakorló is an offline-first exam-prep web app, PWA, and Capacitor Android APK for the **Infokommunikációs hálózatépítő és -üzemeltető** OSZTV exam. It keeps KineticLog's Material You (Material 3 Expressive) tonal surface craft while tuning polarity, colors, contour curvature, reading measure, distraction-free focus, and daily goal pacing strictly to findings retrieved from PubMed, Europe PMC, and ClinicalTrials.gov.
 
 Dial: ENERGY 2 / RHYTHM 2 / MOTION 1
 
 ## Typography & Reading Measure (R-06)
 
-- `Plus Jakarta Sans` (`500`, `600`, `700`) for headings, question prompts, card titles, and KPI numbers.
-- `Roboto Flex` (`400`, `500`, `600`, `700`) for prose, navigation, labels, answer options, and metadata.
-- Base body size is `16px` with `1.58` line height. Question prompts sit at `clamp(20px, 2.4vw, 24px)` (`max-width: 56ch`, `line-height: 1.38`), options at `16px` (`max-width: 62ch`, `line-height: 1.5`), and explanations at `15.5px` (`max-width: 62ch`, `line-height: 1.65`) inside a `680px` Practice column to limit crowding and support return-sweep saccades (`PMID 33898909`, `PMID 29866314`, `PMID 33652273`, `PMC7720185`).
+- Bundled local variable `.woff2` fonts (`fonts/fonts.css`) for 100% offline web, PWA, and Android APK rendering (zero external font requests):
+  - `Plus Jakarta Sans` (`500`, `600`, `700`) for headings, question prompts, card titles, and KPI numbers.
+  - `Roboto Flex` (`400`, `500`, `600`, `700`) for prose, navigation, labels, answer options, and metadata.
+- Base body size is `16px` with `1.58` line height. Question prompts sit at `clamp(20px, 2.4vw, 24px)` (`max-width: 56ch`, `line-height: 1.38`), options at `16px` (`max-width: 62ch`, `line-height: 1.5`, `overflow-wrap: anywhere`), and explanations at `15.5px` (`max-width: 62ch`, `line-height: 1.65`) inside a `680px` Practice column (`PMID 33898909`, `PMID 29866314`, `PMID 33652273`, `PMC7720185`).
 - Zero monospace fonts and zero all-caps wide-tracked eyebrow labels. Numeric counters and schedules use proportional `tabular-nums`.
 
 ## Palette System & Polarity (R-01, R-21, R-25, R-29)
@@ -28,28 +29,36 @@ Default startup mode is **Világos + Zsálya zöld** (warm low-glare positive po
 
 Unified calm semantic feedback containers across all 4 accents (avoiding saturated alarm red in achievement contexts per `PMID 20001133`, `PMID 21564123`, `PMID 22808136`, always paired with icons and Hungarian labels):
 
-- Light: Correct `#e3f2e6` / `#144d28` / `#266e3d`; Wrong (calm clay) `#f6eae5` / `#693122` / `#994c38`; Missed/Due `#f7edd8` / `#663e06` / `#8a560c`; Danger token `#964632`.
-- Dark: Correct `#17271c` / `#a4e4a5` / `#7dcc80`; Wrong (calm clay) `#2d201c` / `#f2cbc0` / `#d49684`; Missed/Due `#2c2316` / `#f7d494` / `#e6b96c`; Danger token `#e6a796`.
+- Light: Correct `#e3f2e6` / `#144d28` / `#266e3d`; Wrong (calm clay) `#f6eae5` / `#693122` / `#994c38`; Missed/Due `#f7edd8` / `#663e06` / `#8a560c`.
+- Dark: Correct `#17271c` / `#a4e4a5` / `#7dcc80`; Wrong (calm clay) `#2d201c` / `#f2cbc0` / `#d49684`; Missed/Due `#2c2316` / `#f7d494` / `#e6b96c`.
 
 ## Elevation, Soft Contours, and Radius Ladder (R-10, R-11, R-12, R-13)
 
 - Borderless Material 3 tonal hierarchy (`--canvas` -> `--surface-low` -> `--surface-track` -> `--surface-toggle` -> `--surface-highest`) with `color-mix(in oklab, ...)` blending separates surfaces cleanly.
 - Soft curved contours are preferred over sharp corners (`PMID 16913943`, `PMID 17462678`, `PMC4975689`, `PMC4603793`):
   - Quiz card (`.quiz-card`) and dialogs: `28px`.
-  - Standard cards (`.m3-card`): `24px`.
+  - Standard cards (`.m3-card`, `.goal-card`): `24px`.
   - Feedback surface (`.quiz-feedback`): `22px`.
   - KPI cards, theme preview cards, starter tip, and eye-break banner: `20px`.
   - Answer option rows, explanation surfaces, and M3 Extended FABs: `18px` / `16px`.
+  - Goal stepper and date inputs: `14px` (`min-height: 44px`).
   - Checkboxes and keyboard key caps: `8px`.
-  - Metadata tags, filter chips, buttons, segmented tabs, nav pills, and search field: `9999px` stadium pills.
+  - Metadata tags, buttons, segmented tabs, nav pills, and search field: `9999px` stadium pills.
 - Frosted backdrop blur (`.kinetic-frosted-bar`) is capped at **1 element** per view: the sticky top `<header>`. Bottom bars use solid `--surface-low`.
 - Shadows appear only on floating chrome (`.shadow-up-bar`, `.m3-fab`, dialogs).
 
-## Quiet Study Hierarchy, Focus Mode, and Eye-Rest Cue
+## Quiet Study Hierarchy, Daily Goal, Focus Mode, and Responsive Layout
 
-- **Reduced extraneous load (`PMC5132380`, `PMC4456454`, `PMC11868410`):** Practice removes redundant eyebrows and live accuracy counters (kept in `Haladás`). Question metadata renders as one quiet text line (`#quizMetaLine`), reserving pills strictly for actionable cues (`Több válasz is helyes`, `Korábbi hiba`, `Korábban tippelt`).
+- **Reduced extraneous load (`PMC5132380`, `PMC4456454`, `PMC11868410`):** Practice removes redundant eyebrows, live accuracy counters, and duplicate status labels when a warning pill is visible.
+- **Daily Goal without streaks (`PMID 38031724`, `PMID 30151970`, `PMID 34135654`, `PMID 27139205`, `PMID 33062495`, `PMID 17907866`):** Placed solely inside `Haladás` (`.goal-card`), tracking daily answered questions (`10`-`100`, default `20`) with an optional exam-date pacing calculator (`unmastered / daysLeft`). No streak counter appears anywhere; completion triggers a single subtle toast.
 - **Fókusz mód (`F` / `Esc`):** Scoped to `Gyakorlás` (`html[data-focus="true"]`). Hides header, mode tabs, tips, hints, footer, and bottom nav, keeping only the exit pill, quiz card, and bottom action bar docked at `bottom: 0`.
-- **Optional 20-20-20 eye-rest cue:** Triggered strictly between questions after 20 minutes of continuous practice, toggleable in `Beállítások` (`#breakCueToggle`), reflecting mixed clinical evidence (`PMID 35963776`, `PMID 36473088`, `NCT07896395`, `NCT05829174`).
+- **Optional 20-20-20 eye-rest cue:** Triggered strictly between questions after 20 minutes of continuous practice, toggleable in `Beállítások` (`#breakCueToggle`).
+- **Narrow phone & landscape ergonomics:** Compact breakpoints handle `320px`-wide phones (no horizontal clipping on `.bottom-action-bar` or `.segmented-bar`) and mobile landscape (`max-height: 500px`, shrinking chrome and un-sticking header).
+
+## Offline PWA & Android APK Assets
+
+- `manifest.json` + cache-first `sw.js` precache the app shell, question bank, bundled `.woff2` fonts, and Sage `SZ` squircle icons (`icons/`).
+- Capacitor Android (`com.lksmxer.szakmasztar`, `"Szakma Sztár"`) ships adaptive Sage launcher icons, light/dark `Theme.SplashScreen` matching `#f6f7f2` / `#11140f`, zero `INTERNET` permission, hardware Back navigation, and native Share/Save JSON export.
 
 ## Brand Mark, Icons, and Copy (R-02, R-04, R-15, R-16, R-23)
 

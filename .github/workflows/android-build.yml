@@ -1,0 +1,106 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+concurrency:
+  group: "android-release"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Prepare web assets and sync Capacitor
+        run: |
+          npm run prepare:web
+          npx cap sync android
+
+      - name: Compute version metadata
+        id: version
+        run: |
+          VER=$(node -p "require('./package.json').version")
+          IFS='.' read -r MAJ MIN PAT <<< "$VER"
+          CODE=$(( MAJ * 10000 + MIN * 100 + PAT ))
+          echo "name=$VER" >> "$GITHUB_OUTPUT"
+          echo "code=$CODE" >> "$GITHUB_OUTPUT"
+
+      - name: Decode release keystore if configured
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > android/app/release-key.jks
+            echo "Using release keystore from GitHub Secrets."
+          else
+            echo "KEYSTORE_BASE64 not set; Gradle will fall back to debug keystore."
+          fi
+
+      - name: Build release APK
+        working-directory: android
+        env:
+          VERSION_NAME: ${{ steps.version.outputs.name }}
+          VERSION_CODE: ${{ steps.version.outputs.code }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon
+
+      - name: Rename APK
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk "szakmasztar-v${{ steps.version.outputs.name }}.apk"
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: szakmasztar-v${{ steps.version.outputs.name }}.apk
+          path: szakmasztar-v${{ steps.version.outputs.name }}.apk
+          if-no-files-found: error
+
+      - name: Attest build provenance
+        if: github.ref == 'refs/heads/main'
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: szakmasztar-v${{ steps.version.outputs.name }}.apk
+
+      - name: Publish GitHub Release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: "v${{ steps.version.outputs.name }}"
+          APK: "szakmasztar-v${{ steps.version.outputs.name }}.apk"
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists; skipping auto-create."
+          else
+            gh release create "$TAG" "$APK" \
+              --title "Szakma Sztár Gyakorló $TAG" \
+              --notes "Offline Android APK az Infokommunikációs hálózatépítő és -üzemeltető Szakma Sztár vizsgafelkészítőhöz (730 kérdés, magyar magyarázatok, napi cél, teljesen offline működés)."
+          fi

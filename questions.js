@@ -11823,14 +11823,13 @@
     "options": [
       "Öröklésnek hívják az objektumoknak azt a tulajdonságát, amikor az adatmezőkön kívül az őt kezelő eljárások és függvények is az adattípus részét képezik.",
       "A destruktor metódus akkor fut le, amikor az objektum megszűnik.",
-      "A destruktor metódus akkor fut le, amikor egy objektumot futás közben hozunk létre.",
-      "Öröklésnek hívják az objektumoknak azt a tulajdonságát, amikor az adatmezőkön kívül az őt kezelő eljárások és függvények is az adattípus részét képezik."
+      "A destruktor metódus akkor fut le, amikor egy objektumot futás közben hozunk létre."
     ],
     "correct": [
       1
     ],
     "multi": false,
-    "explanation": "A destruktor az objektum élettartamának végén, megszűnésekor fut le (például erőforrások felszabadítására); létrehozáskor a konstruktor hívódik meg. A másik ismételt opció az egységbezárás fogalmát keveri össze az örökléssel."
+    "explanation": "A destruktor az objektum élettartamának végén, megszűnésekor fut le (például erőforrások felszabadítására); létrehozáskor a konstruktor hívódik meg. Az első opció az egységbezárás fogalmát keveri össze az örökléssel."
   },
   {
     "id": "osz-2016-15_3",

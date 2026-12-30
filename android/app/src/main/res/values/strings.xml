@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Szakma Sztár</string>
+    <string name="title_activity_main">Szakma Sztár</string>
+    <string name="package_name">com.lksmxer.szakmasztar</string>
+    <string name="custom_url_scheme">com.lksmxer.szakmasztar</string>
+</resources>

@@ -4,9 +4,57 @@
   const TIP_DISMISSED_KEY = 'szakmasztar_tip_dismissed_v1';
   const FOCUS_MODE_KEY = 'szakmasztar_focus_v1';
   const BREAK_CUE_KEY = 'szakmasztar_break_cue_v1';
+  const DAILY_KEY = 'szakmasztar_daily_v1';
+  const GOAL_KEY = 'szakmasztar_goal_v1';
   const MIN_MS = 60 * 1000;
   const EYE_BREAK_MS = 20 * 60 * 1000;
   const MAX_INTERVAL_MIN = 45 * 24 * 60;
+  const DEFAULT_DAILY_GOAL = 20;
+  const MIN_DAILY_GOAL = 10;
+  const MAX_DAILY_GOAL = 100;
+
+  function isWeakRecord(rec) {
+    if (!rec) return false;
+    return Boolean((rec.lapses > 0 && rec.reps < 2) || rec.lastCorrect === false || rec.lastConf === 'low');
+  }
+
+  function localDateKey(now = new Date()) {
+    const d = now instanceof Date ? now : new Date(now);
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  function clampDailyGoal(value) {
+    const n = Number(value);
+    if (!Number.isFinite(n)) return DEFAULT_DAILY_GOAL;
+    return Math.min(MAX_DAILY_GOAL, Math.max(MIN_DAILY_GOAL, Math.round(n)));
+  }
+
+  function parseDateKeyUtc(str) {
+    if (typeof str !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(str)) return null;
+    const [y, m, d] = str.split('-').map(Number);
+    const utc = Date.UTC(y, m - 1, d);
+    const check = new Date(utc);
+    if (check.getUTCFullYear() !== y || check.getUTCMonth() !== m - 1 || check.getUTCDate() !== d) return null;
+    return utc;
+  }
+
+  function computeDailyPacing(unmasteredCount, examDateStr, todayKey = localDateKey()) {
+    const targetMs = parseDateKeyUtc(examDateStr);
+    const todayMs = parseDateKeyUtc(todayKey);
+    if (targetMs === null || todayMs === null) return null;
+    const daysLeft = Math.round((targetMs - todayMs) / (24 * 60 * 60 * 1000));
+    if (daysLeft <= 0) return null;
+    const remaining = Math.max(0, Number(unmasteredCount) || 0);
+    const perDay = remaining === 0 ? 0 : Math.ceil(remaining / daysLeft);
+    return {
+      daysLeft,
+      perDay,
+      suggestedGoal: clampDailyGoal(Math.max(MIN_DAILY_GOAL, perDay)),
+    };
+  }
 
   function gradeAnswer(question, selectedIndices) {
     const correctSet = new Set(question.correct || []);
@@ -118,9 +166,7 @@
           (q.source === 'exam' && Array.isArray(q.years) && q.years.some((y) => typeof y === 'number' && y >= 2025));
         if (!isRecent) return false;
       } else if (mode === 'weak') {
-        const rec = progress[q.id];
-        if (!rec) return false;
-        if (!(rec.lapses > 0 || rec.lastCorrect === false || rec.lastConf === 'low')) {
+        if (!isWeakRecord(progress[q.id])) {
           return false;
         }
       }
@@ -196,7 +242,13 @@
     if (importedCount === 0) {
       return { ok: false, error: 'Nem található érvényes tanulási bejegyzés a fájlban.' };
     }
-    return { ok: true, progress: cleaned, importedCount, skippedCount };
+    let importedGoal = null;
+    if (parsed.goal && typeof parsed.goal === 'object' && !Array.isArray(parsed.goal)) {
+      const dg = clampDailyGoal(parsed.goal.dailyGoal);
+      const ed = parseDateKeyUtc(parsed.goal.examDate) !== null ? parsed.goal.examDate : '';
+      importedGoal = { dailyGoal: dg, examDate: ed };
+    }
+    return { ok: true, progress: cleaned, importedCount, skippedCount, goal: importedGoal };
   }
 
   function getQuestionPriority(q, progress, now) {
@@ -288,7 +340,7 @@
           dueCount += 1;
           t.due += 1;
         }
-        if (rec.lapses > 0 || rec.lastCorrect === false || rec.lastConf === 'low') {
+        if (isWeakRecord(rec)) {
           weakCount += 1;
         }
       }
@@ -316,7 +368,16 @@
 
   const LearnCore = {
     STORAGE_KEY,
+    DAILY_KEY,
+    GOAL_KEY,
     EYE_BREAK_MS,
+    DEFAULT_DAILY_GOAL,
+    MIN_DAILY_GOAL,
+    MAX_DAILY_GOAL,
+    isWeakRecord,
+    localDateKey,
+    clampDailyGoal,
+    computeDailyPacing,
     gradeAnswer,
     scheduleReview,
     filterQuestions,
@@ -410,6 +471,16 @@
     const statSession = document.getElementById('statSession');
     const statAccuracy = document.getElementById('statAccuracy');
     const statAccuracySub = document.getElementById('statAccuracySub');
+    const goalProgressText = document.getElementById('goalProgressText');
+    const goalProgressBar = document.getElementById('goalProgressBar');
+    const goalDecBtn = document.getElementById('goalDecBtn');
+    const goalIncBtn = document.getElementById('goalIncBtn');
+    const dailyGoalInput = document.getElementById('dailyGoalInput');
+    const examDateInput = document.getElementById('examDateInput');
+    const clearExamDateBtn = document.getElementById('clearExamDateBtn');
+    const examPacingNote = document.getElementById('examPacingNote');
+    const examPacingText = document.getElementById('examPacingText');
+    const applyPacingBtn = document.getElementById('applyPacingBtn');
     const practiceWeakBtn = document.getElementById('practiceWeakBtn');
     const progressTopicList = document.getElementById('progressTopicList');
 
@@ -421,9 +492,10 @@
     const statusNotice = document.getElementById('statusNotice');
     const liveAnnouncer = document.getElementById('liveAnnouncer');
 
+    let saveWarnShown = false;
     let progress = loadProgress();
-    let sessionAnswered = 0;
-    let sessionCorrect = 0;
+    let daily = loadDailyState();
+    let goalSettings = loadGoalSettings();
     let lastQuestionId = null;
     let lastTopic = null;
     let activeQuestion = null;
@@ -475,19 +547,100 @@
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return {};
-        const parsed = JSON.parse(raw);
-        return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+        const res = parseImportedProgress(raw, validIds);
+        return res.ok ? res.progress : {};
       } catch {
         return {};
       }
+    }
+
+    function warnStorageFailure() {
+      if (saveWarnShown) return;
+      saveWarnShown = true;
+      showNotice('Nem sikerült elmenteni a haladást (megtelt vagy tiltott böngésző tárhely).', 'error');
     }
 
     function saveProgress() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
       } catch {
-        // Storage unavailable; keep progress in memory for this session.
+        warnStorageFailure();
       }
+    }
+
+    function freshDailyState(dayKey = localDateKey()) {
+      return { day: dayKey, answered: 0, correct: 0, celebratedDay: '' };
+    }
+
+    function loadDailyState() {
+      const today = localDateKey();
+      try {
+        const raw = localStorage.getItem(DAILY_KEY);
+        if (!raw) return freshDailyState(today);
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object' || parsed.day !== today) {
+          return freshDailyState(today);
+        }
+        const answered = Number.isFinite(Number(parsed.answered)) && Number(parsed.answered) >= 0
+          ? Math.round(Number(parsed.answered)) : 0;
+        const correct = Number.isFinite(Number(parsed.correct)) && Number(parsed.correct) >= 0
+          ? Math.round(Number(parsed.correct)) : 0;
+        const celebratedDay = typeof parsed.celebratedDay === 'string' ? parsed.celebratedDay : '';
+        return { day: today, answered, correct, celebratedDay };
+      } catch {
+        return freshDailyState(today);
+      }
+    }
+
+    function ensureCurrentDay() {
+      const today = localDateKey();
+      if (daily.day !== today) {
+        daily = freshDailyState(today);
+        saveDailyState();
+      }
+    }
+
+    function saveDailyState() {
+      try {
+        localStorage.setItem(DAILY_KEY, JSON.stringify(daily));
+      } catch {
+        warnStorageFailure();
+      }
+    }
+
+    function loadGoalSettings() {
+      try {
+        const raw = localStorage.getItem(GOAL_KEY);
+        if (!raw) return { dailyGoal: DEFAULT_DAILY_GOAL, examDate: '' };
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object') {
+          return { dailyGoal: DEFAULT_DAILY_GOAL, examDate: '' };
+        }
+        const dailyGoal = clampDailyGoal(parsed.dailyGoal);
+        const examDate = parseDateKeyUtc(parsed.examDate) !== null ? parsed.examDate : '';
+        return { dailyGoal, examDate };
+      } catch {
+        return { dailyGoal: DEFAULT_DAILY_GOAL, examDate: '' };
+      }
+    }
+
+    function saveGoalSettings() {
+      try {
+        localStorage.setItem(GOAL_KEY, JSON.stringify(goalSettings));
+      } catch {
+        warnStorageFailure();
+      }
+    }
+
+    function isNativeAndroid() {
+      const cap = root.Capacitor;
+      return Boolean(
+        cap &&
+        typeof cap.isNativePlatform === 'function' &&
+        cap.isNativePlatform() &&
+        typeof cap.getPlatform === 'function' &&
+        cap.getPlatform() === 'android'
+      );
     }
 
     function announce(msg) {
@@ -575,7 +728,33 @@
       }
     }
 
-    function switchView(nextView) {
+    const VIEW_TITLES = {
+      practice: 'Gyakorlás | Szakma Sztár Gyakorló',
+      topics: 'Témakörök | Szakma Sztár Gyakorló',
+      progress: 'Haladás | Szakma Sztár Gyakorló',
+      settings: 'Beállítások | Szakma Sztár Gyakorló',
+    };
+
+    const VIEW_HEADING_IDS = {
+      practice: 'practiceTitle',
+      topics: 'topicsTitle',
+      progress: 'progressTitle',
+      settings: 'settingsTitle',
+    };
+
+    function startTopic(topic) {
+      activeTopic = topic;
+      activeMode = 'topic';
+      activeSource = 'all';
+      searchQuery = '';
+      searchInput.value = '';
+      syncFilterControls();
+      showNextQuestion();
+      switchView('practice', { push: true, focusHeading: true });
+    }
+
+    function switchView(nextView, opts = {}) {
+      const { push = true, focusHeading = false } = opts;
       const target = VALID_VIEWS.has(nextView) ? nextView : 'practice';
       activeView = target;
       for (const [name, section] of Object.entries(viewSections)) {
@@ -589,6 +768,7 @@
           btn.removeAttribute('aria-current');
         }
       }
+      document.title = VIEW_TITLES[target] || VIEW_TITLES.practice;
       if (target === 'topics') {
         renderTopicsView();
       } else if (target === 'progress') {
@@ -598,11 +778,20 @@
       applyFocusMode(focusMode);
       if (typeof window.history !== 'undefined' && window.history.replaceState) {
         const hash = target === 'practice' ? '' : `#${target}`;
+        const nextUrl = hash || (window.location.pathname + window.location.search);
         if (window.location.hash !== hash) {
-          window.history.replaceState(null, '', hash || window.location.pathname + window.location.search);
+          if (push && window.history.pushState) {
+            window.history.pushState({ view: target }, '', nextUrl);
+          } else {
+            window.history.replaceState({ view: target }, '', nextUrl);
+          }
         }
       }
       window.scrollTo({ top: 0, behavior: 'auto' });
+      if (focusHeading) {
+        const heading = document.getElementById(VIEW_HEADING_IDS[target]);
+        if (heading) heading.focus({ preventScroll: true });
+      }
     }
 
     function syncFilterControls() {
@@ -682,7 +871,7 @@
             syncFilterControls();
             renderQuestion(q);
             updateDeckLabels(pool.length);
-            switchView('practice');
+            switchView('practice', { push: true, focusHeading: true });
           });
 
           li.appendChild(btn);
@@ -733,15 +922,7 @@
         practiceBtn.type = 'button';
         practiceBtn.className = 'btn-tonal';
         practiceBtn.textContent = 'Gyakorlás';
-        practiceBtn.addEventListener('click', () => {
-          activeTopic = item.topic;
-          activeMode = 'topic';
-          searchQuery = '';
-          searchInput.value = '';
-          syncFilterControls();
-          showNextQuestion();
-          switchView('practice');
-        });
+        practiceBtn.addEventListener('click', () => startTopic(item.topic));
 
         foot.appendChild(pctEl);
         foot.appendChild(practiceBtn);
@@ -760,18 +941,67 @@
       barDeckSub.textContent = `${poolCount} kérdés`;
     }
 
+    function renderGoalCard(stats) {
+      if (!goalProgressText || !goalProgressBar) return;
+      const goal = goalSettings.dailyGoal;
+      const done = daily.answered;
+      const remainingGoal = Math.max(0, goal - done);
+      goalProgressText.textContent = done >= goal
+        ? `${done} / ${goal} kérdés ma (kész)`
+        : `${done} / ${goal} kérdés ma`;
+      goalProgressBar.max = goal;
+      goalProgressBar.value = Math.min(done, goal);
+      goalProgressBar.setAttribute('aria-label', `Napi cél: ${done} / ${goal} kérdés`);
+
+      if (dailyGoalInput && document.activeElement !== dailyGoalInput) {
+        dailyGoalInput.value = String(goal);
+      }
+      if (goalDecBtn) goalDecBtn.disabled = goal <= MIN_DAILY_GOAL;
+      if (goalIncBtn) goalIncBtn.disabled = goal >= MAX_DAILY_GOAL;
+      if (examDateInput && document.activeElement !== examDateInput) {
+        examDateInput.value = goalSettings.examDate;
+      }
+      if (clearExamDateBtn) clearExamDateBtn.hidden = !goalSettings.examDate;
+
+      if (!examPacingNote || !examPacingText || !applyPacingBtn) return;
+      if (!goalSettings.examDate) {
+        examPacingNote.hidden = true;
+        return;
+      }
+      const unmastered = Math.max(0, stats.total - stats.mastered);
+      const pacing = computeDailyPacing(unmastered, goalSettings.examDate, daily.day);
+      examPacingNote.hidden = false;
+      if (!pacing) {
+        examPacingText.textContent = 'A megadott vizsgadátum már elmúlt vagy mai.';
+        applyPacingBtn.hidden = true;
+        return;
+      }
+      if (unmastered === 0) {
+        examPacingText.textContent = `${pacing.daysLeft} nap van hátra. Minden kérdést elsajátítottál, elég a napi ${goal} ismétlés.`;
+        applyPacingBtn.hidden = true;
+        return;
+      }
+      const capNote = pacing.perDay > MAX_DAILY_GOAL ? ` (napi maximum: ${MAX_DAILY_GOAL})` : '';
+      examPacingText.textContent = `${pacing.daysLeft} nap van hátra · ${unmastered} nem elsajátított kérdéshez ajánlott: ${pacing.perDay} kérdés/nap${capNote}.` + (remainingGoal > 0 ? '' : ' Mai cél kész.');
+      applyPacingBtn.hidden = pacing.suggestedGoal === goal;
+      applyPacingBtn.textContent = `Beállítás: ${pacing.suggestedGoal} / nap`;
+      applyPacingBtn.dataset.suggestedGoal = String(pacing.suggestedGoal);
+    }
+
     function renderTelemetry() {
+      ensureCurrentDay();
       const stats = computeStats(allQuestions, progress, Date.now());
       const pct = stats.total > 0 ? Math.round((stats.mastered / stats.total) * 100) : 0;
-      const acc = sessionAnswered > 0 ? Math.round((sessionCorrect / sessionAnswered) * 100) : 0;
+      const acc = daily.answered > 0 ? Math.round((daily.correct / daily.answered) * 100) : 0;
 
       statMastered.textContent = `${stats.mastered} / ${stats.total}`;
       statMasteredSub.textContent = `${pct}% kész`;
       statDue.textContent = String(stats.dueCount);
       statDueSub.textContent = `${stats.weakCount} gyenge pont`;
-      statSession.textContent = String(sessionAnswered);
+      statSession.textContent = String(daily.answered);
       statAccuracy.textContent = `${acc}%`;
-      statAccuracySub.textContent = `${sessionCorrect} helyes ma`;
+      statAccuracySub.textContent = `${daily.correct} helyes ma`;
+      renderGoalCard(stats);
 
       weakCountBadge.textContent = String(stats.weakCount);
       weakCountBadge.classList.toggle('has-weak', stats.weakCount > 0);
@@ -807,13 +1037,7 @@
         btn.type = 'button';
         btn.className = 'btn-secondary';
         btn.textContent = 'Gyakorlás';
-        btn.addEventListener('click', () => {
-          activeTopic = item.topic;
-          activeMode = 'topic';
-          syncFilterControls();
-          showNextQuestion();
-          switchView('practice');
-        });
+        btn.addEventListener('click', () => startTopic(item.topic));
 
         head.appendChild(nameWrap);
         head.appendChild(btn);
@@ -902,16 +1126,17 @@
       const rec = progress[q.id];
       const yrs = Array.isArray(q.years) ? q.years.slice().sort((a, b) => b - a).join(', ') : '';
       const sourceText = q.source === 'predicted' ? 'Várható kérdés (2027+)' : `OSZTV ${yrs}`;
+      const hasWarningPill = Boolean(rec && rec.seen && (!rec.lastCorrect || rec.lastConf === 'low'));
       const statusText = !rec || !rec.seen
         ? 'Új kérdés'
-        : !rec.lastCorrect
-          ? 'Korábbi hiba'
-          : rec.lastConf === 'low'
-            ? 'Korábban tippelt'
-            : `Ismétlés #${rec.reps}`;
+        : hasWarningPill
+          ? ''
+          : `Ismétlés #${rec.reps}`;
 
       if (quizMetaLine) {
-        quizMetaLine.textContent = [sourceText, q.topic, statusText].join(' · ');
+        quizMetaLine.textContent = statusText
+          ? [sourceText, q.topic, statusText].join(' · ')
+          : [sourceText, q.topic].join(' · ');
       }
 
       quizMeta.textContent = '';
@@ -1008,7 +1233,9 @@
         quizExplanationBox.hidden = true;
         quizExplanationDetails.hidden = true;
         quizFeedbackSchedule.hidden = true;
-        announce('Válassz legalább egy opciót.');
+        showNotice('Válassz legalább egy opciót, vagy nyomd meg a Nem tudom gombot.', 'error');
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        quizFeedback.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
         return;
       }
 
@@ -1018,9 +1245,18 @@
       progress[activeQuestion.id] = updatedRec;
       saveProgress();
 
-      sessionAnswered += 1;
-      if (res.isCorrect) sessionCorrect += 1;
+      ensureCurrentDay();
+      daily.answered += 1;
+      if (res.isCorrect) daily.correct += 1;
+      const hitGoalNow = daily.answered >= goalSettings.dailyGoal && daily.celebratedDay !== daily.day;
+      if (hitGoalNow) {
+        daily.celebratedDay = daily.day;
+      }
+      saveDailyState();
       renderTelemetry();
+      if (hitGoalNow) {
+        showNotice(`Elérted a mai tanulási célt (${goalSettings.dailyGoal} kérdés)!`, 'ok');
+      }
       updateDeckLabels(getActivePool().length);
 
       const cards = quizOptions.querySelectorAll('.option-card');
@@ -1108,11 +1344,36 @@
       }
     }
 
-    function exportProgressJson() {
+    async function exportProgressJson() {
       const payload = JSON.stringify({
         exportedAt: new Date().toISOString(),
         progress,
+        goal: goalSettings,
       }, null, 2);
+      const cap = root.Capacitor;
+      const plugins = cap && cap.Plugins ? cap.Plugins : null;
+      if (isNativeAndroid() && plugins && plugins.Filesystem && plugins.Share) {
+        try {
+          const written = await plugins.Filesystem.writeFile({
+            path: 'szakmasztar-haladas.json',
+            data: payload,
+            directory: 'CACHE',
+            encoding: 'utf8',
+          });
+          await plugins.Share.share({
+            title: 'Szakma Sztár haladás',
+            text: 'Elmentett tanulási haladás (JSON).',
+            url: written.uri,
+            dialogTitle: 'Haladás mentése vagy megosztása',
+          });
+          showNotice('Haladás előkészítve megosztásra.', 'ok');
+          return;
+        } catch (err) {
+          const msg = err && err.message ? String(err.message).toLowerCase() : '';
+          if (msg.includes('cancel')) return;
+          // Fall through to standard download if plugin share fails.
+        }
+      }
       const blob = new Blob([payload], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -1128,7 +1389,50 @@
     // Event bindings
     for (const btn of navButtons) {
       btn.addEventListener('click', () => {
-        switchView(btn.dataset.navView);
+        switchView(btn.dataset.navView, { push: true, focusHeading: true });
+      });
+    }
+
+    function updateDailyGoal(nextVal) {
+      goalSettings.dailyGoal = clampDailyGoal(nextVal);
+      if (daily.answered < goalSettings.dailyGoal) {
+        daily.celebratedDay = '';
+        saveDailyState();
+      }
+      saveGoalSettings();
+      if (dailyGoalInput) dailyGoalInput.value = String(goalSettings.dailyGoal);
+      renderTelemetry();
+    }
+
+    if (goalDecBtn) {
+      goalDecBtn.addEventListener('click', () => updateDailyGoal(goalSettings.dailyGoal - 5));
+    }
+    if (goalIncBtn) {
+      goalIncBtn.addEventListener('click', () => updateDailyGoal(goalSettings.dailyGoal + 5));
+    }
+    if (dailyGoalInput) {
+      dailyGoalInput.addEventListener('change', () => updateDailyGoal(dailyGoalInput.value));
+    }
+    if (examDateInput) {
+      examDateInput.addEventListener('change', () => {
+        const val = examDateInput.value;
+        goalSettings.examDate = parseDateKeyUtc(val) !== null ? val : '';
+        saveGoalSettings();
+        renderTelemetry();
+      });
+    }
+    if (clearExamDateBtn) {
+      clearExamDateBtn.addEventListener('click', () => {
+        goalSettings.examDate = '';
+        if (examDateInput) examDateInput.value = '';
+        saveGoalSettings();
+        renderTelemetry();
+      });
+    }
+    if (applyPacingBtn) {
+      applyPacingBtn.addEventListener('click', () => {
+        const suggested = Number(applyPacingBtn.dataset.suggestedGoal);
+        if (Number.isFinite(suggested)) updateDailyGoal(suggested);
       });
     }
 
@@ -1205,7 +1509,7 @@
       activeMode = 'interleaved';
       syncFilterControls();
       showNextQuestion();
-      switchView('practice');
+      switchView('practice', { push: true, focusHeading: true });
     });
 
     practiceWeakBtn.addEventListener('click', () => {
@@ -1213,7 +1517,7 @@
       activeTopic = 'all';
       syncFilterControls();
       showNextQuestion();
-      switchView('practice');
+      switchView('practice', { push: true, focusHeading: true });
     });
 
     clearFiltersBtn.addEventListener('click', resetAllFilters);
@@ -1248,6 +1552,10 @@
         }
         progress = res.progress;
         saveProgress();
+        if (res.goal) {
+          goalSettings = res.goal;
+          saveGoalSettings();
+        }
         showNextQuestion();
         if (activeView === 'topics') renderTopicsView();
         const extra = res.skippedCount > 0 ? ` (${res.skippedCount} ismeretlen bejegyzés kihagyva)` : '';
@@ -1259,15 +1567,16 @@
 
     resetConfirmBtn.addEventListener('click', () => {
       progress = {};
-      sessionAnswered = 0;
-      sessionCorrect = 0;
+      daily = freshDailyState();
       saveProgress();
+      saveDailyState();
       if (resetDialog && resetDialog.open) resetDialog.close();
       resetAllFilters();
       showNotice('A tanulási haladás törölve lett ebből a böngészőből.', 'ok');
     });
 
     window.addEventListener('keydown', (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (activeView !== 'practice' || document.querySelector('dialog[open]')) return;
 
       const target = e.target;
@@ -1313,12 +1622,49 @@
       }
     });
 
+    function handleHistoryChange() {
+      const h = window.location.hash.replace(/^#/, '');
+      const next = VALID_VIEWS.has(h) ? h : 'practice';
+      if (next !== activeView) {
+        switchView(next, { push: false, focusHeading: true });
+      }
+    }
+    window.addEventListener('popstate', handleHistoryChange);
+    window.addEventListener('hashchange', handleHistoryChange);
+
+    if (isNativeAndroid() && root.Capacitor && root.Capacitor.Plugins && root.Capacitor.Plugins.App) {
+      root.Capacitor.Plugins.App.addListener('backButton', () => {
+        const openDialog = document.querySelector('dialog[open]');
+        if (openDialog && typeof openDialog.close === 'function') {
+          openDialog.close();
+          return;
+        }
+        if (activeView === 'practice' && focusMode) {
+          applyFocusMode(false);
+          if (focusToggleBtn) focusToggleBtn.focus({ preventScroll: true });
+          return;
+        }
+        if (activeView !== 'practice') {
+          switchView('practice', { push: false, focusHeading: true });
+          return;
+        }
+        root.Capacitor.Plugins.App.exitApp();
+      });
+    }
+
+    if ('serviceWorker' in navigator && !isNativeAndroid() && /^https?:$/.test(window.location.protocol)) {
+      const registerSw = () => navigator.serviceWorker.register('./sw.js').catch(() => {});
+      if (document.readyState === 'complete') registerSw();
+      else window.addEventListener('load', registerSw, { once: true });
+    }
+
     const initialHash = window.location.hash.replace(/^#/, '');
     showNextQuestion();
     renderTopicsView();
     if (VALID_VIEWS.has(initialHash)) {
-      switchView(initialHash);
+      switchView(initialHash, { push: false, focusHeading: false });
     } else {
+      document.title = VIEW_TITLES.practice;
       syncActionBarVisibility();
       applyFocusMode(focusMode);
     }

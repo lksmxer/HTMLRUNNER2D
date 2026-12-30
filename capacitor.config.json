@@ -1,0 +1,19 @@
+{
+  "appId": "com.lksmxer.szakmasztar",
+  "appName": "Szakma Sztár",
+  "webDir": "www",
+  "backgroundColor": "#f6f7f2",
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": false,
+    "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 400,
+      "launchAutoHide": true,
+      "backgroundColor": "#f6f7f2",
+      "showSpinner": false
+    }
+  }
+}
