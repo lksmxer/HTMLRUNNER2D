@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: LicenseRef-MITNC-1.1
 // Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
 // Cache-first offline Service Worker for Szakma Sztar Gyakorlo.
-const CACHE_NAME = 'szakmasztar-v1';
+const CACHE_NAME = 'szakmasztar-v2';
 const PRECACHE_URLS = [
   './',
   './index.html',
@@ -9,6 +9,7 @@ const PRECACHE_URLS = [
   './theme.js',
   './learn.js',
   './questions.js',
+  './questions-rendszer.js',
   './manifest.json',
   './fonts/fonts.css',
   './fonts/plus-jakarta-sans-latin.woff2',

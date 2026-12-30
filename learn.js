@@ -8,12 +8,32 @@
   const BREAK_CUE_KEY = 'szakmasztar_break_cue_v1';
   const DAILY_KEY = 'szakmasztar_daily_v1';
   const GOAL_KEY = 'szakmasztar_goal_v1';
+  const TRACK_KEY = 'szakmasztar_track_v1';
   const MIN_MS = 60 * 1000;
   const EYE_BREAK_MS = 20 * 60 * 1000;
   const MAX_INTERVAL_MIN = 45 * 24 * 60;
   const DEFAULT_DAILY_GOAL = 20;
   const MIN_DAILY_GOAL = 10;
   const MAX_DAILY_GOAL = 100;
+
+  const EXAM_TRACKS = {
+    infokomm: {
+      id: 'infokomm',
+      label: 'Infokommunikációs hálózatépítő és -üzemeltető',
+      shortLabel: 'Infokomm. hálózatépítő',
+      searchPlaceholder: 'Pl. OSPF, VLAN, Kirchhoff, dióda...',
+    },
+    rendszeruzemelteto: {
+      id: 'rendszeruzemelteto',
+      label: 'Informatikai rendszer- és alkalmazás-üzemeltető technikus',
+      shortLabel: 'Informatikai rendszerüzemeltető',
+      searchPlaceholder: 'Pl. VLAN, Active Directory, Linux, felhő, SQL...',
+    },
+  };
+
+  function normalizeTrackId(id) {
+    return Object.prototype.hasOwnProperty.call(EXAM_TRACKS, id) ? id : 'infokomm';
+  }
 
   function isWeakRecord(rec) {
     if (!rec) return false;
@@ -372,10 +392,13 @@
     STORAGE_KEY,
     DAILY_KEY,
     GOAL_KEY,
+    TRACK_KEY,
+    EXAM_TRACKS,
     EYE_BREAK_MS,
     DEFAULT_DAILY_GOAL,
     MIN_DAILY_GOAL,
     MAX_DAILY_GOAL,
+    normalizeTrackId,
     isWeakRecord,
     localDateKey,
     clampDailyGoal,
@@ -401,8 +424,33 @@
   if (typeof document === 'undefined') return;
 
   document.addEventListener('DOMContentLoaded', () => {
-    const allQuestions = Array.isArray(root.SZAKMASZTAR_QUESTIONS) ? root.SZAKMASZTAR_QUESTIONS : [];
-    const validIds = new Set(allQuestions.map((q) => q.id));
+    const trackBanks = {
+      infokomm: Array.isArray(root.SZAKMASZTAR_QUESTIONS) ? root.SZAKMASZTAR_QUESTIONS : [],
+      rendszeruzemelteto: Array.isArray(root.SZAKMASZTAR_RENDSZER_QUESTIONS) ? root.SZAKMASZTAR_RENDSZER_QUESTIONS : [],
+    };
+    const validIds = new Set();
+    for (const bank of Object.values(trackBanks)) {
+      for (const q of bank) validIds.add(q.id);
+    }
+
+    function readTrackPref() {
+      try {
+        return normalizeTrackId(localStorage.getItem(TRACK_KEY));
+      } catch {
+        return 'infokomm';
+      }
+    }
+
+    function writeTrackPref(id) {
+      try {
+        localStorage.setItem(TRACK_KEY, id);
+      } catch {
+        // Storage unavailable; keep selection in memory only.
+      }
+    }
+
+    let activeTrack = readTrackPref();
+    let allQuestions = trackBanks[activeTrack] || [];
 
     const VALID_VIEWS = new Set(['practice', 'topics', 'progress', 'settings']);
     const viewSections = {
@@ -412,6 +460,8 @@
       settings: document.getElementById('view-settings'),
     };
     const navButtons = Array.from(document.querySelectorAll('[data-nav-view]'));
+    const trackSwitcherBar = document.getElementById('trackSwitcherBar');
+    const trackButtons = Array.from(document.querySelectorAll('.track-btn[data-track]'));
     const practiceActionBar = document.getElementById('practiceActionBar');
     const siteFooter = document.getElementById('siteFooter');
     const desktopDueBadge = document.getElementById('desktopDueBadge');
@@ -457,6 +507,7 @@
     const btnDontKnow = document.getElementById('btnDontKnow');
     const btnNextQuestion = document.getElementById('btnNextQuestion');
 
+    const searchLabel = document.getElementById('searchLabel');
     const searchInput = document.getElementById('searchInput');
     const clearSearchBtn = document.getElementById('clearSearchBtn');
     const sourcePills = Array.from(document.querySelectorAll('.chip-btn[data-source]'));
@@ -491,6 +542,7 @@
     const importFileInput = document.getElementById('importFileInput');
     const resetConfirmBtn = document.getElementById('confirmResetBtn');
     const resetDialog = document.getElementById('resetDialog');
+    const aboutSummary = document.getElementById('aboutSummary');
     const statusNotice = document.getElementById('statusNotice');
     const liveAnnouncer = document.getElementById('liveAnnouncer');
 
@@ -711,6 +763,65 @@
       const show = activeView === 'practice' && activeQuestion !== null;
       practiceActionBar.hidden = !show;
       siteFooter.classList.toggle('has-action-bar', show);
+      if (viewSections.practice) {
+        viewSections.practice.classList.toggle('no-action-bar', !show);
+      }
+      if (trackSwitcherBar) {
+        trackSwitcherBar.hidden = activeView === 'settings';
+        trackSwitcherBar.classList.toggle('is-wide', activeView === 'topics' || activeView === 'progress');
+      }
+    }
+
+    function updateAboutSummary() {
+      if (!aboutSummary) return;
+      const infoCount = trackBanks.infokomm.length;
+      const ruCount = trackBanks.rendszeruzemelteto.length;
+      const total = infoCount + ruCount;
+      aboutSummary.textContent = `Készítette: Erdővölgyi Bendegúz. Összesen ${total} kérdés két vizsgasorban: Infokommunikációs hálózatépítő (${infoCount}) és Informatikai rendszer- és alkalmazás-üzemeltető technikus (${ruCount}), mindegyikhez magyar magyarázattal.`;
+    }
+
+    function formatViewTitle(view) {
+      const base = VIEW_TITLES[view] || VIEW_TITLES.practice;
+      const track = EXAM_TRACKS[activeTrack];
+      return track ? `${base} | ${track.shortLabel}` : base;
+    }
+
+    function syncTrackUi() {
+      const track = EXAM_TRACKS[activeTrack] || EXAM_TRACKS.infokomm;
+      for (const btn of trackButtons) {
+        btn.setAttribute('aria-pressed', btn.dataset.track === activeTrack ? 'true' : 'false');
+      }
+      if (searchLabel) {
+        searchLabel.textContent = `Keresés a ${allQuestions.length} kérdésben`;
+      }
+      if (searchInput && track.searchPlaceholder) {
+        searchInput.placeholder = track.searchPlaceholder;
+      }
+      document.title = formatViewTitle(activeView);
+    }
+
+    function switchTrack(nextTrackId, opts = {}) {
+      const { announceChange = true } = opts;
+      const normalized = normalizeTrackId(nextTrackId);
+      if (normalized === activeTrack) return;
+      activeTrack = normalized;
+      writeTrackPref(activeTrack);
+      allQuestions = trackBanks[activeTrack] || [];
+      activeTopic = 'all';
+      activeMode = 'interleaved';
+      activeSource = 'all';
+      searchQuery = '';
+      if (searchInput) searchInput.value = '';
+      lastQuestionId = null;
+      lastTopic = null;
+      syncTrackUi();
+      syncFilterControls();
+      showNextQuestion();
+      renderTopicsView();
+      if (announceChange) {
+        const track = EXAM_TRACKS[activeTrack];
+        announce(`Vizsgasor váltva: ${track.label} (${allQuestions.length} kérdés).`);
+      }
     }
 
     function applyFocusMode(on) {
@@ -770,7 +881,7 @@
           btn.removeAttribute('aria-current');
         }
       }
-      document.title = VIEW_TITLES[target] || VIEW_TITLES.practice;
+      document.title = formatViewTitle(target);
       if (target === 'topics') {
         renderTopicsView();
       } else if (target === 'progress') {
@@ -845,7 +956,7 @@
         searchResultsPanel.hidden = false;
         searchResultsCount.textContent = `${pool.length} találat`;
         startSearchDeckBtn.disabled = pool.length === 0;
-        startSearchDeckBtn.textContent = pool.length > 0 ? `Találatok gyakorlása (${pool.length})` : 'Nincs találat';
+        startSearchDeckBtn.textContent = pool.length > 0 ? 'Találatok gyakorlása' : 'Nincs találat';
 
         searchPreviewList.textContent = '';
         for (const q of pool.slice(0, 8)) {
@@ -1006,6 +1117,7 @@
       renderGoalCard(stats);
 
       weakCountBadge.textContent = String(stats.weakCount);
+      weakCountBadge.hidden = stats.weakCount === 0;
       weakCountBadge.classList.toggle('has-weak', stats.weakCount > 0);
 
       desktopDueBadge.textContent = String(stats.dueCount);
@@ -1074,7 +1186,7 @@
         activeQuestion = null;
         quizCard.hidden = true;
         emptyBanner.hidden = false;
-        emptyBannerText.textContent = 'A kérdésbank (questions.js) nem töltődött be.';
+        emptyBannerText.textContent = 'A kiválasztott kérdésbank nem töltődött be.';
         emptyActionBtn.hidden = true;
         updateDeckLabels(0);
         syncActionBarVisibility();
@@ -1227,14 +1339,14 @@
         : Array.from(quizOptions.querySelectorAll('input:checked')).map((el) => parseInt(el.value, 10));
 
       if (!skipSelection && checked.length === 0) {
-        quizFeedback.hidden = false;
-        quizFeedback.className = 'quiz-feedback is-wrong';
         quizFeedbackTitle.textContent = '';
         quizFeedbackTitle.appendChild(makeIconSvg('warn'));
         quizFeedbackTitle.appendChild(document.createTextNode('Válassz legalább egy opciót, vagy nyomd meg a Nem tudom gombot.'));
         quizExplanationBox.hidden = true;
         quizExplanationDetails.hidden = true;
         quizFeedbackSchedule.hidden = true;
+        quizFeedback.className = 'quiz-feedback is-wrong';
+        quizFeedback.hidden = false;
         showNotice('Válassz legalább egy opciót, vagy nyomd meg a Nem tudom gombot.', 'error');
         const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         quizFeedback.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
@@ -1293,27 +1405,21 @@
         }
       });
 
-      quizFeedback.hidden = false;
-      quizFeedback.className = res.isCorrect ? 'quiz-feedback is-correct' : 'quiz-feedback is-wrong';
       quizFeedbackTitle.textContent = '';
       quizFeedbackTitle.appendChild(makeIconSvg(res.isCorrect ? 'check' : 'cross'));
 
       const correctLabels = activeQuestion.correct.map((i) => `${i + 1}.`).join(', ');
+      let announceLabel = '';
       if (res.isCorrect) {
-        const label = confidence === 'low' ? 'Helyes válasz (tippként jelölve, hamarabb visszakérdezzük).' : 'Helyes válasz!';
-        quizFeedbackTitle.appendChild(document.createTextNode(label));
-        announce(label);
+        announceLabel = confidence === 'low' ? 'Helyes válasz (tippként jelölve, hamarabb visszakérdezzük).' : 'Helyes válasz!';
       } else if (skipSelection) {
-        const label = `Megoldás megmutatva. Helyes: ${correctLabels}`;
-        quizFeedbackTitle.appendChild(document.createTextNode(label));
-        announce(label);
+        announceLabel = `Megoldás megmutatva. Helyes: ${correctLabels}`;
       } else {
-        const label = confidence === 'high'
+        announceLabel = confidence === 'high'
           ? `Hibás válasz. Helyes: ${correctLabels} (hamarosan újra kérdezzük).`
           : `Hibás válasz. Helyes: ${correctLabels}`;
-        quizFeedbackTitle.appendChild(document.createTextNode(label));
-        announce(label);
       }
+      quizFeedbackTitle.appendChild(document.createTextNode(announceLabel));
 
       if (activeQuestion.explanation) {
         if (res.isCorrect) {
@@ -1334,6 +1440,10 @@
       quizFeedbackSchedule.textContent = `Következő ismétlés: ${formatIntervalHu(updatedRec.intervalMin)}`;
       quizFeedbackSchedule.hidden = false;
 
+      quizFeedback.className = res.isCorrect ? 'quiz-feedback is-correct' : 'quiz-feedback is-wrong';
+      quizFeedback.hidden = false;
+      announce(announceLabel);
+
       btnSubmitHigh.hidden = true;
       btnSubmitLow.hidden = true;
       btnDontKnow.hidden = true;
@@ -1349,6 +1459,7 @@
     async function exportProgressJson() {
       const payload = JSON.stringify({
         exportedAt: new Date().toISOString(),
+        track: activeTrack,
         progress,
         goal: goalSettings,
       }, null, 2);
@@ -1661,12 +1772,19 @@
     }
 
     const initialHash = window.location.hash.replace(/^#/, '');
+    for (const btn of trackButtons) {
+      btn.addEventListener('click', () => {
+        switchTrack(btn.dataset.track, { announceChange: true });
+      });
+    }
+    updateAboutSummary();
+    syncTrackUi();
     showNextQuestion();
     renderTopicsView();
     if (VALID_VIEWS.has(initialHash)) {
       switchView(initialHash, { push: false, focusHeading: false });
     } else {
-      document.title = VIEW_TITLES.practice;
+      document.title = formatViewTitle('practice');
       syncActionBarVisibility();
       applyFocusMode(focusMode);
     }

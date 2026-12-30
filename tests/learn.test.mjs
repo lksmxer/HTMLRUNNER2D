@@ -10,6 +10,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, '..');
 
 const { SZAKMASZTAR_QUESTIONS } = require(path.join(repoRoot, 'questions.js'));
+const { SZAKMASZTAR_RENDSZER_QUESTIONS } = require(path.join(repoRoot, 'questions-rendszer.js'));
 const LearnCore = require(path.join(repoRoot, 'learn.js'));
 
 test('question bank covers 2016-2026 past exams plus predicted 2027+ questions with unique options and explanations', () => {
@@ -72,6 +73,75 @@ test('question bank covers 2016-2026 past exams plus predicted 2027+ questions w
   }
   assert.equal(examCount, 593);
   assert.equal(predictedCount, 137);
+});
+
+test('rendszeruzemelteto question bank has 974 unique questions with valid schema, 9 exam years, 6 topics, and global ID uniqueness', () => {
+  assert.ok(Array.isArray(SZAKMASZTAR_RENDSZER_QUESTIONS));
+  assert.equal(SZAKMASZTAR_RENDSZER_QUESTIONS.length, 974, `expected 974 questions, got ${SZAKMASZTAR_RENDSZER_QUESTIONS.length}`);
+
+  const globalIds = new Set(SZAKMASZTAR_QUESTIONS.map((q) => q.id));
+  const yearsFound = new Set();
+  const topicsFound = new Set();
+  let predictedCount = 0;
+  let examCount = 0;
+
+  for (const q of SZAKMASZTAR_RENDSZER_QUESTIONS) {
+    assert.ok(q.id && typeof q.id === 'string');
+    assert.ok(!globalIds.has(q.id), `duplicate/colliding id: ${q.id}`);
+    globalIds.add(q.id);
+
+    assert.ok(typeof q.topic === 'string' && q.topic.length >= 3);
+    topicsFound.add(q.topic);
+    assert.ok(typeof q.prompt === 'string' && q.prompt.length >= 10, `short prompt in ${q.id}`);
+    assert.ok(!q.prompt.includes('—'), `em dash in prompt for ${q.id}`);
+    assert.ok(Array.isArray(q.options) && q.options.length >= 2, `options missing in ${q.id}`);
+
+    const seenOpts = new Set();
+    for (const opt of q.options) {
+      assert.ok(typeof opt === 'string' && opt.trim().length > 0, `empty option in ${q.id}`);
+      assert.ok(!opt.includes('—'), `em dash in option for ${q.id}`);
+      const norm = opt.trim().toLowerCase();
+      assert.ok(!seenOpts.has(norm), `duplicate option in ${q.id}: ${opt}`);
+      seenOpts.add(norm);
+    }
+
+    assert.ok(typeof q.explanation === 'string' && q.explanation.trim().length >= 25, `missing/short explanation in ${q.id}`);
+    assert.ok(!q.explanation.includes('—'), `em dash in explanation for ${q.id}`);
+    assert.ok(!q.explanation.includes('--'), `double hyphen in explanation for ${q.id}`);
+
+    assert.ok(Array.isArray(q.correct) && q.correct.length > 0 && q.correct.length < q.options.length, `bad correct array in ${q.id}`);
+    for (const idx of q.correct) {
+      assert.ok(Number.isInteger(idx) && idx >= 0 && idx < q.options.length, `bad index in ${q.id}`);
+    }
+    assert.equal(q.multi, q.correct.length > 1, `bad multi flag in ${q.id}`);
+
+    if (q.source === 'predicted') {
+      predictedCount += 1;
+    } else {
+      assert.equal(q.source, 'exam');
+      examCount += 1;
+      for (const y of q.years) {
+        if (typeof y === 'number') yearsFound.add(y);
+      }
+    }
+  }
+
+  for (const year of [2016, 2017, 2019, 2020, 2022, 2023, 2024, 2025, 2026]) {
+    assert.ok(yearsFound.has(year), `missing exam year ${year}`);
+  }
+  assert.equal(topicsFound.size, 6, `expected 6 topics, got ${topicsFound.size}`);
+  assert.equal(examCount, 914);
+  assert.equal(predictedCount, 60);
+});
+
+test('LearnCore exam track helpers expose both tracks and normalize unknown IDs safely', () => {
+  assert.equal(LearnCore.TRACK_KEY, 'szakmasztar_track_v1');
+  assert.ok(LearnCore.EXAM_TRACKS.infokomm);
+  assert.ok(LearnCore.EXAM_TRACKS.rendszeruzemelteto);
+  assert.equal(LearnCore.normalizeTrackId('infokomm'), 'infokomm');
+  assert.equal(LearnCore.normalizeTrackId('rendszeruzemelteto'), 'rendszeruzemelteto');
+  assert.equal(LearnCore.normalizeTrackId('unknown-track'), 'infokomm');
+  assert.equal(LearnCore.normalizeTrackId(null), 'infokomm');
 });
 
 test('scheduleReview implements confidence-weighted SRS and hypercorrection intervals', () => {
@@ -258,6 +328,7 @@ test('repo satisfies offline PWA, Capacitor APK, audit cleanup, attribution, and
   for (const required of [
     'manifest.json',
     'sw.js',
+    'questions-rendszer.js',
     'LICENSE',
     '.well-known/tdmrep.json',
     'docs/screenshots/practice-light.png',
@@ -296,7 +367,7 @@ test('repo satisfies offline PWA, Capacitor APK, audit cleanup, attribution, and
     assert.ok(srcText.includes('Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE'), `missing Rights-Reserved header in ${src}`);
   }
 
-  const files = ['index.html', 'styles.css', 'theme.js', 'learn.js', 'questions.js', 'README.md', 'DESIGN.md'];
+  const files = ['index.html', 'styles.css', 'theme.js', 'learn.js', 'questions.js', 'questions-rendszer.js', 'README.md', 'DESIGN.md'];
   for (const name of files) {
     const content = fs.readFileSync(path.join(repoRoot, name), 'utf8');
     assert.ok(!content.includes('—'), `em dash found in ${name}`);
@@ -307,11 +378,21 @@ test('repo satisfies offline PWA, Capacitor APK, audit cleanup, attribution, and
     if (name === 'index.html' || name === 'README.md' || name === 'DESIGN.md') {
       assert.ok(!/htmlrunner2d/i.test(content), `stale HTMLRUNNER2D ref found in ${name}`);
     }
-    if (name !== 'questions.js' && name !== 'README.md' && name !== 'DESIGN.md') {
+    if (name !== 'questions.js' && name !== 'questions-rendszer.js' && name !== 'README.md' && name !== 'DESIGN.md') {
       assert.ok(!/\balert\s*\(/.test(content), `alert() in ${name}`);
       assert.ok(!/\bconfirm\s*\(/.test(content), `confirm() in ${name}`);
     }
   }
+
+  const themeContent = fs.readFileSync(path.join(repoRoot, 'theme.js'), 'utf8');
+  assert.ok(/<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 64 64">.*SZ<\/text><\/svg>/.test(themeContent), 'theme.js favicon builder must output a full SVG data URI');
+
+  const swContent = fs.readFileSync(path.join(repoRoot, 'sw.js'), 'utf8');
+  assert.ok(swContent.includes("CACHE_NAME = 'szakmasztar-v2'"), 'sw.js cache version should be szakmasztar-v2');
+  assert.ok(swContent.includes("'./questions-rendszer.js'"), 'sw.js must precache questions-rendszer.js');
+
+  const prepareContent = fs.readFileSync(path.join(repoRoot, 'scripts/prepare-web.mjs'), 'utf8');
+  assert.ok(prepareContent.includes("'questions-rendszer.js'"), 'prepare-web.mjs must stage questions-rendszer.js');
 
   const indexContent = fs.readFileSync(path.join(repoRoot, 'index.html'), 'utf8');
   assert.ok(indexContent.includes('Erdővölgyi Bendegúz'));
@@ -321,6 +402,14 @@ test('repo satisfies offline PWA, Capacitor APK, audit cleanup, attribution, and
   assert.ok(indexContent.includes('<meta name="color-scheme"'), 'color-scheme meta tag missing');
   assert.ok(indexContent.includes('<meta name="tdm-reservation" content="1">'), 'TDMRep meta tag missing');
   assert.ok(indexContent.includes('https://github.com/lksmxer/szakmasztar-gyakorlo'), 'updated repo URL missing in index.html');
+  assert.ok(indexContent.includes('src="questions-rendszer.js"'), 'questions-rendszer.js script missing in index.html');
+  assert.ok(indexContent.includes('id="trackSwitcherBar"'), 'trackSwitcherBar missing in index.html');
+  assert.ok(indexContent.includes('data-track="infokomm"'), 'infokomm track button missing in index.html');
+  assert.ok(indexContent.includes('data-track="rendszeruzemelteto"'), 'rendszeruzemelteto track button missing in index.html');
+  assert.ok(indexContent.includes('id="weakCountBadge" class="seg-count" hidden'), 'weakCountBadge should start hidden');
+  assert.ok(/<div id="quizFeedback" class="quiz-feedback" hidden>/.test(indexContent), 'quizFeedback should not carry redundant aria-live');
+  const dlMatch = indexContent.match(/<dl class="metrics-grid"[\s\S]*?<\/dl>/);
+  assert.ok(dlMatch && !/<p\b/i.test(dlMatch[0]), 'metrics-grid <dl> must not contain <p> children');
   assert.ok(indexContent.includes('href="fonts/fonts.css"'), 'local fonts.css link missing');
   assert.ok(!indexContent.includes('fonts.googleapis.com'), 'external Google Fonts link should be removed');
   assert.ok(indexContent.includes('href="manifest.json"'), 'PWA manifest link missing');
@@ -337,6 +426,10 @@ test('repo satisfies offline PWA, Capacitor APK, audit cleanup, attribution, and
   assert.ok(learnContent.includes('isWeakRecord'), 'shared isWeakRecord helper missing');
 
   const cssContent = fs.readFileSync(path.join(repoRoot, 'styles.css'), 'utf8');
+  assert.ok(cssContent.includes('.visually-hidden {'), '.visually-hidden must not lift clip on :focus-within/:active');
+  assert.ok(!cssContent.includes(':not(:focus-within, :active)'), 'legacy visually-hidden exception must be removed');
+  assert.ok(/\.status-toast\s*\{[\s\S]*?border-radius:\s*20px;/.test(cssContent), '.status-toast must use 20px border-radius');
+  assert.ok(cssContent.includes('.track-switcher {'), '.track-switcher CSS missing');
   for (const accent of ['purple', 'blue', 'sage', 'terracotta']) {
     assert.ok(cssContent.includes(`[data-accent="${accent}"].dark`), `missing ${accent} dark palette`);
     assert.ok(cssContent.includes(`[data-accent="${accent}"].light`), `missing ${accent} light palette`);

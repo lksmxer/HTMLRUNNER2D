@@ -2,7 +2,7 @@
 
 # Szakma Sztár Gyakorló
 
-Ingyenes, teljesen offline működő adaptív vizsgafelkészítő az **Infokommunikációs hálózatépítő és -üzemeltető** Szakma Sztár (OSZTV) írásbeli vizsgához, 730 kérdéssel és részletes magyar magyarázatokkal.
+Ingyenes, teljesen offline működő adaptív vizsgafelkészítő két Szakma Sztár (OSZTV) írásbeli vizsgához (**Infokommunikációs hálózatépítő és -üzemeltető** és **Informatikai rendszer- és alkalmazás-üzemeltető technikus**), összesen **1704 kérdéssel** és részletes magyar magyarázatokkal.
 
 [![Latest Release](https://img.shields.io/github/v/release/lksmxer/szakmasztar-gyakorlo?style=flat-square&color=346334&labelColor=11140f)](https://github.com/lksmxer/szakmasztar-gyakorlo/releases/latest)
 [![Deploy Pages](https://github.com/lksmxer/szakmasztar-gyakorlo/actions/workflows/static.yml/badge.svg)](https://github.com/lksmxer/szakmasztar-gyakorlo/actions/workflows/static.yml)
@@ -26,10 +26,11 @@ A legtöbb vizsgafelkészítő oldal reklámokkal teli, belépést kér vagy int
 
 ## Fő funkciók
 
+- **Vizsgasor választó:** egyetlen érintéssel válthatsz az **Infokomm. hálózatépítő** (730 kérdés) és az **Informatikai rendszerüzemeltető** (974 kérdés) vizsgasor között. A haladás és az időzítések mindkét vizsgasorban közösen, egyedileg azonosítva maradnak meg (`localStorage`).
 - **Gyakorlás:** három tanulási mód (**Vegyes**, **Gyenge pontok**, **Friss (2025+)**), magabiztossággal súlyozott időzített ismétlés (**Ellenőrzés**, **Csak tippelek**, **Nem tudom**), és zavaró elemektől mentes **Fókusz mód** (`F` / `Esc`).
   - Hibánál vagy a **Nem tudom** gombnál a magyarázat azonnal látszik; helyes válasznál a **Miért ez a helyes válasz?** sorra kattintva nyitható ki.
   - A **Gyenge pontok** sorból egy korábban elrontott kérdés kikerül, amint legalább kétszer magabiztosan eltalálod.
-- **Témakörök:** gyors keresés a teljes kérdésbankban (például `OSPF`, `VLAN`, `Kirchhoff`), forrásszűrők (**Összes**, **Vizsgák**, **2025-2026 + Várható**, **Várható (2027+)**) és egygombos témakörindítás szűrőszivárgás nélkül.
+- **Témakörök:** gyors keresés az aktív kérdésbankban (például `OSPF`, `VLAN`, `Kirchhoff`, `Active Directory`, `Linux`), forrásszűrők (**Összes**, **Vizsgák**, **2025-2026 + Várható**, **Várható (2027+)**) és egygombos témakörindítás szűrőszivárgás nélkül.
 - **Haladás:** elsajátított kérdések, esedékes ismétlések, napi válaszok és pontosság (frissítés után is megmarad), témakörönkénti bontás, valamint **Napi cél** (`10`-`100` kérdés, alapból `20`) opcionális **vizsgadátum szerinti tempószámítóval**, sorozatszámláló okozta nyomás nélkül.
 - **Beállítások:** világos (meleg papírhatású `Zsálya zöld` alapértelmezett), sötét vagy rendszerkövető mód, négy Material You színtéma (`Zsálya zöld`, `Pixel kék`, `Lila`, `Terrakotta`), kikapcsolható **20-20-20 szempihenő emlékeztető**, és JSON export/import/törlés.
 
@@ -71,20 +72,24 @@ Minden `main` ágra érkező módosítás automatikusan elindítja az [`.github/
 SLSA build-eredet ellenőrzés:
 
 ```bash
-gh attestation verify szakmasztar-v1.0.0.apk --repo lksmxer/szakmasztar-gyakorlo
+gh attestation verify szakmasztar-v1.1.0.apk --repo lksmxer/szakmasztar-gyakorlo
 ```
 
 </details>
 
 ## Kérdésbank áttekintése
 
-| Forrás | Darabszám | Megjegyzés |
-| --- | ---: | --- |
-| Korábbi OSZTV vizsgafeladatok (2016-2026) | 593 | [szakmasztar.hu](https://szakmasztar.hu/szakmai-versenyek/feladatok) feladatsorai alapján |
-| Várható gyakorló kérdések (2027+) | 137 | Visszatérő vizsgatémákra épülő kiegészítő feladatok |
-| **Összesen** | **730** | **9 témakör, mindegyikhez magyar magyarázattal** |
+| Vizsgasor | Korábbi vizsgák (2016-2026) | Várható (2027+) | Összesen | Témakörök |
+| --- | ---: | ---: | ---: | ---: |
+| Infokommunikációs hálózatépítő és -üzemeltető | 593 | 137 | **730** | 9 |
+| Informatikai rendszer- és alkalmazás-üzemeltető technikus | 914 | 60 | **974** | 6 |
+| **Mindkét vizsgasor együtt** | **1507** | **197** | **1704** | **15** |
 
-Megjegyzések: a 2021-es feladatsor nem szerepelt a szakmasztar.hu oldalon, és mintegy 42 kizárólag ábrára támaszkodó feladat kimaradt ebből a szöveges verzióból. A 2016-2026 közötti kérdések magyarázatai tanulási segédletek, nem hivatalos javítókulcsok.
+Forrás: [szakmasztar.hu](https://szakmasztar.hu/szakmai-versenyek/feladatok). Megjegyzések:
+- A 2021-es feladatsor nem szerepelt a szakmasztar.hu oldalon egyik vizsgasorhoz sem.
+- Az **Informatikai rendszer- és alkalmazás-üzemeltető technikus** 2018-as hivatalos megoldó PDF-je jelenleg nem elérhető a szakmasztar.hu szerverén (HTTP 403), ezért a 2018-as tételek kimaradtak, hogy minden válasz hivatalos kulccsal ellenőrzött legyen.
+- A kizárólag hiányzó ábrára, kapcsolási rajzra vagy kódrészletre támaszkodó feladatok kimaradtak ebből a szöveges verzióból (a hálózatépítő sorban mintegy 42, a rendszerüzemeltető sorban 10 ilyen feladat).
+- A magyar magyarázatok tanulási segédletek, nem hivatalos javítókulcsok.
 
 ## Billentyűparancsok
 
@@ -127,9 +132,10 @@ Zero-build statikus HTML/CSS/JavaScript webalkalmazás, amit a `scripts/prepare-
 
 | Fájl / mappa | Szerep |
 | --- | --- |
-| `index.html`, `styles.css`, `theme.js`, `learn.js` | Négy nézet, Material 3 Expressive stílus, témakezelő, tanulási motor, napi cél, PWA és Android hidak |
-| `questions.js` | A 730 kérdés és magyar magyarázat (`window.SZAKMASZTAR_QUESTIONS`) |
-| `fonts/`, `icons/`, `manifest.json`, `sw.js` | Helyi `.woff2` betűtípusok, ikonok és cache-first offline PWA |
+| `index.html`, `styles.css`, `theme.js`, `learn.js` | Négy nézet, vizsgasor választó, Material 3 Expressive stílus, témakezelő, tanulási motor, napi cél, PWA és Android hidak |
+| `questions.js` | Infokommunikációs hálózatépítő és -üzemeltető: 730 kérdés és magyar magyarázat (`window.SZAKMASZTAR_QUESTIONS`) |
+| `questions-rendszer.js` | Informatikai rendszer- és alkalmazás-üzemeltető technikus: 974 kérdés és magyar magyarázat (`window.SZAKMASZTAR_RENDSZER_QUESTIONS`) |
+| `fonts/`, `icons/`, `manifest.json`, `sw.js` | Helyi `.woff2` betűtípusok, ikonok és cache-first offline PWA (`szakmasztar-v2`) |
 | `capacitor.config.json`, `android/` | Offline Capacitor Android APK (`com.lksmxer.szakmasztar`, `INTERNET` engedély nélkül) |
 | `.github/workflows/static.yml`, `android-build.yml` | GitHub Pages telepítés (`www/`) és automatikus APK Release build |
 | `tests/learn.test.mjs` | Automatikus egység- és ellenőrző tesztek |
@@ -145,10 +151,10 @@ Zero-build statikus HTML/CSS/JavaScript webalkalmazás, amit a `scripts/prepare-
 
 ## Adatvédelem
 
-- Minden eredmény, napi számláló, célbeállítás és ismétlési időzítés kizárólag a saját eszközödön (`localStorage`) tárolódik.
+- Minden eredmény, napi számláló, célbeállítás, választott vizsgasor és ismétlési időzítés kizárólag a saját eszközödön (`localStorage`) tárolódik.
 - Betöltéskor és importáláskor az adatok ellenőrzésen mennek keresztül a hibás bejegyzések kiszűréséhez.
 - Nincs saját szerver, sütiablak, analitika vagy külső betűtípus-kérés; az Android APK nem kér `INTERNET` engedélyt.
-- A **Beállítások** nézetben (**Exportálás (JSON)** / **Importálás (JSON)**) bármikor mentheted vagy átviheted a `szakmasztar-haladas.json` fájlt (a napi cél beállításával együtt).
+- A **Beállítások** nézetben (**Exportálás (JSON)** / **Importálás (JSON)**) bármikor mentheted vagy átviheted a `szakmasztar-haladas.json` fájlt (a napi cél beállításával és az aktív vizsgasor nevével együtt).
 
 ## Licenc
 
