@@ -1,0 +1,25 @@
+{
+  "name": "szakmasztar-gyakorlo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline adaptive exam-prep app for the Hungarian Szakma Sztar Infokommunikacios halozatepito es -uzemelteto written exam.",
+  "scripts": {
+    "test": "node --test tests/learn.test.mjs",
+    "prepare:web": "node scripts/prepare-web.mjs",
+    "cap:sync": "npm run prepare:web && npx cap sync android",
+    "android:release": "npm run cap:sync && cd android && ./gradlew assembleRelease"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.7.2",
+    "@capacitor/app": "^8.1.3",
+    "@capacitor/core": "^8.7.2",
+    "@capacitor/filesystem": "^8.1.7",
+    "@capacitor/share": "^8.0.4"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.7.2"
+  }
+}

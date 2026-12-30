@@ -169,7 +169,15 @@
 
     if (mql && typeof mql.addEventListener === 'function') {
       mql.addEventListener('change', () => {
-        if (getThemePreference() === 'system') applyTheme('system', getAccent());
+        if (getThemePreference() === 'system') {
+          applyTheme('system', getAccent());
+        } else {
+          const sysSub = document.getElementById('systemModeSub');
+          if (sysSub) {
+            const osState = mql.matches ? 'sötét' : 'világos';
+            sysSub.textContent = `Eszközhöz igazodik (most ${osState})`;
+          }
+        }
       });
     }
 
