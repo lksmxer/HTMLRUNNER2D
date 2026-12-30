@@ -7,7 +7,7 @@ Ingyenes, teljesen offline működő adaptív vizsgafelkészítő az **Infokommu
 [![Latest Release](https://img.shields.io/github/v/release/lksmxer/szakmasztar-gyakorlo?style=flat-square&color=346334&labelColor=11140f)](https://github.com/lksmxer/szakmasztar-gyakorlo/releases/latest)
 [![Deploy Pages](https://github.com/lksmxer/szakmasztar-gyakorlo/actions/workflows/static.yml/badge.svg)](https://github.com/lksmxer/szakmasztar-gyakorlo/actions/workflows/static.yml)
 [![Android APK](https://github.com/lksmxer/szakmasztar-gyakorlo/actions/workflows/android-build.yml/badge.svg)](https://github.com/lksmxer/szakmasztar-gyakorlo/actions/workflows/android-build.yml)
-[![License](https://img.shields.io/badge/license-Apache_2.0--NC_%7C_MITNC--1.1-346334?style=flat-square&labelColor=11140f)](./LICENSE)
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](./LICENSE)
 [![Platforms](https://img.shields.io/badge/platforms-Web_%7C_PWA_%7C_Android-255025?style=flat-square&labelColor=11140f)](https://lksmxer.github.io/szakmasztar-gyakorlo/)
 
 [Élő webalkalmazás](https://lksmxer.github.io/szakmasztar-gyakorlo/) · [Android APK](https://github.com/lksmxer/szakmasztar-gyakorlo/releases/latest) · [Obtainium](https://apps.obtainium.imranr.dev/redirect.html?r=obtainium%3A%2F%2Fadd%2Fhttps%3A%2F%2Fgithub.com%2Flksmxer%2Fszakmasztar-gyakorlo) · [Telepítés](#telepites-es-offline-hasznalat) · [Design](./DESIGN.md) · [Licenc](./LICENSE)
@@ -152,16 +152,13 @@ Zero-build statikus HTML/CSS/JavaScript webalkalmazás, amit a `scripts/prepare-
 
 ## Licenc
 
-A projekt kettős **source-available** licenc alatt áll (választásod szerint):
+A projekt az **MIT + No Capture License (`MITNC-1.1`)** (`SPDX-License-Identifier: LicenseRef-MITNC-1.1`) **source-available** licenc alatt áll. Teljes szöveg: [LICENSE](./LICENSE) (eredeti forrás: [the-shop/mitnc](https://github.com/the-shop/mitnc)).
 
-- **Apache 2.0-NC License** (`LicenseRef-Apache-2.0-NC`): [LICENSE-APACHE](./LICENSE-APACHE)
-- **MIT + No Capture License (MITNC-1.1)** (`LicenseRef-MITNC-1.1`): [LICENSE-MIT](./LICENSE-MIT)
+- **Mindenki másnak szabad:** használhatod, módosíthatod és terjesztheted; személyes AI-eszközbe is beillesztheted saját célra (a szolgáltató kizárólag ideiglenes munkamenet-feldolgozást végezhet, tanítási, értékelési vagy megőrzési jog nélkül).
+- **Kizárt AI-laborok:** nem kapnak engedélyt azok a szereplők, amelyek nyilvánosan elérhető munkákon tanítanak, miközben aszimmetrikus kutatási korlátozásokat vagy VIP-hozzáférést alkalmaznak (30 napos nyilvánosan ellenőrizhető javítási lehetőséggel).
+- **TDM-fenntartás:** minden szöveg- és adatbányászati jog fenntartva az **EU 2019/790 irányelv 4. cikk (3) bekezdése** alapján (`LICENSE`, két soros forrásfájl-fejlécek, [`.well-known/tdmrep.json`](./.well-known/tdmrep.json) és `<meta name="tdm-reservation" content="1">`).
 
-Összefoglaló és harmadik féltől származó megjegyzések: [LICENSE](./LICENSE).
-
-Mindkét licenc kifejezetten kizárja az **Anthropic, PBC** (beleértve a **Claude** modelleket és crawlereket) jogosultságait (`Apache 2.0-NC` 10. pont és `MITNC-1.1` 2. pont), és fenntartja a szöveg- és adatbányászati (TDM) jogokat az **EU 2019/790 irányelv 4. cikk (3) bekezdése** alapján. A `MITNC-1.1` ezen felül viselkedésalapú kizárást alkalmaz minden olyan AI-laborra, amely nyilvános adatokon tanít, miközben aszimmetrikus kutatási korlátozásokat vagy VIP-hozzáférést alkalmaz (30 napos javítási lehetőséggel). A weboldal emellett `<meta name="tdm-reservation" content="1">` jelzést is közöl.
-
-> **Fontos:** ezek **source-available** licencek, nem OSI által jóváhagyott klasszikus open-source licencek. A csomagolt `Plus Jakarta Sans` és `Roboto Flex` betűtípusok továbbra is SIL OFL 1.1 alatt állnak, az npm/Capacitor csomagok megtartják saját licencüket, a korábbi OSZTV vizsgafeladatok pedig a `szakmasztar.hu` nyilvános feladatsoraiból származnak. Ez a leírás tájékoztató jellegű, nem jogi tanácsadás.
+> **Fontos:** a `MITNC-1.1` **source-available** licenc, nem OSI által jóváhagyott klasszikus open-source licenc. A csomagolt `Plus Jakarta Sans` és `Roboto Flex` betűtípusok továbbra is SIL OFL 1.1 alatt állnak, az npm/Capacitor csomagok megtartják saját licencüket, a korábbi OSZTV vizsgafeladatok pedig a `szakmasztar.hu` nyilvános feladatsoraiból származnak. Ez a leírás tájékoztató jellegű, nem jogi tanácsadás.
 
 ## Készítette
 
