@@ -1,26 +1,107 @@
+<div align="center">
+
 # Szakma Sztár Gyakorló
 
-Ingyenes, teljesen offline is használható vizsgafelkészítő az **Infokommunikációs hálózatépítő és -üzemeltető** Szakma Sztár (OSZTV) írásbeli vizsgához. Nem kell regisztrálni, a haladás a saját eszközödön marad.
+Ingyenes, teljesen offline működő adaptív vizsgafelkészítő az **Infokommunikációs hálózatépítő és -üzemeltető** Szakma Sztár (OSZTV) írásbeli vizsgához, 730 kérdéssel és részletes magyar magyarázatokkal.
 
-- **Böngésző / PWA:** https://lksmxer.github.io/HTMLRUNNER2D/ (telepíthető kezdőképernyőre, internet nélkül is fut).
-- **Android APK (offline):** töltsd le a legfrissebb `.apk` fájlt a [GitHub Releases](https://github.com/lksmxer/HTMLRUNNER2D/releases) oldalról. Az alkalmazás nem kér `INTERNET` engedélyt.
+[![Latest Release](https://img.shields.io/github/v/release/lksmxer/szakmasztar-gyakorlo?style=flat-square&color=346334&labelColor=11140f)](https://github.com/lksmxer/szakmasztar-gyakorlo/releases/latest)
+[![Deploy Pages](https://github.com/lksmxer/szakmasztar-gyakorlo/actions/workflows/static.yml/badge.svg)](https://github.com/lksmxer/szakmasztar-gyakorlo/actions/workflows/static.yml)
+[![Android APK](https://github.com/lksmxer/szakmasztar-gyakorlo/actions/workflows/android-build.yml/badge.svg)](https://github.com/lksmxer/szakmasztar-gyakorlo/actions/workflows/android-build.yml)
+[![License](https://img.shields.io/badge/license-Apache_2.0--NC_%7C_MITNC--1.1-346334?style=flat-square&labelColor=11140f)](./LICENSE)
+[![Platforms](https://img.shields.io/badge/platforms-Web_%7C_PWA_%7C_Android-255025?style=flat-square&labelColor=11140f)](https://lksmxer.github.io/szakmasztar-gyakorlo/)
 
-## Hogyan használd?
+[Élő webalkalmazás](https://lksmxer.github.io/szakmasztar-gyakorlo/) · [Android APK](https://github.com/lksmxer/szakmasztar-gyakorlo/releases/latest) · [Obtainium](https://apps.obtainium.imranr.dev/redirect.html?r=obtainium%3A%2F%2Fadd%2Fhttps%3A%2F%2Fgithub.com%2Flksmxer%2Fszakmasztar-gyakorlo) · [Telepítés](#telepites-es-offline-hasznalat) · [Design](./DESIGN.md) · [Licenc](./LICENSE)
 
-A felület négy nézetre oszlik (számítógépen a felső sávban, telefonon az alsó navigációs sávban):
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="./docs/screenshots/practice-light.png" />
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/screenshots/practice-dark.png" />
+  <img src="./docs/screenshots/practice-light.png" alt="Szakma Sztár Gyakorló Material 3 felület a Gyakorlás nézetben" width="100%" />
+</picture>
 
-1. **Gyakorlás:** Itt kapod a kérdéseket. Válaszd ki a **Vegyes**, **Gyenge pontok** vagy **Friss (2025+)** módot, jelöld be a helyes választ (vagy többet, ha a jelzés ezt mutatja), majd használd az alsó sáv gombjait: **Ellenőrzés**, **Csak tippelek** vagy **Nem tudom**. A **Fókusz mód** gomb (vagy az `F` billentyű) elrejti a felesleges sávokat (`Esc` kilép).
-2. **Témakörök:** Keress bármilyen fogalomra (például `OSPF`, `VLAN`, `Kirchhoff`), szűrj forrás szerint, vagy válassz ki egy konkrét témakört. Témakör választásakor a korábbi szűrők automatikusan törlődnek, így nem maradnak ki kérdések.
-3. **Haladás:** Átlátható összegzés az elsajátított kérdésekről, mai pontosságról (frissítés után is megmarad), esedékes ismétlésekről, témakörönkénti eredményekről, valamint **Napi cél** és opcionális **vizsgadátum szerinti tempószámító** (sorozatszámláló nélkül).
-4. **Beállítások:** Világos (ajánlott tanuláshoz), sötét vagy rendszerhez igazodó mód, négy Material You színtéma (`Zsálya zöld`, `Pixel kék`, `Lila`, `Terrakotta`), kikapcsolható **20-20-20 szempihenő emlékeztető**, valamint JSON export, import és törlés.
+</div>
 
-Ha hibázol vagy a **Nem tudom** gombot választod, azonnal megjelenik egy rövid magyarázat arról, miért az a jó válasz. Helyes válasznál a magyarázatot a **Miért ez a helyes válasz?** sorra kattintva nyithatod ki. A **Gyenge pontok** listából egy korábban elrontott kérdés kikerül, amint legalább kétszer egymás után magabiztosan eltalálod.
+## Miért ez a gyakorló?
 
-Billentyűparancsok számítógépen a Gyakorlás nézetben (`Ctrl`/`Cmd`/`Alt` kombinációkat nem blokkol): `1`-`6` válasz kiválasztása, `Enter` ellenőrzés vagy tovább, `U` csak tippelek, `0` nem tudom, `N` vagy `Szóköz` következő kérdés, `F` fókusz mód be/ki, `Esc` kilépés a fókuszból.
+A legtöbb vizsgafelkészítő oldal reklámokkal teli, belépést kér vagy internet nélkül megáll. Ez az alkalmazás kizárólag a saját eszközödön (`localStorage`) tárolja a haladást, betöltés után 100% offline fut böngészőben, PWA-ként és Android APK-ként is, és minden egyes kérdéshez azonnali magyar magyarázatot ad.
 
-Android alkalmazásban a hardveres **Vissza** gomb először a nyitott párbeszédablakot zárja be, utána kilép a Fókusz módból, majd visszalép a Gyakorlás nézetre. A JSON exportálás a natív Android megosztás/mentés lapot nyitja meg.
+## Fő funkciók
 
-## Tudományos alapok
+- **Gyakorlás:** három tanulási mód (**Vegyes**, **Gyenge pontok**, **Friss (2025+)**), magabiztossággal súlyozott időzített ismétlés (**Ellenőrzés**, **Csak tippelek**, **Nem tudom**), és zavaró elemektől mentes **Fókusz mód** (`F` / `Esc`).
+  - Hibánál vagy a **Nem tudom** gombnál a magyarázat azonnal látszik; helyes válasznál a **Miért ez a helyes válasz?** sorra kattintva nyitható ki.
+  - A **Gyenge pontok** sorból egy korábban elrontott kérdés kikerül, amint legalább kétszer magabiztosan eltalálod.
+- **Témakörök:** gyors keresés a teljes kérdésbankban (például `OSPF`, `VLAN`, `Kirchhoff`), forrásszűrők (**Összes**, **Vizsgák**, **2025-2026 + Várható**, **Várható (2027+)**) és egygombos témakörindítás szűrőszivárgás nélkül.
+- **Haladás:** elsajátított kérdések, esedékes ismétlések, napi válaszok és pontosság (frissítés után is megmarad), témakörönkénti bontás, valamint **Napi cél** (`10`-`100` kérdés, alapból `20`) opcionális **vizsgadátum szerinti tempószámítóval**, sorozatszámláló okozta nyomás nélkül.
+- **Beállítások:** világos (meleg papírhatású `Zsálya zöld` alapértelmezett), sötét vagy rendszerkövető mód, négy Material You színtéma (`Zsálya zöld`, `Pixel kék`, `Lila`, `Terrakotta`), kikapcsolható **20-20-20 szempihenő emlékeztető**, és JSON export/import/törlés.
+
+## Képernyőképek
+
+| Világos mód (`Zsálya zöld`, alapértelmezett) | Sötét mód (esti gyakorláshoz) |
+| --- | --- |
+| ![Gyakorlás nézet világos Zsálya zöld témában](./docs/screenshots/practice-light.png) | ![Gyakorlás nézet sötét Zsálya zöld témában](./docs/screenshots/practice-dark.png) |
+| **Haladás és Napi cél (mintaadatokkal)** | **Mobil nézet (390px)** |
+| ![Haladás nézet a Napi cél sávval és vizsgadátum tempóval](./docs/screenshots/progress-light.png) | ![Mobil Gyakorlás nézet 390px szélességen ragadós műveletsávval](./docs/screenshots/mobile-light.png) |
+
+<a id="telepites-es-offline-hasznalat"></a>
+
+## Telepítés és offline használat
+
+A webalkalmazás és a PWA helyileg csomagolt `.woff2` betűtípusokat és cache-first service workert (`sw.js`) használ, így első betöltés után internetkapcsolat nélkül is teljes értékűen működik.
+
+<details>
+<summary><strong>Telepítés telefonra PWA-ként (iPhone / Android böngésző)</strong></summary>
+
+1. Nyisd meg a [lksmxer.github.io/szakmasztar-gyakorlo](https://lksmxer.github.io/szakmasztar-gyakorlo/) oldalt Safari (iPhone) vagy Chrome (Android) böngészőben.
+2. iPhone-on: **Megosztás** -> **Főképernyőre** -> **Hozzáadás**.
+3. Androidon: **Menü** -> **Telepítés** vagy **Hozzáadás a kezdőképernyőhöz**.
+
+> A Safari mintegy 7 nap tétlenség után törölheti a webalkalmazások helyi tárhelyét. Ritkább gyakorlásnál időnként exportálj biztonsági mentést a **Beállítások** nézetben (**Exportálás (JSON)**).
+
+</details>
+
+<details>
+<summary><strong>Android APK letöltés, Obtainium és ellenőrzés</strong></summary>
+
+Minden `main` ágra érkező módosítás automatikusan elindítja az [`.github/workflows/android-build.yml`](./.github/workflows/android-build.yml) folyamatot, és közzéteszi a `szakmasztar-v<verzió>.apk` fájlt a [GitHub Releases](https://github.com/lksmxer/szakmasztar-gyakorlo/releases/latest) oldalon.
+
+- **100% offline engedélyek:** az APK **nem kér `INTERNET` engedélyt** (`android:allowBackup="false"`, `android:usesCleartextTraffic="false"`, R8 minifikálás és erőforrás-zsugorítás bekapcsolva).
+- **Natív Android funkciók:** a hardveres **Vissza** gomb előbb a nyitott ablakot zárja be, majd kilép a Fókusz módból, végül visszalép a Gyakorlás nézetre. A JSON exportálás a natív megosztás/mentés lapot nyitja meg.
+- **Automatikus frissítés Obtainiummal:** [Hozzáadás Obtainiumhoz](https://apps.obtainium.imranr.dev/redirect.html?r=obtainium%3A%2F%2Fadd%2Fhttps%3A%2F%2Fgithub.com%2Flksmxer%2Fszakmasztar-gyakorlo).
+- **Play Protect megjegyzés:** Google Play-en kívül telepített APK esetén megjelenhet ismeretlen fejlesztői figyelmeztetés. Saját állandó aláíró kulcshoz állítsd be a `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` és `KEY_PASSWORD` GitHub Secrets értékeket; ezek nélkül a Gradle debug kulccsal írja alá a buildet.
+
+SLSA build-eredet ellenőrzés:
+
+```bash
+gh attestation verify szakmasztar-v1.0.0.apk --repo lksmxer/szakmasztar-gyakorlo
+```
+
+</details>
+
+## Kérdésbank áttekintése
+
+| Forrás | Darabszám | Megjegyzés |
+| --- | ---: | --- |
+| Korábbi OSZTV vizsgafeladatok (2016-2026) | 593 | [szakmasztar.hu](https://szakmasztar.hu/szakmai-versenyek/feladatok) feladatsorai alapján |
+| Várható gyakorló kérdések (2027+) | 137 | Visszatérő vizsgatémákra épülő kiegészítő feladatok |
+| **Összesen** | **730** | **9 témakör, mindegyikhez magyar magyarázattal** |
+
+Megjegyzések: a 2021-es feladatsor nem szerepelt a szakmasztar.hu oldalon, és mintegy 42 kizárólag ábrára támaszkodó feladat kimaradt ebből a szöveges verzióból. A 2016-2026 közötti kérdések magyarázatai tanulási segédletek, nem hivatalos javítókulcsok.
+
+## Billentyűparancsok
+
+Számítógépen a **Gyakorlás** nézetben (a `Ctrl`/`Cmd`/`Alt` böngészőparancsokat nem blokkolja):
+
+| Billentyű | Művelet |
+| --- | --- |
+| `1`-`6` | Válasz kijelölése |
+| `Enter` | Ellenőrzés (vagy tovább) |
+| `U` | Csak tippelek |
+| `0` | Nem tudom |
+| `N` vagy `Szóköz` | Következő kérdés |
+| `F` | Fókusz mód be/ki |
+| `Esc` | Kilépés a Fókusz módból |
+
+<details>
+<summary><strong>Tudományos alapok (PubMed, Europe PMC, ClinicalTrials.gov)</strong></summary>
 
 ### Tanulási mechanika
 - **Aktív felidézés:** A saját válasz előhívása jobban rögzíti a tudást, mint a jegyzetek újraolvasása ([PMID 25150680](https://pubmed.ncbi.nlm.nih.gov/25150680/), [PMID 24910566](https://pubmed.ncbi.nlm.nih.gov/24910566/), [PMID 34634998](https://pubmed.ncbi.nlm.nih.gov/34634998/)).
@@ -37,39 +118,50 @@ Android alkalmazásban a hardveres **Vissza** gomb először a nyitott párbesz�
 
 Felhasználási feltételek: [NCBI Disclaimer](https://pubmed.ncbi.nlm.nih.gov/disclaimer/), [NCBI Policies](https://www.ncbi.nlm.nih.gov/home/about/policies/), [Europe PMC](https://europepmc.org/) (ellenőrizd az egyes nyílt hozzáférésű cikkek licencét), [ClinicalTrials.gov](https://clinicaltrials.gov/).
 
-## Mi van a kérdésbankban?
+</details>
 
-Összesen **730 kérdés** 9 témakörben, mindegyikhez rövid magyar magyarázattal:
+<details>
+<summary><strong>Fejlesztői tudnivalók</strong></summary>
 
-- **593 korábbi OSZTV vizsgakérdés** a 2016 és 2026 közötti feladatsorokból ([szakmasztar.hu](https://szakmasztar.hu/szakmai-versenyek/feladatok)).
-- **137 várható (2027+) gyakorló kérdés** a visszatérő vizsgatémák alapján.
+Zero-build statikus HTML/CSS/JavaScript webalkalmazás, amit a `scripts/prepare-web.mjs` másol a `www/` mappába GitHub Pages és Capacitor 8 Android csomagoláshoz.
 
-Megjegyzések: a 2021-es feladatsor nem szerepelt a szakmasztar.hu oldalon, és mintegy 42 kizárólag ábrára támaszkodó feladat kimaradt ebből a szöveges verzióból. A 2016-2026 közötti kérdések magyarázatai tanulási segédletek, nem hivatalos javítókulcsok.
+| Fájl / mappa | Szerep |
+| --- | --- |
+| `index.html`, `styles.css`, `theme.js`, `learn.js` | Négy nézet, Material 3 Expressive stílus, témakezelő, tanulási motor, napi cél, PWA és Android hidak |
+| `questions.js` | A 730 kérdés és magyar magyarázat (`window.SZAKMASZTAR_QUESTIONS`) |
+| `fonts/`, `icons/`, `manifest.json`, `sw.js` | Helyi `.woff2` betűtípusok, ikonok és cache-first offline PWA |
+| `capacitor.config.json`, `android/` | Offline Capacitor Android APK (`com.lksmxer.szakmasztar`, `INTERNET` engedély nélkül) |
+| `.github/workflows/static.yml`, `android-build.yml` | GitHub Pages telepítés (`www/`) és automatikus APK Release build |
+| `tests/learn.test.mjs` | Automatikus egység- és ellenőrző tesztek |
 
-## Haladás mentése és adatvédelem
+| Parancs | Cél |
+| --- | --- |
+| `npm test` | Egység- és repoellenőrző tesztek futtatása |
+| `npm run prepare:web` | Futásidejű fájlok másolása `www/` mappába |
+| `npm run cap:sync` | `www/` frissítése és szinkronizálása az Android projekthez |
+| `npm run android:release` | Helyi release APK fordítás (`android/app/build/outputs/apk/release/`) |
 
-Minden statisztika, napi számláló, célbeállítás és ismétlési időzítés csak a saját eszközödön (`localStorage`) tárolódik. Betöltéskor az adatok ellenőrzésen mennek keresztül a hibás bejegyzések kiszűréséhez. A **Beállítások** nézetben (vagy a **Haladás** oldalon) az **Exportálás (JSON)** gombbal mentheted a `szakmasztar-haladas.json` fájlt (a napi cél beállításával együtt), másik eszközön pedig az **Importálás (JSON)** gombbal visszatöltheted.
+</details>
 
-## Fejlesztői tudnivalók
+## Adatvédelem
 
-Zero-build statikus HTML/CSS/JavaScript webalkalmazás, amit a `scripts/prepare-web.mjs` másol a `www/` mappába GitHub Pages és Capacitor Android csomagoláshoz:
+- Minden eredmény, napi számláló, célbeállítás és ismétlési időzítés kizárólag a saját eszközödön (`localStorage`) tárolódik.
+- Betöltéskor és importáláskor az adatok ellenőrzésen mennek keresztül a hibás bejegyzések kiszűréséhez.
+- Nincs saját szerver, sütiablak, analitika vagy külső betűtípus-kérés; az Android APK nem kér `INTERNET` engedélyt.
+- A **Beállítások** nézetben (**Exportálás (JSON)** / **Importálás (JSON)**) bármikor mentheted vagy átviheted a `szakmasztar-haladas.json` fájlt (a napi cél beállításával együtt).
 
-- `index.html`, `styles.css`, `theme.js`, `learn.js`, `questions.js`: a webalkalmazás négy nézete, Material 3 Expressive stílus, tanulási motor, napi cél, PWA regisztráció és Android natív hidak.
-- `fonts/`: helyileg csomagolt `Plus Jakarta Sans` és `Roboto Flex` `.woff2` fájlok.
-- `icons/`, `manifest.json`, `sw.js`: offline PWA telepítés és cache-first gyorsítótárazás.
-- `capacitor.config.json`, `android/`: offline Capacitor Android APK projekt (`com.lksmxer.szakmasztar`, `INTERNET` engedély nélkül).
-- `.github/workflows/static.yml`: GitHub Pages telepítés (`www/`).
-- `.github/workflows/android-build.yml`: Android APK build és automatikus GitHub Release (`main` pushkor). Ha a `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` és `KEY_PASSWORD` GitHub Secrets nincsenek beállítva, a Gradle automatikusan debug kulccsal írja alá az APK-t.
-- `tests/learn.test.mjs`: automatikus ellenőrzések.
+## Licenc
 
-Parancsok:
+A projekt kettős **source-available** licenc alatt áll (választásod szerint):
 
-```bash
-npm test
-npm run prepare:web
-npm run cap:sync
-npm run android:release
-```
+- **Apache 2.0-NC License** (`LicenseRef-Apache-2.0-NC`): [LICENSE-APACHE](./LICENSE-APACHE)
+- **MIT + No Capture License (MITNC-1.1)** (`LicenseRef-MITNC-1.1`): [LICENSE-MIT](./LICENSE-MIT)
+
+Összefoglaló és harmadik féltől származó megjegyzések: [LICENSE](./LICENSE).
+
+Mindkét licenc kifejezetten kizárja az **Anthropic, PBC** (beleértve a **Claude** modelleket és crawlereket) jogosultságait (`Apache 2.0-NC` 10. pont és `MITNC-1.1` 2. pont), és fenntartja a szöveg- és adatbányászati (TDM) jogokat az **EU 2019/790 irányelv 4. cikk (3) bekezdése** alapján. A `MITNC-1.1` ezen felül viselkedésalapú kizárást alkalmaz minden olyan AI-laborra, amely nyilvános adatokon tanít, miközben aszimmetrikus kutatási korlátozásokat vagy VIP-hozzáférést alkalmaz (30 napos javítási lehetőséggel). A weboldal emellett `<meta name="tdm-reservation" content="1">` jelzést is közöl.
+
+> **Fontos:** ezek **source-available** licencek, nem OSI által jóváhagyott klasszikus open-source licencek. A csomagolt `Plus Jakarta Sans` és `Roboto Flex` betűtípusok továbbra is SIL OFL 1.1 alatt állnak, az npm/Capacitor csomagok megtartják saját licencüket, a korábbi OSZTV vizsgafeladatok pedig a `szakmasztar.hu` nyilvános feladatsoraiból származnak. Ez a leírás tájékoztató jellegű, nem jogi tanácsadás.
 
 ## Készítette
 

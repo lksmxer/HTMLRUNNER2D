@@ -1,0 +1,26 @@
+# License
+
+Copyright (c) 2026 Erdővölgyi Bendegúz
+
+This project is dual-licensed as **source-available software** (not OSI-approved open source) under either of:
+
+- Apache 2.0-NC License (`SPDX-License-Identifier: LicenseRef-Apache-2.0-NC`, see [LICENSE-APACHE](LICENSE-APACHE))
+- MIT + No Capture License (`SPDX-License-Identifier: LicenseRef-MITNC-1.1`, see [LICENSE-MIT](LICENSE-MIT))
+
+at your option.
+
+Both licenses expressly exclude Anthropic, PBC (including Claude) from using this Work (`Apache 2.0-NC` Section 10 and `MITNC-1.1` Section 2) and reserve all text and data mining rights under EU Directive 2019/790 Article 4(3) and equivalent laws worldwide.
+
+Note that `MITNC-1.1` additionally uses a conduct-based exclusion applying to any AI lab whose controlled group trains on publicly available third-party works while imposing asymmetric research restrictions or VIP gating, with a 30-day cure path.
+
+## Third-Party Notices
+
+- Bundled variable fonts in `fonts/` (`Plus Jakarta Sans` and `Roboto Flex`) remain licensed under their upstream SIL Open Font License 1.1 terms.
+- npm and Capacitor packages retain their upstream open-source licenses.
+- Historical OSZTV exam items originate from publicly published competition sheets on `szakmasztar.hu`. Accompanying Hungarian explanations are original study aids, not official answer keys.
+
+## Contributions
+
+Unless you explicitly state otherwise, any contribution intentionally submitted for inclusion in this project by you shall be dual-licensed as above, without any additional terms or conditions.
+
+*This notice is provided for clarity and does not constitute legal advice.*
