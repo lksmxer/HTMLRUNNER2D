@@ -1,6 +1,6 @@
 # Szakma Sztár Gyakorló Design Direction (Evidence-Based Material 3 Expressive)
 
-Identity: Szakma Sztár Gyakorló is an offline-first exam-prep web app, PWA, and Capacitor Android APK for the **Infokommunikációs hálózatépítő és -üzemeltető** OSZTV exam. It keeps KineticLog's Material You (Material 3 Expressive) tonal surface craft while tuning polarity, colors, contour curvature, reading measure, distraction-free focus, and daily goal pacing strictly to findings retrieved from PubMed, Europe PMC, and ClinicalTrials.gov.
+Identity: Szakma Sztár Gyakorló is an offline-first exam-prep web app, PWA, and Capacitor Android APK covering two OSZTV tracks (**1,704 questions** total): **Infokommunikációs hálózatépítő és -üzemeltető** (`730`) and **Informatikai rendszer- és alkalmazás-üzemeltető technikus** (`974`). It keeps KineticLog's Material You (Material 3 Expressive) tonal surface craft while tuning polarity, colors, contour curvature, reading measure, distraction-free focus, and daily goal pacing strictly to findings retrieved from PubMed, Europe PMC, and ClinicalTrials.gov.
 
 Dial: ENERGY 2 / RHYTHM 2 / MOTION 1
 
@@ -39,25 +39,26 @@ Unified calm semantic feedback containers across all 4 accents (avoiding saturat
   - Quiz card (`.quiz-card`) and dialogs: `28px`.
   - Standard cards (`.m3-card`, `.goal-card`): `24px`.
   - Feedback surface (`.quiz-feedback`): `22px`.
-  - KPI cards, theme preview cards, starter tip, and eye-break banner: `20px`.
-  - Answer option rows, explanation surfaces, and M3 Extended FABs: `18px` / `16px`.
+  - KPI cards, theme preview cards, starter tip, eye-break banner, `.status-toast`, and mobile `.track-switcher`: `20px`.
+  - Answer option rows, explanation surfaces, mobile `.track-btn`, and M3 Extended FABs: `18px` / `16px`.
   - Goal stepper and date inputs: `14px` (`min-height: 44px`).
   - Checkboxes and keyboard key caps: `8px`.
-  - Metadata tags, buttons, segmented tabs, nav pills, and search field: `9999px` stadium pills.
+  - Metadata tags, buttons, segmented tabs, nav pills, desktop `.track-switcher`/`.track-btn`, and search field: `9999px` stadium pills.
 - Frosted backdrop blur (`.kinetic-frosted-bar`) is capped at **1 element** per view: the sticky top `<header>`. Bottom bars use solid `--surface-low`.
 - Shadows appear only on floating chrome (`.shadow-up-bar`, `.m3-fab`, dialogs).
 
-## Quiet Study Hierarchy, Daily Goal, Focus Mode, and Responsive Layout
+## Quiet Study Hierarchy, Track Switcher, Daily Goal, Focus Mode, and Responsive Layout
 
-- **Reduced extraneous load (`PMC5132380`, `PMC4456454`, `PMC11868410`):** Practice removes redundant eyebrows, live accuracy counters, and duplicate status labels when a warning pill is visible.
+- **Exam Track Switcher (`.track-switcher-bar`):** Switches between `Infokomm. hálózatépítő` (`730`) and `Informatikai rendszerüzemeltető` (`974`) across Practice, Topics, and Progress (hidden in Settings and Focus Mode). Renders as a balanced 2-column grid on mobile (`320px`-safe, check icon hidden under `375px`) and a compact `9999px` stadium pill at `>= 640px`. Uses `.primary-container` / `.on-primary-container` for the active track.
+- **Reduced extraneous load (`PMC5132380`, `PMC4456454`, `PMC11868410`):** Practice removes redundant eyebrows, live accuracy counters, duplicate search counts, zero-count weak badges, and duplicate status labels when a warning pill is visible.
 - **Daily Goal without streaks (`PMID 38031724`, `PMID 30151970`, `PMID 34135654`, `PMID 27139205`, `PMID 33062495`, `PMID 17907866`):** Placed solely inside `Haladás` (`.goal-card`), tracking daily answered questions (`10`-`100`, default `20`) with an optional exam-date pacing calculator (`unmastered / daysLeft`). No streak counter appears anywhere; completion triggers a single subtle toast.
-- **Fókusz mód (`F` / `Esc`):** Scoped to `Gyakorlás` (`html[data-focus="true"]`). Hides header, mode tabs, tips, hints, footer, and bottom nav, keeping only the exit pill, quiz card, and bottom action bar docked at `bottom: 0`.
+- **Fókusz mód (`F` / `Esc`):** Scoped to `Gyakorlás` (`html[data-focus="true"]`). Hides header, track switcher, mode tabs, tips, hints, footer, and bottom nav, keeping only the exit pill, quiz card, and bottom action bar docked at `bottom: 0`.
 - **Optional 20-20-20 eye-rest cue:** Triggered strictly between questions after 20 minutes of continuous practice, toggleable in `Beállítások` (`#breakCueToggle`).
-- **Narrow phone & landscape ergonomics:** Compact breakpoints handle `320px`-wide phones (no horizontal clipping on `.bottom-action-bar` or `.segmented-bar`) and mobile landscape (`max-height: 500px`, shrinking chrome and un-sticking header).
+- **Narrow phone & landscape ergonomics:** Compact breakpoints handle `320px`-wide phones (no horizontal clipping on `.bottom-action-bar`, `.track-switcher`, or `.segmented-bar`) and mobile landscape (`max-height: 500px`, shrinking chrome and un-sticking header).
 
 ## Offline PWA & Android APK Assets
 
-- `manifest.json` + cache-first `sw.js` precache the app shell, question bank, bundled `.woff2` fonts, and Sage `SZ` squircle icons (`icons/`).
+- `manifest.json` + cache-first `sw.js` (`szakmasztar-v2`) precache the app shell, both question banks (`questions.js`, `questions-rendszer.js`), bundled `.woff2` fonts, and Sage `SZ` squircle icons (`icons/`).
 - Capacitor Android (`com.lksmxer.szakmasztar`, `"Szakma Sztár"`) ships adaptive Sage launcher icons, light/dark `Theme.SplashScreen` matching `#f6f7f2` / `#11140f`, zero `INTERNET` permission, hardware Back navigation, and native Share/Save JSON export.
 
 ## Brand Mark, Icons, and Copy (R-02, R-04, R-15, R-16, R-23)

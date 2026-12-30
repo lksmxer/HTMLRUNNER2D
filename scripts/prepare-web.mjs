@@ -13,6 +13,7 @@ const RUNTIME_ENTRIES = [
   'theme.js',
   'learn.js',
   'questions.js',
+  'questions-rendszer.js',
   'manifest.json',
   'sw.js',
   '.well-known',
