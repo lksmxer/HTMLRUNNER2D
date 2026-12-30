@@ -249,6 +249,8 @@ test('repo satisfies offline PWA, Capacitor APK, audit cleanup, attribution, and
     '359fdd4591021fa0e6aa9521810b42a2.gif',
     'donne.gif',
     '.github/workflows/jekyll-gh-pages.yml',
+    'LICENSE-APACHE',
+    'LICENSE-MIT',
   ]) {
     assert.equal(fs.existsSync(path.join(repoRoot, removed)), false, `obsolete file still exists: ${removed}`);
   }
@@ -257,8 +259,7 @@ test('repo satisfies offline PWA, Capacitor APK, audit cleanup, attribution, and
     'manifest.json',
     'sw.js',
     'LICENSE',
-    'LICENSE-APACHE',
-    'LICENSE-MIT',
+    '.well-known/tdmrep.json',
     'docs/screenshots/practice-light.png',
     'docs/screenshots/practice-dark.png',
     'docs/screenshots/progress-light.png',
@@ -282,18 +283,18 @@ test('repo satisfies offline PWA, Capacitor APK, audit cleanup, attribution, and
     assert.equal(fs.existsSync(path.join(repoRoot, required)), true, `missing required file: ${required}`);
   }
 
-  const apacheLicense = fs.readFileSync(path.join(repoRoot, 'LICENSE-APACHE'), 'utf8');
-  assert.ok(apacheLicense.includes('LicenseRef-Apache-2.0-NC'), 'Apache 2.0-NC SPDX identifier missing');
-  assert.ok(apacheLicense.includes('Erdővölgyi Bendegúz'), 'Apache 2.0-NC copyright owner missing');
-  assert.ok(!apacheLicense.includes('no-claude.com/verify'), 'tracking verify URL should be removed from LICENSE-APACHE');
-  assert.ok(!apacheLicense.includes('pixel.gif'), 'tracking pixel should not be in LICENSE-APACHE');
+  const rootLicense = fs.readFileSync(path.join(repoRoot, 'LICENSE'), 'utf8');
+  assert.ok(rootLicense.includes('LicenseRef-MITNC-1.1'), 'MITNC-1.1 SPDX identifier missing in LICENSE');
+  assert.ok(rootLicense.includes('Copyright (c) 2026 Erdővölgyi Bendegúz'), 'MITNC-1.1 copyright owner missing in LICENSE');
 
-  const mitLicense = fs.readFileSync(path.join(repoRoot, 'LICENSE-MIT'), 'utf8');
-  assert.ok(mitLicense.includes('LicenseRef-MITNC-1.1'), 'MITNC-1.1 SPDX identifier missing');
-  assert.ok(mitLicense.includes('Erdővölgyi Bendegúz'), 'MITNC-1.1 copyright owner missing');
+  const tdmRep = JSON.parse(fs.readFileSync(path.join(repoRoot, '.well-known', 'tdmrep.json'), 'utf8'));
+  assert.ok(Array.isArray(tdmRep) && tdmRep.length > 0 && tdmRep[0]['tdm-reservation'] === 1, 'invalid .well-known/tdmrep.json');
 
-  const dualLicense = fs.readFileSync(path.join(repoRoot, 'LICENSE'), 'utf8');
-  assert.ok(dualLicense.includes('LICENSE-APACHE') && dualLicense.includes('LICENSE-MIT'), 'LICENSE must reference both LICENSE-APACHE and LICENSE-MIT');
+  for (const src of ['index.html', 'styles.css', 'theme.js', 'learn.js', 'sw.js', 'scripts/prepare-web.mjs']) {
+    const srcText = fs.readFileSync(path.join(repoRoot, src), 'utf8');
+    assert.ok(srcText.includes('SPDX-License-Identifier: LicenseRef-MITNC-1.1'), `missing MITNC-1.1 SPDX header in ${src}`);
+    assert.ok(srcText.includes('Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE'), `missing Rights-Reserved header in ${src}`);
+  }
 
   const files = ['index.html', 'styles.css', 'theme.js', 'learn.js', 'questions.js', 'README.md', 'DESIGN.md'];
   for (const name of files) {
