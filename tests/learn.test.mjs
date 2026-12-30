@@ -256,6 +256,13 @@ test('repo satisfies offline PWA, Capacitor APK, audit cleanup, attribution, and
   for (const required of [
     'manifest.json',
     'sw.js',
+    'LICENSE',
+    'LICENSE-APACHE',
+    'LICENSE-MIT',
+    'docs/screenshots/practice-light.png',
+    'docs/screenshots/practice-dark.png',
+    'docs/screenshots/progress-light.png',
+    'docs/screenshots/mobile-light.png',
     'fonts/fonts.css',
     'fonts/plus-jakarta-sans-latin.woff2',
     'fonts/plus-jakarta-sans-latin-ext.woff2',
@@ -275,6 +282,19 @@ test('repo satisfies offline PWA, Capacitor APK, audit cleanup, attribution, and
     assert.equal(fs.existsSync(path.join(repoRoot, required)), true, `missing required file: ${required}`);
   }
 
+  const apacheLicense = fs.readFileSync(path.join(repoRoot, 'LICENSE-APACHE'), 'utf8');
+  assert.ok(apacheLicense.includes('LicenseRef-Apache-2.0-NC'), 'Apache 2.0-NC SPDX identifier missing');
+  assert.ok(apacheLicense.includes('Erdővölgyi Bendegúz'), 'Apache 2.0-NC copyright owner missing');
+  assert.ok(!apacheLicense.includes('no-claude.com/verify'), 'tracking verify URL should be removed from LICENSE-APACHE');
+  assert.ok(!apacheLicense.includes('pixel.gif'), 'tracking pixel should not be in LICENSE-APACHE');
+
+  const mitLicense = fs.readFileSync(path.join(repoRoot, 'LICENSE-MIT'), 'utf8');
+  assert.ok(mitLicense.includes('LicenseRef-MITNC-1.1'), 'MITNC-1.1 SPDX identifier missing');
+  assert.ok(mitLicense.includes('Erdővölgyi Bendegúz'), 'MITNC-1.1 copyright owner missing');
+
+  const dualLicense = fs.readFileSync(path.join(repoRoot, 'LICENSE'), 'utf8');
+  assert.ok(dualLicense.includes('LICENSE-APACHE') && dualLicense.includes('LICENSE-MIT'), 'LICENSE must reference both LICENSE-APACHE and LICENSE-MIT');
+
   const files = ['index.html', 'styles.css', 'theme.js', 'learn.js', 'questions.js', 'README.md', 'DESIGN.md'];
   for (const name of files) {
     const content = fs.readFileSync(path.join(repoRoot, name), 'utf8');
@@ -283,6 +303,9 @@ test('repo satisfies offline PWA, Capacitor APK, audit cleanup, attribution, and
     assert.ok(!content.includes('Radics'), `old creator Radics found in ${name}`);
     assert.ok(!content.includes('wixmp.com'), `wixmp URL found in ${name}`);
     assert.ok(!content.includes('Ponntszám'), `typo found in ${name}`);
+    if (name === 'index.html' || name === 'README.md' || name === 'DESIGN.md') {
+      assert.ok(!/htmlrunner2d/i.test(content), `stale HTMLRUNNER2D ref found in ${name}`);
+    }
     if (name !== 'questions.js' && name !== 'README.md' && name !== 'DESIGN.md') {
       assert.ok(!/\balert\s*\(/.test(content), `alert() in ${name}`);
       assert.ok(!/\bconfirm\s*\(/.test(content), `confirm() in ${name}`);
@@ -295,6 +318,8 @@ test('repo satisfies offline PWA, Capacitor APK, audit cleanup, attribution, and
   assert.equal(h1Matches.length, 1, `expected strictly 1 <h1> in index.html, got ${h1Matches.length}`);
   assert.ok(indexContent.includes('class="light" data-accent="sage"'), 'default light sage study theme missing');
   assert.ok(indexContent.includes('<meta name="color-scheme"'), 'color-scheme meta tag missing');
+  assert.ok(indexContent.includes('<meta name="tdm-reservation" content="1">'), 'TDMRep meta tag missing');
+  assert.ok(indexContent.includes('https://github.com/lksmxer/szakmasztar-gyakorlo'), 'updated repo URL missing in index.html');
   assert.ok(indexContent.includes('href="fonts/fonts.css"'), 'local fonts.css link missing');
   assert.ok(!indexContent.includes('fonts.googleapis.com'), 'external Google Fonts link should be removed');
   assert.ok(indexContent.includes('href="manifest.json"'), 'PWA manifest link missing');
