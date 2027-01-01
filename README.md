@@ -72,7 +72,7 @@ Minden `main` ágra érkező módosítás automatikusan elindítja az [`.github/
 SLSA build-eredet ellenőrzés:
 
 ```bash
-gh attestation verify szakmasztar-v1.1.0.apk --repo lksmxer/szakmasztar-gyakorlo
+gh attestation verify szakmasztar-v1.2.0.apk --repo lksmxer/szakmasztar-gyakorlo
 ```
 
 </details>

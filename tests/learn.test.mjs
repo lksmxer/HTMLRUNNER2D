@@ -313,6 +313,16 @@ test('shouldSuggestEyeBreak respects the 20-minute interval and enabled flag', (
 });
 
 test('repo satisfies offline PWA, Capacitor APK, audit cleanup, attribution, and scientific database license checks', () => {
+  const packageJson = JSON.parse(fs.readFileSync(path.join(repoRoot, 'package.json'), 'utf8'));
+  const androidAppGradle = fs.readFileSync(path.join(repoRoot, 'android/app/build.gradle'), 'utf8');
+  const androidSettingsGradle = fs.readFileSync(path.join(repoRoot, 'android/settings.gradle'), 'utf8');
+  const androidVersionCode = packageJson.version.split('.').reduce((code, part, index) =>
+    code + Number(part) * [10000, 100, 1][index], 0);
+  assert.ok(androidAppGradle.includes(`versionCode System.getenv("VERSION_CODE") ? System.getenv("VERSION_CODE").toInteger() : ${androidVersionCode}`), 'Android fallback version code must match package.json');
+  assert.ok(androidAppGradle.includes(`versionName System.getenv("VERSION_NAME") ?: "${packageJson.version}"`), 'Android fallback version name must match package.json');
+  assert.ok(!androidSettingsGradle.includes('capacitor-cordova-android-plugins'), 'unused Cordova module must not be included in Gradle settings');
+  assert.ok(!androidAppGradle.includes("implementation project(':capacitor-cordova-android-plugins')"), 'unused Cordova module must not be a release dependency');
+
   for (const removed of [
     'RUNNER.html',
     'game.js',
