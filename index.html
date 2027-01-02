@@ -5,35 +5,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; form-action 'self'; object-src 'none'; base-uri 'self'">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Szakma Sztár">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f6f7f2">
   <meta name="tdm-reservation" content="1">
   <meta name="description" content="Ingyenes, böngészőben futó adaptív vizsgafelkészítő az Infokommunikációs hálózatépítő és -üzemeltető, valamint az Informatikai rendszer- és alkalmazás-üzemeltető technikus Szakma Sztár vizsgához részletes magyar magyarázatokkal.">
   <link id="app-favicon-svg" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23c8e8c0'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='system-ui,sans-serif' font-size='28' font-weight='700' fill='%2309260b'%3ESZ%3C/text%3E%3C/svg%3E">
-  <script>
-    try {
-      var r = document.documentElement;
-      var s = localStorage.getItem('szakmasztar_theme_v1');
-      var t = s === 'light' || s === 'dark' ? s : s === 'system' && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : s === 'system' ? 'light' : 'light';
-      var a = localStorage.getItem('szakmasztar_accent_v1') || 'sage';
-      var dc = { purple: '#141218', blue: '#111318', sage: '#11140f', terracotta: '#1a110f' };
-      var lc = { purple: '#fef7ff', blue: '#f6f7fa', sage: '#f6f7f2', terracotta: '#fff8f6' };
-      var df = { purple: '#e6e0e9', blue: '#e2e2e9', sage: '#e1e4da', terracotta: '#f1dfda' };
-      var lf = { purple: '#1d1b20', blue: '#181d24', sage: '#1a2018', terracotta: '#231917' };
-      if (!dc[a]) a = 'sage';
-      var bg = t === 'dark' ? dc[a] : lc[a];
-      var fg = t === 'dark' ? df[a] : lf[a];
-      r.classList.remove('light', 'dark');
-      r.classList.add(t);
-      r.dataset.accent = a;
-      r.style.backgroundColor = bg;
-      r.style.color = fg;
-      var cs = document.querySelector('meta[name="color-scheme"]');
-      if (cs) cs.setAttribute('content', s === 'light' || s === 'dark' ? s : 'light dark');
-      var m = document.querySelector('meta[name="theme-color"]');
-      if (m) m.setAttribute('content', bg);
-    } catch (e) {}
-  </script>
+  <script src="boot.js"></script>
   <title>Szakma Sztár Gyakorló | Infokommunikációs hálózatépítő és -üzemeltető</title>
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -184,7 +164,7 @@
               <p id="quizMetaLine" class="quiz-meta-line"></p>
               <div id="quizMeta" class="meta-tags" hidden></div>
             </div>
-            <h2 id="quizPrompt" class="quiz-prompt">Kérdés betöltése...</h2>
+            <h2 id="quizPrompt" class="quiz-prompt" tabindex="-1">Kérdés betöltése...</h2>
           </div>
 
           <fieldset id="quizOptions" class="options-fieldset">
@@ -208,7 +188,7 @@
           </div>
         </form>
 
-        <p class="controls-hint">
+        <p id="controlsHint" class="controls-hint">
           Billentyűk: <kbd>1</kbd>-<kbd>6</kbd> válasz, <kbd>Enter</kbd> ellenőrzés vagy tovább, <kbd>U</kbd> tippelek, <kbd>0</kbd> nem tudom, <kbd>N</kbd> következő, <kbd>F</kbd> fókusz.
         </p>
       </article>
@@ -260,7 +240,7 @@
 
         <div id="searchResultsPanel" class="search-results" hidden>
           <div class="search-results-head">
-            <p id="searchResultsCount" class="type-subtitle tabular-nums"></p>
+            <p id="searchResultsCount" class="type-subtitle tabular-nums" aria-live="polite" aria-atomic="true"></p>
             <button type="button" id="startSearchDeckBtn" class="btn-primary">Találatok gyakorlása</button>
           </div>
           <ul id="searchPreviewList" class="search-preview-list"></ul>
@@ -459,7 +439,14 @@
                 <span class="type-body">20-20-20 szempihenő emlékeztető</span>
                 <span class="type-body-sm">20 perc folyamatos gyakorlás után, kérdések között jelez röviden.</span>
               </label>
-              <input type="checkbox" id="breakCueToggle" role="switch" class="m3-switch" checked>
+              <input type="checkbox" id="breakCueToggle" role="switch" aria-checked="true" class="m3-switch" checked>
+            </div>
+            <div class="setting-toggle-row">
+              <label for="shortcutsToggle" class="setting-toggle-copy">
+                <span class="type-body">Billentyűparancsok</span>
+                <span class="type-body-sm">Egybillentyűs vezérlés (1-6, U, 0, N, F) a Gyakorlás nézetben. Az Esc mindig kilép a Fókusz módból.</span>
+              </label>
+              <input type="checkbox" id="shortcutsToggle" role="switch" aria-checked="true" class="m3-switch" checked>
             </div>
           </div>
         </section>
@@ -496,6 +483,7 @@
     </section>
 
     <div id="liveAnnouncer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+    <div id="alertAnnouncer" class="visually-hidden" role="alert" aria-live="assertive" aria-atomic="true"></div>
   </main>
 
   <footer id="siteFooter" class="site-footer has-action-bar">
@@ -553,7 +541,7 @@
           </svg>
           <span id="navDueDot" class="mnav-dot" hidden aria-hidden="true"></span>
         </span>
-        <span class="mnav-label">Haladás</span>
+        <span class="mnav-label">Haladás<span id="navDueSrText" class="visually-hidden"></span></span>
       </button>
 
       <button type="button" class="mnav-btn" data-nav-view="settings">
@@ -568,11 +556,11 @@
     </div>
   </nav>
 
-  <div id="statusNotice" class="status-toast" role="status" aria-live="polite" hidden></div>
+  <div id="statusNotice" class="status-toast" hidden></div>
 
   <dialog id="methodDialog" closedby="any" aria-labelledby="methodDialogTitle">
     <div class="dialog-head">
-      <h2 id="methodDialogTitle" class="type-title dialog-title">Tudományos háttér (PubMed, Europe PMC, ClinicalTrials.gov)</h2>
+      <h2 id="methodDialogTitle" class="type-title dialog-title" tabindex="-1" autofocus>Tudományos háttér (PubMed, Europe PMC, ClinicalTrials.gov)</h2>
     </div>
     <div class="dialog-body">
       <p><strong>Tanulási mechanika</strong></p>
@@ -612,17 +600,17 @@
     </div>
     <div class="dialog-foot">
       <form method="dialog">
-        <button type="submit" class="btn-primary" autofocus>Bezárás</button>
+        <button type="submit" class="btn-primary">Bezárás</button>
       </form>
     </div>
   </dialog>
 
-  <dialog id="resetDialog" closedby="any" aria-labelledby="resetDialogTitle">
+  <dialog id="resetDialog" closedby="any" aria-labelledby="resetDialogTitle" aria-describedby="resetDialogDesc">
     <div class="dialog-head">
       <h2 id="resetDialogTitle" class="type-title dialog-title">Törlöd a tanulási haladást?</h2>
     </div>
     <div class="dialog-body">
-      <p>Minden elmentett ismétlési időzítés és hibastatisztika törlődik ebből a böngészőből. Ha később vissza szeretnéd tölteni, előbb használd az Exportálás gombot.</p>
+      <p id="resetDialogDesc">Minden elmentett ismétlési időzítés és hibastatisztika törlődik ebből a böngészőből. Ha később vissza szeretnéd tölteni, előbb használd az Exportálás gombot.</p>
     </div>
     <div class="dialog-foot">
       <form method="dialog">

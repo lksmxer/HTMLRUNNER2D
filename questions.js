@@ -2205,7 +2205,7 @@
     ],
     "source": "exam",
     "topic": "Távközlés és átviteltechnika",
-    "prompt": "Mi jellemző a szövevényes hálózatra?",
+    "prompt": "Mi jellemző a szövevényes hálózatra? (2025)",
     "options": [
       "Könnyen vezérelhető",
       "Tartalékolási megoldást kínál",
@@ -3170,7 +3170,7 @@
     ],
     "source": "exam",
     "topic": "Egyenáramú hálózatok",
-    "prompt": "Mit nevezünk félvezetőknek?",
+    "prompt": "Mit nevezünk félvezetőknek? (2024)",
     "options": [
       "Azt az anyagot, melynek vezetőképessége fele akkora a vezetőének.",
       "Azt az anyagot, mely csak egyik irányban vezet.",
@@ -4806,7 +4806,7 @@
     ],
     "source": "exam",
     "topic": "Távközlés és átviteltechnika",
-    "prompt": "Melyik sodrott érpár tartalmaz árnyékolást és fémfóliát is?",
+    "prompt": "Melyik sodrott érpár tartalmaz árnyékolást és fémfóliát is? (2023)",
     "options": [
       "UTP",
       "FTP",
@@ -5677,7 +5677,7 @@
     ],
     "source": "exam",
     "topic": "Távközlés és átviteltechnika",
-    "prompt": "Mi jellemző a szövevényes hálózatra?",
+    "prompt": "Mi jellemző a szövevényes hálózatra? (2022)",
     "options": [
       "Olcsó megoldást kínál.",
       "Könnyen vezérelhető.",
@@ -5759,7 +5759,7 @@
     ],
     "source": "exam",
     "topic": "Távközlés és átviteltechnika",
-    "prompt": "Melyik sodrott érpár tartalmaz árnyékolást és fémfóliát is?",
+    "prompt": "Melyik sodrott érpár tartalmaz árnyékolást és fémfóliát is? (2022)",
     "options": [
       "UTP",
       "F-UTP",
@@ -8413,7 +8413,7 @@
     ],
     "source": "exam",
     "topic": "Egyenáramú hálózatok",
-    "prompt": "Mit nevezünk félvezetőknek?",
+    "prompt": "Mit nevezünk félvezetőknek? (2019)",
     "options": [
       "Azt az anyagot, melynek vezetőképessége fele akkora a vezetőének.",
       "Azt az anyagot, mely energiaközlés hatására vezetővé válik.",

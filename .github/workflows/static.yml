@@ -27,6 +27,8 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: 24
+      - name: Run tests
+        run: npm test
       - name: Stage runtime web assets
         run: node scripts/prepare-web.mjs
       - name: Setup Pages

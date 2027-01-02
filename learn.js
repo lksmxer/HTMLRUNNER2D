@@ -3,9 +3,11 @@
 // Adaptive Spaced Repetition + Interleaving Learning Engine (Szakma Sztar)
 (function (root) {
   const STORAGE_KEY = 'szakmasztar_srs_v1';
+  const CORRUPT_BACKUP_KEY = 'szakmasztar_srs_v1_corrupt_backup';
   const TIP_DISMISSED_KEY = 'szakmasztar_tip_dismissed_v1';
   const FOCUS_MODE_KEY = 'szakmasztar_focus_v1';
   const BREAK_CUE_KEY = 'szakmasztar_break_cue_v1';
+  const SHORTCUTS_KEY = 'szakmasztar_shortcuts_v1';
   const DAILY_KEY = 'szakmasztar_daily_v1';
   const GOAL_KEY = 'szakmasztar_goal_v1';
   const TRACK_KEY = 'szakmasztar_track_v1';
@@ -15,6 +17,11 @@
   const DEFAULT_DAILY_GOAL = 20;
   const MIN_DAILY_GOAL = 10;
   const MAX_DAILY_GOAL = 100;
+  const MAX_IMPORT_BYTES = 5 * 1024 * 1024;
+  const MAX_IMPORT_KEYS = 100000;
+  const MAX_IMPORT_ENTRIES = 5000;
+  const MAX_IMPORT_KEY_LEN = 256;
+  const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 
   const EXAM_TRACKS = {
     infokomm: {
@@ -31,13 +38,19 @@
     },
   };
 
+  function hasOwn(obj, key) {
+    return Boolean(obj && typeof obj === 'object' && Object.prototype.hasOwnProperty.call(obj, key));
+  }
+
   function normalizeTrackId(id) {
-    return Object.prototype.hasOwnProperty.call(EXAM_TRACKS, id) ? id : 'infokomm';
+    return hasOwn(EXAM_TRACKS, id) ? id : 'infokomm';
   }
 
   function isWeakRecord(rec) {
-    if (!rec) return false;
-    return Boolean((rec.lapses > 0 && rec.reps < 2) || rec.lastCorrect === false || rec.lastConf === 'low');
+    if (!rec || typeof rec !== 'object') return false;
+    const reps = Number.isFinite(Number(rec.reps)) ? Number(rec.reps) : 0;
+    const lapses = Number.isFinite(Number(rec.lapses)) ? Number(rec.lapses) : 0;
+    return Boolean((lapses > 0 && reps < 2) || rec.lastCorrect === false || rec.lastConf === 'low');
   }
 
   function localDateKey(now = new Date()) {
@@ -79,8 +92,15 @@
   }
 
   function gradeAnswer(question, selectedIndices) {
-    const correctSet = new Set(question.correct || []);
-    const selectedSet = new Set(selectedIndices || []);
+    if (!question || typeof question !== 'object' || !Array.isArray(question.correct)) {
+      return { isCorrect: false, correctSelected: [], wrong: [], missed: [] };
+    }
+    const validCorrect = question.correct.filter((i) => Number.isInteger(i) && i >= 0);
+    const validSelected = Array.isArray(selectedIndices)
+      ? selectedIndices.filter((i) => Number.isInteger(i) && i >= 0)
+      : [];
+    const correctSet = new Set(validCorrect);
+    const selectedSet = new Set(validSelected);
     const correctSelected = [];
     const wrong = [];
     const missed = [];
@@ -103,24 +123,27 @@
   }
 
   function scheduleReview(prevRecord, isCorrect, confidence = 'high', now = Date.now()) {
-    const prev = prevRecord || {
-      reps: 0,
-      intervalMin: 0,
-      ease: 2.5,
-      dueAt: 0,
-      lastConf: null,
-      lastCorrect: null,
-      lapses: 0,
-      seen: 0,
-    };
+    const safeNow = Number.isFinite(Number(now)) ? Number(now) : Date.now();
+    const prev = prevRecord && typeof prevRecord === 'object' ? prevRecord : {};
+    const prevRepsRaw = Number(prev.reps);
+    const prevReps = Number.isFinite(prevRepsRaw) && prevRepsRaw >= 0 ? Math.round(prevRepsRaw) : 0;
+    const prevIntervalRaw = Number(prev.intervalMin);
+    const prevInterval = Number.isFinite(prevIntervalRaw) && prevIntervalRaw >= 0
+      ? Math.min(MAX_INTERVAL_MIN, Math.round(prevIntervalRaw))
+      : 0;
+    const prevEaseRaw = Number(prev.ease);
+    let ease = Number.isFinite(prevEaseRaw) ? Math.min(3.0, Math.max(1.3, prevEaseRaw)) : 2.5;
+    const prevLapsesRaw = Number(prev.lapses);
+    let lapses = Number.isFinite(prevLapsesRaw) && prevLapsesRaw >= 0 ? Math.round(prevLapsesRaw) : 0;
+    const prevSeenRaw = Number(prev.seen);
+    const prevSeen = Number.isFinite(prevSeenRaw) && prevSeenRaw >= 0 ? Math.round(prevSeenRaw) : 0;
 
-    let reps = prev.reps || 0;
-    let intervalMin = prev.intervalMin || 0;
-    let ease = typeof prev.ease === 'number' ? prev.ease : 2.5;
-    let lapses = prev.lapses || 0;
+    let reps = prevReps;
+    let intervalMin = prevInterval;
     const conf = confidence === 'low' ? 'low' : 'high';
+    const correct = Boolean(isCorrect);
 
-    if (!isCorrect) {
+    if (!correct) {
       reps = 0;
       lapses += 1;
       ease = Math.max(1.3, Number((ease - 0.2).toFixed(2)));
@@ -129,46 +152,52 @@
     } else if (conf === 'low') {
       reps += 1;
       ease = Math.max(1.3, Number((ease - 0.05).toFixed(2)));
-      intervalMin = prev.reps === 0
+      intervalMin = prevReps === 0
         ? 30
-        : Math.min(MAX_INTERVAL_MIN, Math.max(30, Math.round(intervalMin * 1.25)));
+        : Math.min(MAX_INTERVAL_MIN, Math.max(30, Math.round(prevInterval * 1.25)));
     } else {
       reps += 1;
       ease = Math.min(3.0, Number((ease + 0.1).toFixed(2)));
-      if (prev.reps === 0) {
+      if (prevReps === 0) {
         intervalMin = 12 * 60;
-      } else if (prev.reps === 1) {
+      } else if (prevReps === 1) {
         intervalMin = 2 * 24 * 60;
       } else {
-        intervalMin = Math.min(MAX_INTERVAL_MIN, Math.round(intervalMin * ease));
+        intervalMin = Math.min(MAX_INTERVAL_MIN, Math.max(12 * 60, Math.round(prevInterval * ease)));
       }
     }
 
+    const safeInterval = Number.isFinite(intervalMin)
+      ? Math.min(MAX_INTERVAL_MIN, Math.max(1, Math.round(intervalMin)))
+      : 5;
+
     return {
       reps,
-      intervalMin,
+      intervalMin: safeInterval,
       ease,
-      dueAt: now + intervalMin * MIN_MS,
+      dueAt: safeNow + safeInterval * MIN_MS,
       lastConf: conf,
-      lastCorrect: Boolean(isCorrect),
+      lastCorrect: correct,
       lapses,
-      seen: (prev.seen || 0) + 1,
+      seen: prevSeen + 1,
     };
   }
 
   function filterQuestions(questions, opts = {}) {
     if (!Array.isArray(questions)) return [];
+    const safeOpts = opts && typeof opts === 'object' ? opts : {};
     const {
       mode = 'interleaved',
       topic = 'all',
       source = 'all',
       query = '',
       progress = {},
-    } = opts;
-
+    } = safeOpts;
+    const safeProgress = progress && typeof progress === 'object' ? progress : {};
     const qLower = typeof query === 'string' ? query.trim().toLowerCase() : '';
 
     return questions.filter((q) => {
+      if (!q || typeof q !== 'object') return false;
       if (topic !== 'all' && q.topic !== topic) return false;
 
       if (source === 'predicted' && q.source !== 'predicted') return false;
@@ -188,7 +217,8 @@
           (q.source === 'exam' && Array.isArray(q.years) && q.years.some((y) => typeof y === 'number' && y >= 2025));
         if (!isRecent) return false;
       } else if (mode === 'weak') {
-        if (!isWeakRecord(progress[q.id])) {
+        const rec = hasOwn(safeProgress, q.id) ? safeProgress[q.id] : null;
+        if (!isWeakRecord(rec)) {
           return false;
         }
       }
@@ -209,6 +239,9 @@
     if (typeof rawText !== 'string' || !rawText.trim()) {
       return { ok: false, error: 'A fájl üres.' };
     }
+    if (rawText.length > MAX_IMPORT_BYTES) {
+      return { ok: false, error: 'A fájl túl nagy (maximum 5 MB).' };
+    }
     let parsed;
     try {
       parsed = JSON.parse(rawText);
@@ -218,19 +251,33 @@
     if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
       return { ok: false, error: 'A fájl szerkezete nem megfelelő.' };
     }
-    const sourceMap = (parsed.progress && typeof parsed.progress === 'object' && !Array.isArray(parsed.progress))
+    const sourceMap = (hasOwn(parsed, 'progress') && parsed.progress && typeof parsed.progress === 'object' && !Array.isArray(parsed.progress))
       ? parsed.progress
       : parsed;
 
-    const cleaned = {};
+    const keys = Object.keys(sourceMap);
+    if (keys.length > MAX_IMPORT_KEYS) {
+      return { ok: false, error: 'Túl sok bejegyzés található a fájlban.' };
+    }
+
+    const cleaned = Object.create(null);
     let importedCount = 0;
     let skippedCount = 0;
 
-    for (const [id, rec] of Object.entries(sourceMap)) {
+    for (const id of keys) {
+      if (FORBIDDEN_KEYS.has(id) || id.length === 0 || id.length > MAX_IMPORT_KEY_LEN) {
+        skippedCount += 1;
+        continue;
+      }
+      if (importedCount >= MAX_IMPORT_ENTRIES) {
+        skippedCount += 1;
+        continue;
+      }
       if (validIdsSet && !validIdsSet.has(id)) {
         skippedCount += 1;
         continue;
       }
+      const rec = sourceMap[id];
       if (!rec || typeof rec !== 'object' || Array.isArray(rec)) {
         skippedCount += 1;
         continue;
@@ -265,18 +312,25 @@
       return { ok: false, error: 'Nem található érvényes tanulási bejegyzés a fájlban.' };
     }
     let importedGoal = null;
-    if (parsed.goal && typeof parsed.goal === 'object' && !Array.isArray(parsed.goal)) {
+    if (hasOwn(parsed, 'goal') && parsed.goal && typeof parsed.goal === 'object' && !Array.isArray(parsed.goal)) {
       const dg = clampDailyGoal(parsed.goal.dailyGoal);
       const ed = parseDateKeyUtc(parsed.goal.examDate) !== null ? parsed.goal.examDate : '';
       importedGoal = { dailyGoal: dg, examDate: ed };
     }
-    return { ok: true, progress: cleaned, importedCount, skippedCount, goal: importedGoal };
+    const importedTrack = hasOwn(parsed, 'track') && typeof parsed.track === 'string' && hasOwn(EXAM_TRACKS, parsed.track)
+      ? parsed.track
+      : null;
+    return { ok: true, progress: cleaned, importedCount, skippedCount, goal: importedGoal, track: importedTrack };
   }
 
   function getQuestionPriority(q, progress, now) {
-    const rec = progress[q.id];
-    if (!rec || !rec.seen) return 1.5;
-    if (rec.dueAt <= now) {
+    if (!q || typeof q !== 'object') return 0.0;
+    const safeProgress = progress && typeof progress === 'object' ? progress : {};
+    const safeNow = Number.isFinite(Number(now)) ? Number(now) : Date.now();
+    const rec = hasOwn(safeProgress, q.id) ? safeProgress[q.id] : null;
+    if (!rec || typeof rec !== 'object' || !rec.seen) return 1.5;
+    const dueAt = Number.isFinite(Number(rec.dueAt)) ? Number(rec.dueAt) : safeNow;
+    if (dueAt <= safeNow) {
       if (!rec.lastCorrect && rec.lastConf === 'high') return 4.0;
       if (!rec.lastCorrect) return 3.0;
       if (rec.lastConf === 'low') return 2.5;
@@ -287,20 +341,32 @@
 
   function selectNextQuestion(pool, progress = {}, opts = {}, randomFn = Math.random) {
     if (!Array.isArray(pool) || pool.length === 0) return null;
+    const validPool = pool.filter((q) => q && typeof q === 'object');
+    if (validPool.length === 0) return null;
+
+    const safeProgress = progress && typeof progress === 'object' ? progress : {};
+    const safeOpts = opts && typeof opts === 'object' ? opts : {};
     const {
       now = Date.now(),
       lastQuestionId = null,
       lastTopic = null,
       interleave = true,
-    } = opts;
+    } = safeOpts;
+    const safeNow = Number.isFinite(Number(now)) ? Number(now) : Date.now();
 
-    const candidates = pool.length > 1 && lastQuestionId
-      ? pool.filter((q) => q.id !== lastQuestionId)
-      : pool.slice();
+    const getDueAt = (q) => {
+      const rec = hasOwn(safeProgress, q.id) ? safeProgress[q.id] : null;
+      return rec && typeof rec === 'object' && Number.isFinite(Number(rec.dueAt)) ? Number(rec.dueAt) : safeNow;
+    };
+
+    const filtered = validPool.length > 1 && lastQuestionId
+      ? validPool.filter((q) => q.id !== lastQuestionId)
+      : validPool;
+    const candidates = filtered.length > 0 ? filtered : validPool;
 
     let bestPriority = -1;
     const scored = candidates.map((q) => {
-      const p = getQuestionPriority(q, progress, now);
+      const p = getQuestionPriority(q, safeProgress, safeNow);
       if (p > bestPriority) bestPriority = p;
       return { q, p };
     });
@@ -309,9 +375,13 @@
     if (bestPriority > 0) {
       topGroup = scored.filter((item) => item.p === bestPriority).map((item) => item.q);
     } else {
-      const minDue = Math.min(...candidates.map((q) => (progress[q.id] ? progress[q.id].dueAt : now)));
+      const minDue = Math.min(...candidates.map(getDueAt));
       const windowEnd = minDue + 5 * MIN_MS;
-      topGroup = candidates.filter((q) => (progress[q.id] ? progress[q.id].dueAt : now) <= windowEnd);
+      topGroup = candidates.filter((q) => getDueAt(q) <= windowEnd);
+    }
+
+    if (topGroup.length === 0) {
+      topGroup = candidates;
     }
 
     if (interleave && lastTopic) {
@@ -321,56 +391,69 @@
       }
     }
 
-    const idx = Math.floor(randomFn() * topGroup.length);
-    return topGroup[idx] || topGroup[0];
+    const r = typeof randomFn === 'function' ? Number(randomFn()) : Math.random();
+    const clamped = Number.isFinite(r) ? Math.min(0.999999999, Math.max(0, r)) : 0;
+    const idx = Math.floor(clamped * topGroup.length);
+    return topGroup[idx] || topGroup[0] || candidates[0] || null;
   }
 
   function formatIntervalHu(intervalMin) {
-    if (intervalMin < 60) return `${intervalMin} perc múlva`;
-    if (intervalMin < 24 * 60) {
-      const hrs = Math.round(intervalMin / 60);
+    const num = Number(intervalMin);
+    const safe = Number.isFinite(num) && num >= 1 ? Math.round(num) : 1;
+    if (safe < 60) return `${safe} perc múlva`;
+    if (safe < 24 * 60) {
+      const hrs = Math.round(safe / 60);
       return `${hrs} óra múlva`;
     }
-    const days = Math.round(intervalMin / (24 * 60));
+    const days = Math.round(safe / (24 * 60));
     return `${days} nap múlva`;
   }
 
   function computeStats(allQuestions, progress = {}, now = Date.now()) {
+    const safeQuestions = Array.isArray(allQuestions) ? allQuestions : [];
+    const safeProgress = progress && typeof progress === 'object' ? progress : {};
+    const safeNow = Number.isFinite(Number(now)) ? Number(now) : Date.now();
     const topicMap = new Map();
+    let total = 0;
     let mastered = 0;
     let dueCount = 0;
     let unseenCount = 0;
     let weakCount = 0;
 
-    for (const q of allQuestions) {
+    for (const q of safeQuestions) {
+      if (!q || typeof q !== 'object') continue;
+      total += 1;
       if (!topicMap.has(q.topic)) {
         topicMap.set(q.topic, { topic: q.topic, total: 0, mastered: 0, due: 0, seen: 0 });
       }
       const t = topicMap.get(q.topic);
       t.total += 1;
 
-      const rec = progress[q.id];
-      if (!rec || !rec.seen) {
+      const rec = hasOwn(safeProgress, q.id) ? safeProgress[q.id] : null;
+      if (!rec || typeof rec !== 'object' || !rec.seen) {
         unseenCount += 1;
       } else {
         t.seen += 1;
-        if (rec.reps >= 2 && rec.lastCorrect) {
+        const weak = isWeakRecord(rec);
+        const reps = Number.isFinite(Number(rec.reps)) ? Number(rec.reps) : 0;
+        const dueAt = Number.isFinite(Number(rec.dueAt)) ? Number(rec.dueAt) : safeNow;
+        if (reps >= 2 && rec.lastCorrect === true && !weak) {
           mastered += 1;
           t.mastered += 1;
         }
-        if (rec.dueAt <= now) {
+        if (dueAt <= safeNow) {
           dueCount += 1;
           t.due += 1;
         }
-        if (isWeakRecord(rec)) {
+        if (weak) {
           weakCount += 1;
         }
       }
     }
 
-    const perTopic = Array.from(topicMap.values()).sort((a, b) => a.topic.localeCompare(b.topic, 'hu'));
+    const perTopic = Array.from(topicMap.values()).sort((a, b) => String(a.topic).localeCompare(String(b.topic), 'hu'));
     return {
-      total: allQuestions.length,
+      total,
       mastered,
       dueCount,
       unseenCount,
@@ -393,11 +476,15 @@
     DAILY_KEY,
     GOAL_KEY,
     TRACK_KEY,
+    SHORTCUTS_KEY,
     EXAM_TRACKS,
     EYE_BREAK_MS,
     DEFAULT_DAILY_GOAL,
     MIN_DAILY_GOAL,
     MAX_DAILY_GOAL,
+    MAX_IMPORT_BYTES,
+    MAX_IMPORT_KEYS,
+    MAX_IMPORT_ENTRIES,
     normalizeTrackId,
     isWeakRecord,
     localDateKey,
@@ -466,6 +553,7 @@
     const siteFooter = document.getElementById('siteFooter');
     const desktopDueBadge = document.getElementById('desktopDueBadge');
     const navDueDot = document.getElementById('navDueDot');
+    const navDueSrText = document.getElementById('navDueSrText');
 
     const practiceDeckTag = document.getElementById('practiceDeckTag');
     const focusToggleBtn = document.getElementById('focusToggleBtn');
@@ -474,6 +562,8 @@
     const eyeBreakBanner = document.getElementById('eyeBreakBanner');
     const dismissBreakBtn = document.getElementById('dismissBreakBtn');
     const breakCueToggle = document.getElementById('breakCueToggle');
+    const shortcutsToggle = document.getElementById('shortcutsToggle');
+    const controlsHint = document.getElementById('controlsHint');
     const modeButtons = Array.from(document.querySelectorAll('.seg-btn[data-mode]'));
     const weakCountBadge = document.getElementById('weakCountBadge');
     const activeFilters = document.getElementById('activeFilters');
@@ -545,8 +635,10 @@
     const aboutSummary = document.getElementById('aboutSummary');
     const statusNotice = document.getElementById('statusNotice');
     const liveAnnouncer = document.getElementById('liveAnnouncer');
+    const alertAnnouncer = document.getElementById('alertAnnouncer');
 
     let saveWarnShown = false;
+    let corruptRecovered = false;
     let progress = loadProgress();
     let daily = loadDailyState();
     let goalSettings = loadGoalSettings();
@@ -558,10 +650,12 @@
     let activeTopic = 'all';
     let activeSource = 'all';
     let searchQuery = '';
+    let searchTimer = null;
     let activeView = 'practice';
     let noticeTimer = null;
     let focusMode = getFlag(FOCUS_MODE_KEY);
     let breakCueEnabled = readBreakPref();
+    let shortcutsEnabled = readShortcutsPref();
     let studyStartMs = Date.now();
 
     function readBreakPref() {
@@ -575,6 +669,22 @@
     function writeBreakPref(enabled) {
       try {
         localStorage.setItem(BREAK_CUE_KEY, enabled ? '1' : '0');
+      } catch {
+        // Storage unavailable; keep state in memory only.
+      }
+    }
+
+    function readShortcutsPref() {
+      try {
+        return localStorage.getItem(SHORTCUTS_KEY) !== '0';
+      } catch {
+        return true;
+      }
+    }
+
+    function writeShortcutsPref(enabled) {
+      try {
+        localStorage.setItem(SHORTCUTS_KEY, enabled ? '1' : '0');
       } catch {
         // Storage unavailable; keep state in memory only.
       }
@@ -600,11 +710,18 @@
     function loadProgress() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return {};
+        if (!raw || raw.trim() === '{}') return Object.create(null);
         const res = parseImportedProgress(raw, validIds);
-        return res.ok ? res.progress : {};
+        if (res.ok) return res.progress;
+        try {
+          localStorage.setItem(CORRUPT_BACKUP_KEY, raw);
+        } catch {
+          // Best-effort backup; proceed with empty clean state.
+        }
+        corruptRecovered = true;
+        return Object.create(null);
       } catch {
-        return {};
+        return Object.create(null);
       }
     }
 
@@ -615,10 +732,16 @@
     }
 
     function saveProgress() {
+      const serialized = JSON.stringify(progress);
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+        localStorage.setItem(STORAGE_KEY, serialized);
       } catch {
-        warnStorageFailure();
+        try {
+          localStorage.removeItem(CORRUPT_BACKUP_KEY);
+          localStorage.setItem(STORAGE_KEY, serialized);
+        } catch {
+          warnStorageFailure();
+        }
       }
     }
 
@@ -697,21 +820,25 @@
       );
     }
 
-    function announce(msg) {
-      liveAnnouncer.textContent = '';
+    function announce(msg, urgency = 'polite') {
+      const target = urgency === 'assertive' ? alertAnnouncer : liveAnnouncer;
+      if (!target) return;
+      target.textContent = '';
       requestAnimationFrame(() => {
-        liveAnnouncer.textContent = msg;
+        target.textContent = msg;
       });
     }
 
     function showNotice(msg, kind = 'ok') {
       if (noticeTimer) clearTimeout(noticeTimer);
-      statusNotice.textContent = msg;
-      statusNotice.className = `status-toast ${kind === 'error' ? 'is-error' : 'is-ok'}`;
-      statusNotice.hidden = false;
-      announce(msg);
+      if (statusNotice) {
+        statusNotice.textContent = msg;
+        statusNotice.className = `status-toast ${kind === 'error' ? 'is-error' : 'is-ok'}`;
+        statusNotice.hidden = false;
+      }
+      announce(msg, kind === 'error' ? 'assertive' : 'polite');
       noticeTimer = setTimeout(() => {
-        statusNotice.hidden = true;
+        if (statusNotice) statusNotice.hidden = true;
       }, 4500);
     }
 
@@ -761,8 +888,8 @@
 
     function syncActionBarVisibility() {
       const show = activeView === 'practice' && activeQuestion !== null;
-      practiceActionBar.hidden = !show;
-      siteFooter.classList.toggle('has-action-bar', show);
+      if (practiceActionBar) practiceActionBar.hidden = !show;
+      if (siteFooter) siteFooter.classList.toggle('has-action-bar', show);
       if (viewSections.practice) {
         viewSections.practice.classList.toggle('no-action-bar', !show);
       }
@@ -804,6 +931,10 @@
       const { announceChange = true } = opts;
       const normalized = normalizeTrackId(nextTrackId);
       if (normalized === activeTrack) return;
+      if (searchTimer) {
+        clearTimeout(searchTimer);
+        searchTimer = null;
+      }
       activeTrack = normalized;
       writeTrackPref(activeTrack);
       allQuestions = trackBanks[activeTrack] || [];
@@ -931,11 +1062,15 @@
     }
 
     function resetAllFilters() {
+      if (searchTimer) {
+        clearTimeout(searchTimer);
+        searchTimer = null;
+      }
       activeMode = 'interleaved';
       activeTopic = 'all';
       activeSource = 'all';
       searchQuery = '';
-      searchInput.value = '';
+      if (searchInput) searchInput.value = '';
       syncFilterControls();
       renderTopicsView();
       showNextQuestion();
@@ -1049,9 +1184,9 @@
 
     function updateDeckLabels(poolCount) {
       const title = describeDeckTitle();
-      practiceDeckTag.textContent = `${poolCount} kérdés`;
-      barDeckTitle.textContent = title;
-      barDeckSub.textContent = `${poolCount} kérdés`;
+      if (practiceDeckTag) practiceDeckTag.textContent = `${poolCount} kérdés`;
+      if (barDeckTitle) barDeckTitle.textContent = title;
+      if (barDeckSub) barDeckSub.textContent = `${poolCount} kérdés`;
     }
 
     function renderGoalCard(stats) {
@@ -1120,9 +1255,14 @@
       weakCountBadge.hidden = stats.weakCount === 0;
       weakCountBadge.classList.toggle('has-weak', stats.weakCount > 0);
 
-      desktopDueBadge.textContent = String(stats.dueCount);
-      desktopDueBadge.hidden = stats.dueCount === 0;
-      navDueDot.hidden = stats.dueCount === 0;
+      if (desktopDueBadge) {
+        desktopDueBadge.textContent = String(stats.dueCount);
+        desktopDueBadge.hidden = stats.dueCount === 0;
+      }
+      if (navDueDot) navDueDot.hidden = stats.dueCount === 0;
+      if (navDueSrText) {
+        navDueSrText.textContent = stats.dueCount > 0 ? ` (${stats.dueCount} esedékes)` : '';
+      }
 
       practiceWeakBtn.disabled = stats.weakCount === 0;
       practiceWeakBtn.textContent = stats.weakCount > 0
@@ -1178,16 +1318,17 @@
       });
     }
 
-    function showNextQuestion() {
+    function showNextQuestion(opts = {}) {
+      const { moveFocus = false } = opts && typeof opts === 'object' ? opts : {};
       syncFilterControls();
       renderTelemetry();
 
       if (allQuestions.length === 0) {
         activeQuestion = null;
-        quizCard.hidden = true;
-        emptyBanner.hidden = false;
-        emptyBannerText.textContent = 'A kiválasztott kérdésbank nem töltődött be.';
-        emptyActionBtn.hidden = true;
+        if (quizCard) quizCard.hidden = true;
+        if (emptyBanner) emptyBanner.hidden = false;
+        if (emptyBannerText) emptyBannerText.textContent = 'A kiválasztott kérdésbank nem töltődött be.';
+        if (emptyActionBtn) emptyActionBtn.hidden = true;
         updateDeckLabels(0);
         syncActionBarVisibility();
         return;
@@ -1202,22 +1343,27 @@
 
       if (pool.length === 0) {
         activeQuestion = null;
-        quizCard.hidden = true;
-        emptyBanner.hidden = false;
-        if (searchQuery.trim()) {
-          emptyBannerText.textContent = `Nincs találat erre a keresésre: "${searchQuery.trim()}".`;
-        } else if (activeMode === 'weak') {
-          emptyBannerText.textContent = 'Még nincs elrontott vagy tippelt kérdésed. Kezdd a Vegyes móddal!';
-        } else {
-          emptyBannerText.textContent = 'Ezzel a szűrőkombinációval nincs kérdés.';
+        if (quizCard) quizCard.hidden = true;
+        if (emptyBanner) emptyBanner.hidden = false;
+        if (emptyBannerText) {
+          if (searchQuery.trim()) {
+            emptyBannerText.textContent = `Nincs találat erre a keresésre: "${searchQuery.trim()}".`;
+          } else if (activeMode === 'weak') {
+            emptyBannerText.textContent = 'Még nincs elrontott vagy tippelt kérdésed. Kezdd a Vegyes móddal!';
+          } else {
+            emptyBannerText.textContent = 'Ezzel a szűrőkombinációval nincs kérdés.';
+          }
         }
-        emptyActionBtn.hidden = false;
+        if (emptyActionBtn) {
+          emptyActionBtn.hidden = false;
+          if (moveFocus) emptyActionBtn.focus({ preventScroll: true });
+        }
         syncActionBarVisibility();
         return;
       }
 
-      emptyBanner.hidden = true;
-      quizCard.hidden = false;
+      if (emptyBanner) emptyBanner.hidden = true;
+      if (quizCard) quizCard.hidden = false;
 
       const q = selectNextQuestion(pool, progress, {
         now: Date.now(),
@@ -1225,19 +1371,32 @@
         lastTopic,
         interleave: activeMode !== 'topic',
       });
+      if (!q) {
+        activeQuestion = null;
+        if (quizCard) quizCard.hidden = true;
+        if (emptyBanner) emptyBanner.hidden = false;
+        if (emptyBannerText) emptyBannerText.textContent = 'Nem sikerült kérdést kiválasztani.';
+        if (emptyActionBtn) emptyActionBtn.hidden = false;
+        syncActionBarVisibility();
+        return;
+      }
       renderQuestion(q);
       syncActionBarVisibility();
+      if (moveFocus && quizPrompt) {
+        quizPrompt.focus({ preventScroll: true });
+      }
     }
 
     function renderQuestion(q) {
+      if (!q || !quizOptions || !quizPrompt) return;
       activeQuestion = q;
       graded = false;
       lastQuestionId = q.id;
       lastTopic = q.topic;
-      quizCard.hidden = false;
-      emptyBanner.hidden = true;
+      if (quizCard) quizCard.hidden = false;
+      if (emptyBanner) emptyBanner.hidden = true;
 
-      const rec = progress[q.id];
+      const rec = hasOwn(progress, q.id) ? progress[q.id] : null;
       const yrs = Array.isArray(q.years) ? q.years.slice().sort((a, b) => b - a).join(', ') : '';
       const sourceText = q.source === 'predicted' ? 'Várható kérdés (2027+)' : `OSZTV ${yrs}`;
       const hasWarningPill = Boolean(rec && rec.seen && (!rec.lastCorrect || rec.lastConf === 'low'));
@@ -1468,10 +1627,11 @@
       if (isNativeAndroid() && plugins && plugins.Filesystem && plugins.Share) {
         try {
           const written = await plugins.Filesystem.writeFile({
-            path: 'szakmasztar-haladas.json',
+            path: 'exports/szakmasztar-haladas.json',
             data: payload,
             directory: 'CACHE',
             encoding: 'utf8',
+            recursive: true,
           });
           await plugins.Share.share({
             title: 'Szakma Sztár haladás',
@@ -1495,7 +1655,7 @@
       document.body.appendChild(a);
       a.click();
       a.remove();
-      URL.revokeObjectURL(url);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
       showNotice('Haladás exportálva a szakmasztar-haladas.json fájlba.', 'ok');
     }
 
@@ -1569,13 +1729,33 @@
         if (focusToggleBtn) focusToggleBtn.focus({ preventScroll: true });
       });
     }
+    function syncShortcutsUi() {
+      if (shortcutsToggle) {
+        shortcutsToggle.checked = shortcutsEnabled;
+        shortcutsToggle.setAttribute('aria-checked', shortcutsEnabled ? 'true' : 'false');
+      }
+      if (controlsHint) {
+        controlsHint.hidden = !shortcutsEnabled;
+      }
+    }
+
     if (breakCueToggle) {
       breakCueToggle.checked = breakCueEnabled;
+      breakCueToggle.setAttribute('aria-checked', breakCueEnabled ? 'true' : 'false');
       breakCueToggle.addEventListener('change', () => {
         breakCueEnabled = breakCueToggle.checked;
+        breakCueToggle.setAttribute('aria-checked', breakCueEnabled ? 'true' : 'false');
         writeBreakPref(breakCueEnabled);
         studyStartMs = Date.now();
         if (!breakCueEnabled && eyeBreakBanner) eyeBreakBanner.hidden = true;
+      });
+    }
+    syncShortcutsUi();
+    if (shortcutsToggle) {
+      shortcutsToggle.addEventListener('change', () => {
+        shortcutsEnabled = shortcutsToggle.checked;
+        writeShortcutsPref(shortcutsEnabled);
+        syncShortcutsUi();
       });
     }
     if (dismissBreakBtn) {
@@ -1605,11 +1785,20 @@
 
     searchInput.addEventListener('input', () => {
       searchQuery = searchInput.value;
-      syncFilterControls();
-      renderTopicsView();
+      clearSearchBtn.hidden = searchQuery.length === 0;
+      if (searchTimer) clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        searchTimer = null;
+        syncFilterControls();
+        renderTopicsView();
+      }, 150);
     });
 
     clearSearchBtn.addEventListener('click', () => {
+      if (searchTimer) {
+        clearTimeout(searchTimer);
+        searchTimer = null;
+      }
       searchQuery = '';
       searchInput.value = '';
       syncFilterControls();
@@ -1618,6 +1807,10 @@
     });
 
     startSearchDeckBtn.addEventListener('click', () => {
+      if (searchTimer) {
+        clearTimeout(searchTimer);
+        searchTimer = null;
+      }
       activeTopic = 'all';
       activeMode = 'interleaved';
       syncFilterControls();
@@ -1642,7 +1835,7 @@
     });
     btnSubmitLow.addEventListener('click', () => submitAnswer('low', false));
     btnDontKnow.addEventListener('click', () => submitAnswer('low', true));
-    btnNextQuestion.addEventListener('click', showNextQuestion);
+    btnNextQuestion.addEventListener('click', () => showNextQuestion({ moveFocus: true }));
 
     for (const btn of exportButtons) {
       btn.addEventListener('click', exportProgressJson);
@@ -1656,6 +1849,10 @@
     importFileInput.addEventListener('change', async () => {
       const file = importFileInput.files && importFileInput.files[0];
       if (!file) return;
+      if (file.size > MAX_IMPORT_BYTES) {
+        showNotice('Sikertelen importálás: a fájl túl nagy (maximum 5 MB).', 'error');
+        return;
+      }
       try {
         const text = await file.text();
         const res = parseImportedProgress(text, validIds);
@@ -1669,8 +1866,12 @@
           goalSettings = res.goal;
           saveGoalSettings();
         }
-        showNextQuestion();
-        if (activeView === 'topics') renderTopicsView();
+        if (res.track && res.track !== activeTrack) {
+          switchTrack(res.track, { announceChange: false });
+        } else {
+          showNextQuestion();
+          if (activeView === 'topics') renderTopicsView();
+        }
         const extra = res.skippedCount > 0 ? ` (${res.skippedCount} ismeretlen bejegyzés kihagyva)` : '';
         showNotice(`Betöltve: ${res.importedCount} kérdés haladása${extra}.`, 'ok');
       } catch {
@@ -1679,7 +1880,7 @@
     });
 
     resetConfirmBtn.addEventListener('click', () => {
-      progress = {};
+      progress = Object.create(null);
       daily = freshDailyState();
       saveProgress();
       saveDailyState();
@@ -1694,21 +1895,26 @@
 
       const target = e.target;
       const tag = target && target.tagName ? target.tagName.toUpperCase() : '';
+      const role = target && typeof target.getAttribute === 'function' ? String(target.getAttribute('role') || '').toLowerCase() : '';
       const inputType = target && target.type ? String(target.type).toLowerCase() : '';
-      const isTextField = tag === 'TEXTAREA' || tag === 'SELECT' || (tag === 'INPUT' && inputType !== 'radio' && inputType !== 'checkbox');
+      const isTextField = tag === 'TEXTAREA' || tag === 'SELECT' || role === 'textbox' || role === 'searchbox' ||
+        (tag === 'INPUT' && inputType !== 'radio' && inputType !== 'checkbox');
       if (isTextField || (target && target.isContentEditable)) return;
+
+      if (e.key === 'Escape' && focusMode) {
+        e.preventDefault();
+        applyFocusMode(false);
+        if (focusToggleBtn) focusToggleBtn.focus({ preventScroll: true });
+        return;
+      }
+
+      if (!shortcutsEnabled) return;
 
       if (e.key === 'f' || e.key === 'F') {
         e.preventDefault();
         applyFocusMode(!focusMode);
         if (focusMode && focusExitBtn) focusExitBtn.focus({ preventScroll: true });
         else if (!focusMode && focusToggleBtn) focusToggleBtn.focus({ preventScroll: true });
-        return;
-      }
-      if (e.key === 'Escape' && focusMode) {
-        e.preventDefault();
-        applyFocusMode(false);
-        if (focusToggleBtn) focusToggleBtn.focus({ preventScroll: true });
         return;
       }
 
@@ -1731,8 +1937,45 @@
         submitAnswer('low', false);
       } else if (graded && (e.key === 'n' || e.key === 'N' || (e.code === 'Space' && tag !== 'BUTTON' && tag !== 'A' && tag !== 'SUMMARY'))) {
         e.preventDefault();
-        showNextQuestion();
+        showNextQuestion({ moveFocus: true });
       }
+    });
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === STORAGE_KEY) {
+        progress = loadProgress();
+        renderTelemetry();
+        if (activeView === 'topics') renderTopicsView();
+        if (activeQuestion) updateDeckLabels(getActivePool().length);
+      } else if (e.key === DAILY_KEY) {
+        daily = loadDailyState();
+        renderTelemetry();
+      } else if (e.key === GOAL_KEY) {
+        goalSettings = loadGoalSettings();
+        renderTelemetry();
+      } else if (e.key === TRACK_KEY) {
+        const nextTrack = readTrackPref();
+        if (nextTrack !== activeTrack) {
+          switchTrack(nextTrack, { announceChange: false });
+        }
+      } else if (e.key === SHORTCUTS_KEY) {
+        shortcutsEnabled = readShortcutsPref();
+        syncShortcutsUi();
+      } else if (e.key === BREAK_CUE_KEY) {
+        breakCueEnabled = readBreakPref();
+        if (breakCueToggle) {
+          breakCueToggle.checked = breakCueEnabled;
+          breakCueToggle.setAttribute('aria-checked', breakCueEnabled ? 'true' : 'false');
+        }
+        if (!breakCueEnabled && eyeBreakBanner) eyeBreakBanner.hidden = true;
+      }
+    });
+
+    window.addEventListener('error', (e) => {
+      console.error('Váratlan hiba:', e.error || e.message);
+    });
+    window.addEventListener('unhandledrejection', (e) => {
+      console.error('Kezeletlen ígéret hiba:', e.reason);
     });
 
     function handleHistoryChange() {
@@ -1766,9 +2009,14 @@
     }
 
     if ('serviceWorker' in navigator && !isNativeAndroid() && /^https?:$/.test(window.location.protocol)) {
-      const registerSw = () => navigator.serviceWorker.register('./sw.js').catch(() => {});
+      const registerSw = () => navigator.serviceWorker.register('./sw.js')
+        .catch((err) => console.warn('Service Worker regisztráció sikertelen:', err));
       if (document.readyState === 'complete') registerSw();
       else window.addEventListener('load', registerSw, { once: true });
+    }
+
+    if (typeof navigator !== 'undefined' && navigator.storage && typeof navigator.storage.persist === 'function') {
+      navigator.storage.persist().catch(() => {});
     }
 
     const initialHash = window.location.hash.replace(/^#/, '');
@@ -1787,6 +2035,9 @@
       document.title = formatViewTitle('practice');
       syncActionBarVisibility();
       applyFocusMode(focusMode);
+    }
+    if (corruptRecovered) {
+      showNotice('A mentett haladás sérült volt, biztonsági másolat készült róla a böngészőben.', 'error');
     }
   });
 })(typeof window !== 'undefined' ? window : globalThis);
