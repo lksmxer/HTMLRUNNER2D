@@ -1016,6 +1016,12 @@ h2:focus:not(:focus-visible) {
   margin-top: 14px;
   padding: 20px;
   border-radius: 28px;
+  touch-action: pan-y;
+  transition: transform 160ms ease-out, opacity 160ms ease-out;
+}
+
+.quiz-card.is-swiping {
+  transition: none;
 }
 
 .quiz-form {
@@ -1106,6 +1112,7 @@ h2:focus:not(:focus-visible) {
 }
 
 .option-card {
+  position: relative;
   display: grid;
   grid-template-columns: 24px minmax(0, 1fr);
   align-items: start;
@@ -1116,6 +1123,22 @@ h2:focus:not(:focus-visible) {
   background-color: var(--surface-low);
   color: var(--ink);
   transition: background-color 120ms ease, box-shadow 120ms ease;
+}
+
+.option-card > input[type="radio"],
+.option-card > input[type="checkbox"] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+  appearance: none;
+  -webkit-appearance: none;
 }
 
 .option-card:hover:not(.is-locked) {
@@ -1133,6 +1156,8 @@ h2:focus:not(:focus-visible) {
 }
 
 .m3-control-box {
+  grid-column: 1;
+  grid-row: 1;
   width: 22px;
   height: 22px;
   margin-top: 2px;
@@ -1182,12 +1207,14 @@ h2:focus:not(:focus-visible) {
 }
 
 .option-content {
+  grid-column: 2;
+  grid-row: 1;
   display: flex;
   flex-direction: column;
   gap: 5px;
   min-width: 0;
   max-width: 62ch;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   font-size: 16px;
   line-height: 1.5;
 }
@@ -2716,5 +2743,141 @@ html[data-focus="true"] .bottom-action-inner {
   .option-card.is-wrong,
   .option-card.is-missed {
     border-width: 2px;
+  }
+}
+
+/* Serverless sync-code dialog controls & reminder time row */
+.sync-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--hairline);
+}
+
+.sync-label {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.sync-code-area {
+  width: 100%;
+  min-height: 76px;
+  padding: 10px 12px;
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  background-color: var(--surface-low);
+  color: var(--ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.45;
+  resize: vertical;
+  word-break: break-all;
+}
+
+.sync-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.setting-sub-row {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+/* Printable weak-point study sheet */
+.print-sheet {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    display: block !important;
+    min-height: auto !important;
+    overflow: visible !important;
+  }
+
+  .skip-link,
+  .app-header,
+  .app-main,
+  .site-footer,
+  .bottom-action-bar,
+  .mobile-bottom-nav,
+  .status-toast,
+  dialog {
+    display: none !important;
+  }
+
+  .print-sheet {
+    display: block !important;
+    color: #111111;
+    background: #ffffff;
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+
+  .print-sheet-head {
+    margin: 0 0 12pt;
+    padding-bottom: 8pt;
+    border-bottom: 2px solid #222222;
+  }
+
+  .print-sheet-head h1 {
+    margin: 0 0 4pt;
+    font-size: 16pt;
+    color: #111111;
+  }
+
+  .print-sheet-head p {
+    margin: 0;
+    font-size: 9.5pt;
+    color: #444444;
+  }
+
+  .print-item {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    padding: 8pt 0;
+    border-bottom: 1px solid #d0d5ce;
+  }
+
+  .print-meta {
+    margin: 0 0 3pt;
+    font-size: 8.5pt;
+    font-weight: 600;
+    color: #444444;
+  }
+
+  .print-prompt {
+    margin: 0 0 4pt;
+    font-size: 10.5pt;
+    font-weight: 600;
+    color: #111111;
+  }
+
+  .print-answer {
+    margin: 0 0 3pt;
+    font-size: 9.5pt;
+    color: #144d28;
+    font-weight: 600;
+  }
+
+  .print-explanation {
+    margin: 0;
+    font-size: 9.5pt;
+    color: #222222;
   }
 }

@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: LicenseRef-MITNC-1.1
 // Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
 // Resilient offline Service Worker for Szakma Sztar Gyakorlo (SWR navigation, network-first banks, bounded runtime cache).
-const CACHE_NAME = 'szakmasztar-v3';
-const RUNTIME_CACHE = 'szakmasztar-runtime-v3';
+const CACHE_NAME = 'szakmasztar-v4';
+const RUNTIME_CACHE = 'szakmasztar-runtime-v4';
 const MAX_RUNTIME_ENTRIES = 50;
 const PRECACHE_URLS = [
   './',

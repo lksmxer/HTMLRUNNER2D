@@ -31,8 +31,8 @@ A legtöbb vizsgafelkészítő oldal reklámokkal teli, belépést kér vagy int
   - Hibánál vagy a **Nem tudom** gombnál a magyarázat azonnal látszik; helyes válasznál a **Miért ez a helyes válasz?** sorra kattintva nyitható ki.
   - A **Gyenge pontok** sorból egy korábban elrontott kérdés kikerül, amint legalább kétszer magabiztosan eltalálod.
 - **Témakörök:** gyors keresés az aktív kérdésbankban (például `OSPF`, `VLAN`, `Kirchhoff`, `Active Directory`, `Linux`), forrásszűrők (**Összes**, **Vizsgák (2016-2026)**, **2025-2026 + Várható**, **Várható (2027+)**) és egygombos témakörindítás szűrőszivárgás nélkül.
-- **Haladás:** elsajátított kérdések, esedékes ismétlések, napi válaszok és pontosság (frissítés után is megmarad), témakörönkénti bontás, valamint **Napi cél** (`10`-`100` kérdés, alapból `20`) opcionális **vizsgadátum szerinti tempószámítóval**, sorozatszámláló okozta nyomás nélkül.
-- **Beállítások:** világos (meleg papírhatású `Zsálya zöld` alapértelmezett), sötét vagy rendszerkövető mód, négy Material You színtéma (`Zsálya zöld`, `Pixel kék`, `Lila`, `Terrakotta`), kikapcsolható **20-20-20 szempihenő emlékeztető** és **Billentyűparancsok** kapcsoló (WCAG 2.1.4), valamint JSON export/import/törlés.
+- **Haladás:** elsajátított kérdések, esedékes ismétlések, napi válaszok és pontosság (frissítés után is megmarad), témakörönkénti bontás, **Gyenge pontok nyomtatása** (PDF vagy önálló HTML lap magyar magyarázatokkal), valamint **Napi cél** (`10`-`100` kérdés, alapból `20`) opcionális **vizsgadátum szerinti tempószámítóval**, sorozatszámláló okozta nyomás nélkül.
+- **Beállítások:** világos (meleg papírhatású `Zsálya zöld` alapértelmezett), sötét vagy rendszerkövető mód, négy Material You színtéma (`Zsálya zöld`, `Pixel kék`, `Lila`, `Terrakotta`), kikapcsolható **20-20-20 szempihenő emlékeztető**, **Billentyűparancsok** kapcsoló (WCAG 2.1.4), opcionális **rezgés visszajelzés** (mobil és APK, plusz balra húzás a következő kérdéshez), **napi helyi emlékeztető** (Android APK), szerver nélküli **átviteli kód** (`SZ1.` tömörített másolható kód), valamint JSON export/import/törlés.
 
 ## Képernyőképek
 
@@ -65,14 +65,14 @@ A webalkalmazás és a PWA helyileg csomagolt `.woff2` betűtípusokat és cache
 Minden `main` ágra érkező módosítás automatikusan elindítja az [`.github/workflows/android-build.yml`](./.github/workflows/android-build.yml) folyamatot, és közzéteszi a `szakmasztar-v<verzió>.apk` fájlt a [GitHub Releases](https://github.com/lksmxer/szakmasztar-gyakorlo/releases/latest) oldalon.
 
 - **100% offline engedélyek:** az APK **nem kér `INTERNET` engedélyt** (`android:allowBackup="false"`, `android:usesCleartextTraffic="false"`, R8 minifikálás és erőforrás-zsugorítás bekapcsolva).
-- **Natív Android funkciók:** a hardveres **Vissza** gomb előbb a nyitott ablakot zárja be, majd kilép a Fókusz módból, végül visszalép a Gyakorlás nézetre. A JSON exportálás a natív megosztás/mentés lapot nyitja meg.
+- **Natív Android funkciók:** a hardveres **Vissza** gomb előbb a nyitott ablakot zárja be, majd kilép a Fókusz módból, végül visszalép a Gyakorlás nézetre. A JSON exportálás és a gyenge pontok összefoglalója a natív megosztás/mentés lapot nyitja meg, a **Beállítások** nézetben pedig opcionális helyi napi emlékeztető kapcsolható be `INTERNET` engedély nélkül.
 - **Automatikus frissítés Obtainiummal:** [Hozzáadás Obtainiumhoz](https://apps.obtainium.imranr.dev/redirect.html?r=obtainium%3A%2F%2Fadd%2Fhttps%3A%2F%2Fgithub.com%2Flksmxer%2Fszakmasztar-gyakorlo).
 - **Play Protect megjegyzés:** Google Play-en kívül telepített APK esetén megjelenhet ismeretlen fejlesztői figyelmeztetés. Saját állandó aláíró kulcshoz állítsd be a `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` és `KEY_PASSWORD` GitHub Secrets értékeket; ezek nélkül a Gradle debug kulccsal írja alá a buildet.
 
 SLSA build-eredet ellenőrzés:
 
 ```bash
-gh attestation verify szakmasztar-v1.3.0.apk --repo lksmxer/szakmasztar-gyakorlo
+gh attestation verify szakmasztar-v1.4.0.apk --repo lksmxer/szakmasztar-gyakorlo
 ```
 
 </details>
@@ -135,7 +135,7 @@ Zero-build statikus HTML/CSS/JavaScript webalkalmazás, amit a `scripts/prepare-
 | `index.html`, `styles.css`, `boot.js`, `theme.js`, `learn.js` | Négy nézet, vizsgasor választó, Material 3 Expressive stílus, CSP-barát előkészítő betöltés, témakezelő, tanulási motor, napi cél, PWA és Android hidak |
 | `questions.js` | Infokommunikációs hálózatépítő és -üzemeltető: 730 kérdés és magyar magyarázat (`window.SZAKMASZTAR_QUESTIONS`) |
 | `questions-rendszer.js` | Informatikai rendszer- és alkalmazás-üzemeltető technikus: 974 kérdés és magyar magyarázat (`window.SZAKMASZTAR_RENDSZER_QUESTIONS`) |
-| `fonts/`, `icons/`, `manifest.json`, `sw.js` | Helyi `.woff2` betűtípusok, ikonok és hibatűrő offline PWA (`szakmasztar-v3`, SWR navigáció, network-first kérdésbankok) |
+| `fonts/`, `icons/`, `manifest.json`, `sw.js` | Helyi `.woff2` betűtípusok, ikonok és hibatűrő offline PWA (`szakmasztar-v4`, automatikus frissítés, SWR navigáció, network-first kérdésbankok) |
 | `capacitor.config.json`, `android/` | Offline Capacitor Android APK (`com.lksmxer.szakmasztar`, `INTERNET` engedély nélkül) |
 | `.github/workflows/static.yml`, `android-build.yml` | GitHub Pages telepítés (`www/`) és automatikus APK Release build |
 | `tests/learn.test.mjs` | Automatikus egység- és ellenőrző tesztek |
@@ -154,7 +154,7 @@ Zero-build statikus HTML/CSS/JavaScript webalkalmazás, amit a `scripts/prepare-
 - Minden eredmény, napi számláló, célbeállítás, választott vizsgasor és ismétlési időzítés kizárólag a saját eszközödön (`localStorage`) tárolódik.
 - Betöltéskor és importáláskor az adatok ellenőrzésen mennek keresztül a hibás bejegyzések kiszűréséhez.
 - Nincs saját szerver, sütiablak, analitika vagy külső betűtípus-kérés; az Android APK nem kér `INTERNET` engedélyt.
-- A **Beállítások** nézetben (**Exportálás (JSON)** / **Importálás (JSON)**) bármikor mentheted vagy átviheted a `szakmasztar-haladas.json` fájlt (legfeljebb 5 MB; importáláskor a haladás, a napi cél és az aktív vizsgasor is visszaáll).
+- A **Beállítások** nézetben (**Átviteli kód** / **Exportálás (JSON)** / **Importálás (JSON)**) bármikor mentheted vagy átviheted a haladásodat, a napi célt és az aktív vizsgasort szerver nélkül (`SZ1.` tömörített kód vagy `szakmasztar-haladas.json`, legfeljebb 5 MB).
 
 ## Licenc
 
