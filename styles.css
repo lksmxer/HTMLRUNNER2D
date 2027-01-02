@@ -283,6 +283,8 @@ html {
   color: var(--ink);
   accent-color: var(--primary);
   scrollbar-color: var(--timeline-rail) var(--canvas);
+  scroll-padding-top: 80px;
+  scroll-padding-bottom: 180px;
 }
 
 body {
@@ -731,7 +733,7 @@ h2:focus:not(:focus-visible) {
   width: 100%;
 }
 
-.app-main:focus-visible {
+.app-main:focus:not(:focus-visible) {
   outline: none;
 }
 
@@ -2239,7 +2241,7 @@ kbd {
   max-width: 1200px;
   width: 100%;
   margin: 0 auto;
-  padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+  padding: 16px 16px calc(92px + env(safe-area-inset-bottom));
   border-top: 1px solid var(--hairline);
   display: flex;
   flex-wrap: wrap;
@@ -2248,6 +2250,10 @@ kbd {
   gap: 8px 16px;
   font-size: 13px;
   color: var(--ink-subtle);
+}
+
+.site-footer.has-action-bar {
+  padding-bottom: calc(164px + env(safe-area-inset-bottom));
 }
 
 .site-footer-links {
@@ -2318,8 +2324,14 @@ dialog[open] {
   flex-direction: column;
 }
 
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
 dialog::backdrop {
   background-color: rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
 
 .dialog-head {
@@ -2595,6 +2607,14 @@ dialog::backdrop {
     padding-bottom: calc(80px + env(safe-area-inset-bottom));
   }
 
+  .site-footer {
+    padding-bottom: calc(72px + env(safe-area-inset-bottom));
+  }
+
+  .site-footer.has-action-bar {
+    padding-bottom: calc(128px + env(safe-area-inset-bottom));
+  }
+
   .mobile-bottom-grid {
     height: 56px;
   }
@@ -2621,6 +2641,10 @@ dialog::backdrop {
   }
 
   .view-container {
+    padding-bottom: 84px;
+  }
+
+  .site-footer.has-action-bar {
     padding-bottom: 84px;
   }
 }

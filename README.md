@@ -30,9 +30,9 @@ A legtöbb vizsgafelkészítő oldal reklámokkal teli, belépést kér vagy int
 - **Gyakorlás:** három tanulási mód (**Vegyes**, **Gyenge pontok**, **Friss (2025+)**), magabiztossággal súlyozott időzített ismétlés (**Ellenőrzés**, **Csak tippelek**, **Nem tudom**), és zavaró elemektől mentes **Fókusz mód** (`F` / `Esc`).
   - Hibánál vagy a **Nem tudom** gombnál a magyarázat azonnal látszik; helyes válasznál a **Miért ez a helyes válasz?** sorra kattintva nyitható ki.
   - A **Gyenge pontok** sorból egy korábban elrontott kérdés kikerül, amint legalább kétszer magabiztosan eltalálod.
-- **Témakörök:** gyors keresés az aktív kérdésbankban (például `OSPF`, `VLAN`, `Kirchhoff`, `Active Directory`, `Linux`), forrásszűrők (**Összes**, **Vizsgák**, **2025-2026 + Várható**, **Várható (2027+)**) és egygombos témakörindítás szűrőszivárgás nélkül.
+- **Témakörök:** gyors keresés az aktív kérdésbankban (például `OSPF`, `VLAN`, `Kirchhoff`, `Active Directory`, `Linux`), forrásszűrők (**Összes**, **Vizsgák (2016-2026)**, **2025-2026 + Várható**, **Várható (2027+)**) és egygombos témakörindítás szűrőszivárgás nélkül.
 - **Haladás:** elsajátított kérdések, esedékes ismétlések, napi válaszok és pontosság (frissítés után is megmarad), témakörönkénti bontás, valamint **Napi cél** (`10`-`100` kérdés, alapból `20`) opcionális **vizsgadátum szerinti tempószámítóval**, sorozatszámláló okozta nyomás nélkül.
-- **Beállítások:** világos (meleg papírhatású `Zsálya zöld` alapértelmezett), sötét vagy rendszerkövető mód, négy Material You színtéma (`Zsálya zöld`, `Pixel kék`, `Lila`, `Terrakotta`), kikapcsolható **20-20-20 szempihenő emlékeztető**, és JSON export/import/törlés.
+- **Beállítások:** világos (meleg papírhatású `Zsálya zöld` alapértelmezett), sötét vagy rendszerkövető mód, négy Material You színtéma (`Zsálya zöld`, `Pixel kék`, `Lila`, `Terrakotta`), kikapcsolható **20-20-20 szempihenő emlékeztető** és **Billentyűparancsok** kapcsoló (WCAG 2.1.4), valamint JSON export/import/törlés.
 
 ## Képernyőképek
 
@@ -72,7 +72,7 @@ Minden `main` ágra érkező módosítás automatikusan elindítja az [`.github/
 SLSA build-eredet ellenőrzés:
 
 ```bash
-gh attestation verify szakmasztar-v1.2.0.apk --repo lksmxer/szakmasztar-gyakorlo
+gh attestation verify szakmasztar-v1.3.0.apk --repo lksmxer/szakmasztar-gyakorlo
 ```
 
 </details>
@@ -93,7 +93,7 @@ Forrás: [szakmasztar.hu](https://szakmasztar.hu/szakmai-versenyek/feladatok). M
 
 ## Billentyűparancsok
 
-Számítógépen a **Gyakorlás** nézetben (a `Ctrl`/`Cmd`/`Alt` böngészőparancsokat nem blokkolja):
+Számítógépen a **Gyakorlás** nézetben (a `Ctrl`/`Cmd`/`Alt` böngészőparancsokat nem blokkolja; a **Beállítások** nézetben kikapcsolható, az `Esc` mindig kilép a Fókusz módból):
 
 | Billentyű | Művelet |
 | --- | --- |
@@ -128,14 +128,14 @@ Felhasználási feltételek: [NCBI Disclaimer](https://pubmed.ncbi.nlm.nih.gov/d
 <details>
 <summary><strong>Fejlesztői tudnivalók</strong></summary>
 
-Zero-build statikus HTML/CSS/JavaScript webalkalmazás, amit a `scripts/prepare-web.mjs` másol a `www/` mappába GitHub Pages és Capacitor 8 Android csomagoláshoz.
+Zero-build statikus HTML/CSS/JavaScript webalkalmazás, amit a `scripts/prepare-web.mjs` másol a `www/` mappába GitHub Pages és Capacitor 9 Android csomagoláshoz.
 
 | Fájl / mappa | Szerep |
 | --- | --- |
-| `index.html`, `styles.css`, `theme.js`, `learn.js` | Négy nézet, vizsgasor választó, Material 3 Expressive stílus, témakezelő, tanulási motor, napi cél, PWA és Android hidak |
+| `index.html`, `styles.css`, `boot.js`, `theme.js`, `learn.js` | Négy nézet, vizsgasor választó, Material 3 Expressive stílus, CSP-barát előkészítő betöltés, témakezelő, tanulási motor, napi cél, PWA és Android hidak |
 | `questions.js` | Infokommunikációs hálózatépítő és -üzemeltető: 730 kérdés és magyar magyarázat (`window.SZAKMASZTAR_QUESTIONS`) |
 | `questions-rendszer.js` | Informatikai rendszer- és alkalmazás-üzemeltető technikus: 974 kérdés és magyar magyarázat (`window.SZAKMASZTAR_RENDSZER_QUESTIONS`) |
-| `fonts/`, `icons/`, `manifest.json`, `sw.js` | Helyi `.woff2` betűtípusok, ikonok és cache-first offline PWA (`szakmasztar-v2`) |
+| `fonts/`, `icons/`, `manifest.json`, `sw.js` | Helyi `.woff2` betűtípusok, ikonok és hibatűrő offline PWA (`szakmasztar-v3`, SWR navigáció, network-first kérdésbankok) |
 | `capacitor.config.json`, `android/` | Offline Capacitor Android APK (`com.lksmxer.szakmasztar`, `INTERNET` engedély nélkül) |
 | `.github/workflows/static.yml`, `android-build.yml` | GitHub Pages telepítés (`www/`) és automatikus APK Release build |
 | `tests/learn.test.mjs` | Automatikus egység- és ellenőrző tesztek |
@@ -154,7 +154,7 @@ Zero-build statikus HTML/CSS/JavaScript webalkalmazás, amit a `scripts/prepare-
 - Minden eredmény, napi számláló, célbeállítás, választott vizsgasor és ismétlési időzítés kizárólag a saját eszközödön (`localStorage`) tárolódik.
 - Betöltéskor és importáláskor az adatok ellenőrzésen mennek keresztül a hibás bejegyzések kiszűréséhez.
 - Nincs saját szerver, sütiablak, analitika vagy külső betűtípus-kérés; az Android APK nem kér `INTERNET` engedélyt.
-- A **Beállítások** nézetben (**Exportálás (JSON)** / **Importálás (JSON)**) bármikor mentheted vagy átviheted a `szakmasztar-haladas.json` fájlt (a napi cél beállításával és az aktív vizsgasor nevével együtt).
+- A **Beállítások** nézetben (**Exportálás (JSON)** / **Importálás (JSON)**) bármikor mentheted vagy átviheted a `szakmasztar-haladas.json` fájlt (legfeljebb 5 MB; importáláskor a haladás, a napi cél és az aktív vizsgasor is visszaáll).
 
 ## Licenc
 

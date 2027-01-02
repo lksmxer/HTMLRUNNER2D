@@ -1,7 +1,8 @@
 {
+  "id": "./",
   "name": "Szakma Sztár Gyakorló",
   "short_name": "Szakma Sztár",
-  "description": "Offline adaptív vizsgafelkészítő az Infokommunikációs hálózatépítő és -üzemeltető Szakma Sztár vizsgához 730 kérdéssel.",
+  "description": "Offline adaptív vizsgafelkészítő két Szakma Sztár vizsgához (Infokommunikációs hálózatépítő és Informatikai rendszerüzemeltető), 1704 kérdéssel és magyar magyarázatokkal.",
   "lang": "hu",
   "start_url": "./",
   "scope": "./",
@@ -26,6 +27,20 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Gyakorlás",
+      "url": "./#practice"
+    },
+    {
+      "name": "Témakörök",
+      "url": "./#topics"
+    },
+    {
+      "name": "Haladás",
+      "url": "./#progress"
     }
   ]
 }

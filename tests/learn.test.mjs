@@ -73,7 +73,25 @@ test('question bank covers 2016-2026 past exams plus predicted 2027+ questions w
   }
   assert.equal(examCount, 593);
   assert.equal(predictedCount, 137);
+  assertNoConflictingDuplicatePrompts(SZAKMASZTAR_QUESTIONS, 'infokomm');
 });
+
+function assertNoConflictingDuplicatePrompts(bank, label) {
+  const byPrompt = new Map();
+  for (const q of bank) {
+    const key = q.prompt.trim().toLowerCase();
+    if (!byPrompt.has(key)) byPrompt.set(key, []);
+    byPrompt.get(key).push(q);
+  }
+  for (const group of byPrompt.values()) {
+    if (group.length < 2) continue;
+    const optionSets = group.map((q) => q.options.map((o) => o.trim().toLowerCase()).sort().join('||'));
+    assert.ok(
+      optionSets.every((s) => s === optionSets[0]),
+      `conflicting duplicate prompt in ${label}: ${group.map((x) => x.id).join(', ')}`
+    );
+  }
+}
 
 test('rendszeruzemelteto question bank has 974 unique questions with valid schema, 9 exam years, 6 topics, and global ID uniqueness', () => {
   assert.ok(Array.isArray(SZAKMASZTAR_RENDSZER_QUESTIONS));
@@ -84,6 +102,7 @@ test('rendszeruzemelteto question bank has 974 unique questions with valid schem
   const topicsFound = new Set();
   let predictedCount = 0;
   let examCount = 0;
+  const legacyHtmlTerms = ['doctype', 'xml jelölő', 'thead', 'tfoot', '<caption>', '<tbody>'];
 
   for (const q of SZAKMASZTAR_RENDSZER_QUESTIONS) {
     assert.ok(q.id && typeof q.id === 'string');
@@ -115,6 +134,11 @@ test('rendszeruzemelteto question bank has 974 unique questions with valid schem
     }
     assert.equal(q.multi, q.correct.length > 1, `bad multi flag in ${q.id}`);
 
+    const blob = `${q.prompt} ${q.options.join(' ')}`.toLowerCase();
+    for (const term of legacyHtmlTerms) {
+      assert.ok(!blob.includes(term), `legacy HTML term "${term}" in ${q.id}`);
+    }
+
     if (q.source === 'predicted') {
       predictedCount += 1;
     } else {
@@ -132,6 +156,7 @@ test('rendszeruzemelteto question bank has 974 unique questions with valid schem
   assert.equal(topicsFound.size, 6, `expected 6 topics, got ${topicsFound.size}`);
   assert.equal(examCount, 914);
   assert.equal(predictedCount, 60);
+  assertNoConflictingDuplicatePrompts(SZAKMASZTAR_RENDSZER_QUESTIONS, 'rendszeruzemelteto');
 });
 
 test('LearnCore exam track helpers expose both tracks and normalize unknown IDs safely', () => {
@@ -312,6 +337,66 @@ test('shouldSuggestEyeBreak respects the 20-minute interval and enabled flag', (
   assert.equal(LearnCore.shouldSuggestEyeBreak(NaN, start + 30 * 60 * 1000, true), false);
 });
 
+test('parseImportedProgress blocks prototype pollution, enforces size/key/entry caps, and restores valid track', () => {
+  const validIds = new Set(['q1', 'q2']);
+  const polluted = '{"track":"rendszeruzemelteto","progress":{"__proto__":{"reps":1,"intervalMin":1,"ease":2.5,"dueAt":1,"lapses":0,"seen":1},"constructor":{"reps":1,"intervalMin":1,"ease":2.5,"dueAt":1,"lapses":0,"seen":1},"prototype":{"reps":1,"intervalMin":1,"ease":2.5,"dueAt":1,"lapses":0,"seen":1},"' + 'x'.repeat(260) + '":{"reps":1,"intervalMin":1,"ease":2.5,"dueAt":1,"lapses":0,"seen":1},"q1":{"reps":1,"intervalMin":60,"ease":2.5,"dueAt":1700000000000,"lastConf":"high","lastCorrect":true,"lapses":0,"seen":1}}}';
+  const res = LearnCore.parseImportedProgress(polluted, null);
+  assert.equal(res.ok, true);
+  assert.equal(Object.getPrototypeOf(res.progress), null);
+  assert.equal(res.importedCount, 1);
+  assert.equal(res.skippedCount, 4);
+  assert.equal(res.track, 'rendszeruzemelteto');
+  assert.equal(({}).reps, undefined);
+
+  const badTrack = JSON.stringify({
+    track: 'not-a-track',
+    progress: { q1: { reps: 1, intervalMin: 60, ease: 2.5, dueAt: 1700000000000, lastConf: 'high', lastCorrect: true, lapses: 0, seen: 1 } },
+  });
+  assert.equal(LearnCore.parseImportedProgress(badTrack, validIds).track, null);
+
+  assert.equal(LearnCore.parseImportedProgress('x'.repeat(LearnCore.MAX_IMPORT_BYTES + 1), null).ok, false);
+
+  const manyKeysObj = {};
+  for (let i = 0; i < LearnCore.MAX_IMPORT_KEYS + 1; i++) manyKeysObj[`k${i}`] = 1;
+  assert.equal(LearnCore.parseImportedProgress(JSON.stringify(manyKeysObj), null).ok, false);
+
+  const overEntries = {};
+  for (let i = 0; i < LearnCore.MAX_IMPORT_ENTRIES + 5; i++) {
+    overEntries[`q${i}`] = { reps: 1, intervalMin: 60, ease: 2.5, dueAt: 1700000000000, lastConf: 'high', lastCorrect: true, lapses: 0, seen: 1 };
+  }
+  const capped = LearnCore.parseImportedProgress(JSON.stringify(overEntries), null);
+  assert.equal(capped.ok, true);
+  assert.equal(capped.importedCount, LearnCore.MAX_IMPORT_ENTRIES);
+  assert.equal(capped.skippedCount, 5);
+});
+
+test('LearnCore handles null/NaN edge cases and keeps mastery consistent with weak state', () => {
+  assert.deepEqual(LearnCore.gradeAnswer(null, [0]), { isCorrect: false, correctSelected: [], wrong: [], missed: [] });
+
+  const badSched = LearnCore.scheduleReview({ reps: -3, intervalMin: NaN, ease: -5, lapses: NaN, seen: NaN }, true, 'high', NaN);
+  assert.ok(Number.isFinite(badSched.intervalMin) && badSched.intervalMin >= 1);
+  assert.ok(Number.isFinite(badSched.dueAt));
+  assert.ok(badSched.ease >= 1.3 && badSched.ease <= 3.0);
+
+  const zeroIntervalSched = LearnCore.scheduleReview({ reps: 3, intervalMin: 0, ease: 2.5, lapses: 0, seen: 3 }, true, 'high', 1000);
+  assert.ok(zeroIntervalSched.intervalMin >= 720);
+
+  assert.equal(LearnCore.formatIntervalHu(NaN), '1 perc múlva');
+  assert.equal(LearnCore.formatIntervalHu(0), '1 perc múlva');
+
+  const pool = [{ id: 'q1', topic: 'A' }, { id: 'q2', topic: 'B' }];
+  const progress = {
+    q1: { reps: 3, intervalMin: 720, ease: 2.5, dueAt: NaN, lastConf: 'low', lastCorrect: true, lapses: 0, seen: 3 },
+    q2: { reps: 3, intervalMin: 720, ease: 2.5, dueAt: 9999999999999, lastConf: 'high', lastCorrect: true, lapses: 0, seen: 3 },
+  };
+  assert.ok(LearnCore.selectNextQuestion(pool, progress, { now: NaN }, () => 1));
+  assert.ok(LearnCore.selectNextQuestion(pool, progress, { now: NaN }, () => NaN));
+
+  const stats = LearnCore.computeStats(pool, progress, 1_700_000_000_000);
+  assert.equal(stats.weakCount, 1);
+  assert.equal(stats.mastered, 1);
+});
+
 test('repo satisfies offline PWA, Capacitor APK, audit cleanup, attribution, and scientific database license checks', () => {
   const packageJson = JSON.parse(fs.readFileSync(path.join(repoRoot, 'package.json'), 'utf8'));
   const androidAppGradle = fs.readFileSync(path.join(repoRoot, 'android/app/build.gradle'), 'utf8');
@@ -322,6 +407,15 @@ test('repo satisfies offline PWA, Capacitor APK, audit cleanup, attribution, and
   assert.ok(androidAppGradle.includes(`versionName System.getenv("VERSION_NAME") ?: "${packageJson.version}"`), 'Android fallback version name must match package.json');
   assert.ok(!androidSettingsGradle.includes('capacitor-cordova-android-plugins'), 'unused Cordova module must not be included in Gradle settings');
   assert.ok(!androidAppGradle.includes("implementation project(':capacitor-cordova-android-plugins')"), 'unused Cordova module must not be a release dependency');
+
+  const filePathsXml = fs.readFileSync(path.join(repoRoot, 'android/app/src/main/res/xml/file_paths.xml'), 'utf8');
+  assert.ok(filePathsXml.includes('path="exports/"'), 'FileProvider must scope cache exports to exports/');
+  assert.ok(!filePathsXml.includes('<external-path'), 'FileProvider must not expose external storage');
+
+  const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'manifest.json'), 'utf8'));
+  assert.equal(manifest.id, './');
+  assert.ok(manifest.description.includes('1704'), 'manifest description must cover both tracks (1704)');
+  assert.ok(Array.isArray(manifest.shortcuts) && manifest.shortcuts.length >= 3, 'manifest shortcuts missing');
 
   for (const removed of [
     'RUNNER.html',
@@ -336,6 +430,7 @@ test('repo satisfies offline PWA, Capacitor APK, audit cleanup, attribution, and
   }
 
   for (const required of [
+    'boot.js',
     'manifest.json',
     'sw.js',
     'questions-rendszer.js',
@@ -371,13 +466,13 @@ test('repo satisfies offline PWA, Capacitor APK, audit cleanup, attribution, and
   const tdmRep = JSON.parse(fs.readFileSync(path.join(repoRoot, '.well-known', 'tdmrep.json'), 'utf8'));
   assert.ok(Array.isArray(tdmRep) && tdmRep.length > 0 && tdmRep[0]['tdm-reservation'] === 1, 'invalid .well-known/tdmrep.json');
 
-  for (const src of ['index.html', 'styles.css', 'theme.js', 'learn.js', 'sw.js', 'scripts/prepare-web.mjs']) {
+  for (const src of ['index.html', 'styles.css', 'boot.js', 'theme.js', 'learn.js', 'sw.js', 'scripts/prepare-web.mjs']) {
     const srcText = fs.readFileSync(path.join(repoRoot, src), 'utf8');
     assert.ok(srcText.includes('SPDX-License-Identifier: LicenseRef-MITNC-1.1'), `missing MITNC-1.1 SPDX header in ${src}`);
     assert.ok(srcText.includes('Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE'), `missing Rights-Reserved header in ${src}`);
   }
 
-  const files = ['index.html', 'styles.css', 'theme.js', 'learn.js', 'questions.js', 'questions-rendszer.js', 'README.md', 'DESIGN.md'];
+  const files = ['index.html', 'styles.css', 'boot.js', 'theme.js', 'learn.js', 'questions.js', 'questions-rendszer.js', 'README.md', 'DESIGN.md'];
   for (const name of files) {
     const content = fs.readFileSync(path.join(repoRoot, name), 'utf8');
     assert.ok(!content.includes('—'), `em dash found in ${name}`);
@@ -398,10 +493,14 @@ test('repo satisfies offline PWA, Capacitor APK, audit cleanup, attribution, and
   assert.ok(/<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 64 64">.*SZ<\/text><\/svg>/.test(themeContent), 'theme.js favicon builder must output a full SVG data URI');
 
   const swContent = fs.readFileSync(path.join(repoRoot, 'sw.js'), 'utf8');
-  assert.ok(swContent.includes("CACHE_NAME = 'szakmasztar-v2'"), 'sw.js cache version should be szakmasztar-v2');
+  assert.ok(swContent.includes("CACHE_NAME = 'szakmasztar-v3'"), 'sw.js cache version should be szakmasztar-v3');
+  assert.ok(swContent.includes("RUNTIME_CACHE = 'szakmasztar-runtime-v3'"), 'sw.js runtime cache should be szakmasztar-runtime-v3');
+  assert.ok(swContent.includes('Promise.allSettled'), 'sw.js install should use Promise.allSettled');
+  assert.ok(swContent.includes("'./boot.js'"), 'sw.js must precache boot.js');
   assert.ok(swContent.includes("'./questions-rendszer.js'"), 'sw.js must precache questions-rendszer.js');
 
   const prepareContent = fs.readFileSync(path.join(repoRoot, 'scripts/prepare-web.mjs'), 'utf8');
+  assert.ok(prepareContent.includes("'boot.js'"), 'prepare-web.mjs must stage boot.js');
   assert.ok(prepareContent.includes("'questions-rendszer.js'"), 'prepare-web.mjs must stage questions-rendszer.js');
 
   const indexContent = fs.readFileSync(path.join(repoRoot, 'index.html'), 'utf8');
@@ -409,6 +508,16 @@ test('repo satisfies offline PWA, Capacitor APK, audit cleanup, attribution, and
   const h1Matches = indexContent.match(/<h1\b/gi) || [];
   assert.equal(h1Matches.length, 1, `expected strictly 1 <h1> in index.html, got ${h1Matches.length}`);
   assert.ok(indexContent.includes('class="light" data-accent="sage"'), 'default light sage study theme missing');
+  const cspMatch = indexContent.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)"/);
+  assert.ok(cspMatch, 'CSP meta tag missing');
+  const csp = cspMatch[1];
+  for (const directive of ["script-src 'self'", "style-src 'self'", "form-action 'self'", "worker-src 'self'", "manifest-src 'self'"]) {
+    assert.ok(csp.includes(directive), `CSP missing ${directive}`);
+  }
+  assert.ok(!csp.includes('unsafe-inline'), 'CSP must not allow unsafe-inline');
+  assert.ok(indexContent.includes('<script src="boot.js"></script>'), 'blocking boot.js script tag missing');
+  assert.ok(indexContent.includes('name="apple-mobile-web-app-capable" content="yes"'), 'iOS web-app-capable meta missing');
+  assert.ok(indexContent.includes('name="apple-mobile-web-app-title" content="Szakma Sztár"'), 'iOS web-app-title meta missing');
   assert.ok(indexContent.includes('<meta name="color-scheme"'), 'color-scheme meta tag missing');
   assert.ok(indexContent.includes('<meta name="tdm-reservation" content="1">'), 'TDMRep meta tag missing');
   assert.ok(indexContent.includes('https://github.com/lksmxer/szakmasztar-gyakorlo'), 'updated repo URL missing in index.html');
@@ -418,6 +527,13 @@ test('repo satisfies offline PWA, Capacitor APK, audit cleanup, attribution, and
   assert.ok(indexContent.includes('data-track="rendszeruzemelteto"'), 'rendszeruzemelteto track button missing in index.html');
   assert.ok(indexContent.includes('id="weakCountBadge" class="seg-count" hidden'), 'weakCountBadge should start hidden');
   assert.ok(/<div id="quizFeedback" class="quiz-feedback" hidden>/.test(indexContent), 'quizFeedback should not carry redundant aria-live');
+  assert.ok(/<div id="statusNotice" class="status-toast" hidden>/.test(indexContent), 'statusNotice should not carry duplicate aria-live');
+  assert.ok(indexContent.includes('id="alertAnnouncer"'), 'alertAnnouncer missing');
+  assert.ok(indexContent.includes('id="shortcutsToggle"'), 'shortcutsToggle missing');
+  assert.ok(indexContent.includes('id="navDueSrText"'), 'navDueSrText missing');
+  assert.ok(/id="searchResultsCount"[^>]*aria-live="polite"/.test(indexContent), 'searchResultsCount must have aria-live="polite"');
+  assert.ok(/<dialog id="resetDialog"[^>]*aria-describedby="resetDialogDesc"/.test(indexContent), 'resetDialog must have aria-describedby="resetDialogDesc"');
+  assert.ok(/id="methodDialogTitle"[^>]*autofocus/.test(indexContent), 'methodDialogTitle must have autofocus');
   const dlMatch = indexContent.match(/<dl class="metrics-grid"[\s\S]*?<\/dl>/);
   assert.ok(dlMatch && !/<p\b/i.test(dlMatch[0]), 'metrics-grid <dl> must not contain <p> children');
   assert.ok(indexContent.includes('href="fonts/fonts.css"'), 'local fonts.css link missing');

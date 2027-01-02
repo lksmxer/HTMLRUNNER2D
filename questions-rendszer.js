@@ -3622,7 +3622,7 @@
     ],
     "source": "exam",
     "topic": "Információtechnológiai alapok",
-    "prompt": "Milyen típusú támadás során küld a támadó nagyszámú kérést a szervernek több számítógépről, amelyek különböző földrajzi helyeken találhatók?",
+    "prompt": "Milyen típusú támadás során küld a támadó nagyszámú kérést a szervernek több számítógépről, amelyek különböző földrajzi helyeken találhatók? (2025)",
     "options": [
       "DDoS támadás",
       "Ping of Death",
@@ -3684,7 +3684,7 @@
     ],
     "source": "exam",
     "topic": "Információtechnológiai alapok",
-    "prompt": "Melyik állítás NEM igaz a Near Field Communication-nel (NFC) kapcsolatosan?",
+    "prompt": "Melyik állítás NEM igaz a Near Field Communication-nel (NFC) kapcsolatosan? (2025)",
     "options": [
       "Az NFC különféle szabványok összessége",
       "Kis hatótávolságú, két irányú kommunikációt tesz lehetővé",
@@ -4290,7 +4290,7 @@
     ],
     "source": "exam",
     "topic": "Számítógép-hálózatok",
-    "prompt": "Milyen szolgáltatás a GRE protokoll?",
+    "prompt": "Milyen szolgáltatás a GRE protokoll? (2025)",
     "options": [
       "VPN",
       "Menedzsment",
@@ -4517,7 +4517,7 @@
     ],
     "source": "exam",
     "topic": "Számítógép-hálózatok",
-    "prompt": "Melyik üzenettel kezdi egy állomás a DHCP címbérletének hosszabbítását?",
+    "prompt": "Melyik üzenettel kezdi egy állomás a DHCP címbérletének hosszabbítását? (2025)",
     "options": [
       "DHCPDISCOVER",
       "DHCPINFORM",
@@ -5893,7 +5893,7 @@
     ],
     "source": "exam",
     "topic": "Információtechnológiai alapok",
-    "prompt": "Operációs rendszer telepítése előtt milyen előzetes beállítást szükséges elvégezni a BIOS-ban?",
+    "prompt": "Operációs rendszer telepítése előtt milyen előzetes beállítást szükséges elvégezni a BIOS-ban? (2024, 2023)",
     "options": [
       "Boot sorrend beállítása",
       "Rendszer idő- és dátum beállítása",
@@ -5958,7 +5958,7 @@
     ],
     "source": "exam",
     "topic": "Információtechnológiai alapok",
-    "prompt": "Melyik állítás nem igaz a Near Field Communication-nel (NFC) kapcsolatosan?",
+    "prompt": "Melyik állítás nem igaz a Near Field Communication-nel (NFC) kapcsolatosan? (2024, 2023, 2022)",
     "options": [
       "Az NFC különféle szabványok összessége.",
       "Kis hatótávolságú, két irányú kommunikációt tesz lehetővé.",
@@ -6344,7 +6344,7 @@
     ],
     "source": "exam",
     "topic": "Információtechnológiai alapok",
-    "prompt": "Melyik állítás helyes az NTFS fájlrendszerre?",
+    "prompt": "Melyik állítás helyes az NTFS fájlrendszerre? (2024)",
     "options": [
       "Az NTFS észleli a hibás szektorokat.",
       "Könnyebb konfigurálni.",
@@ -6364,7 +6364,7 @@
     ],
     "source": "exam",
     "topic": "Információtechnológiai alapok",
-    "prompt": "Milyen kábellel csatlakoztathatunk monitort a számítógéphez?",
+    "prompt": "Milyen kábellel csatlakoztathatunk monitort a számítógéphez? (2024)",
     "options": [
       "HDMI",
       "Firewire",
@@ -6404,7 +6404,7 @@
     ],
     "source": "exam",
     "topic": "Információtechnológiai alapok",
-    "prompt": "Milyen típusú támadás során küld a támadó nagyszámú kérést a szervernek több számítógépről, amelyek különböző földrajzi helyeken találhatók?",
+    "prompt": "Milyen típusú támadás során küld a támadó nagyszámú kérést a szervernek több számítógépről, amelyek különböző földrajzi helyeken találhatók? (2024)",
     "options": [
       "Halálos ping",
       "DoS",
@@ -6986,7 +6986,7 @@
     ],
     "source": "exam",
     "topic": "Számítógép-hálózatok",
-    "prompt": "Mi az alapértelmezett útvonal a forgalomirányítón?",
+    "prompt": "Mi az alapértelmezett útvonal a forgalomirányítón? (2024)",
     "options": [
       "Az ismeretlen célcímekre küldött csomagokat erre továbbítja",
       "Olyan útvonal, ami az irányítótáblában nem jelenik meg (mert alapértelmezett)",
@@ -7319,7 +7319,7 @@
     ],
     "source": "exam",
     "topic": "Programozás és adatbázis-kezelés",
-    "prompt": "Az alábbiak közül melyik nem része a HTML5 szemantikus szerkezetének?",
+    "prompt": "Az alábbiak közül melyik nem része a HTML5 szemantikus szerkezetének? (2024)",
     "options": [
       "header",
       "main",
@@ -7381,7 +7381,7 @@
     ],
     "source": "exam",
     "topic": "Programozás és adatbázis-kezelés",
-    "prompt": "Milyen osztályok alkalmazásával lehet tárolóegységet létrehozni Bootstrap használata esetén?",
+    "prompt": "Milyen osztályok alkalmazásával lehet tárolóegységet létrehozni Bootstrap használata esetén? (2024)",
     "options": [
       ".area és.area fluid",
       ".container és.container-fluid",
@@ -7465,7 +7465,7 @@
     "prompt": "Melyik HTML attribútum használható egy kép leírására, amely akkor jelenik meg, ha a kép nem töltődik be?",
     "options": [
       "<alt>",
-      "<caption>",
+      "<figcaption>",
       "<placeholder>",
       "<fallback>"
     ],
@@ -7484,7 +7484,7 @@
     ],
     "source": "exam",
     "topic": "Programozás és adatbázis-kezelés",
-    "prompt": "Miért kell a funkcionális függőségek okozta redundanciát csökkenteni?",
+    "prompt": "Miért kell a funkcionális függőségek okozta redundanciát csökkenteni? (2024, 2023, 2017)",
     "options": [
       "Mert törlési anomáliát okozhatnak.",
       "Mert bővítési anomáliát okozhatnak.",
@@ -9418,7 +9418,7 @@
     ],
     "source": "exam",
     "topic": "Számítógép-hálózatok",
-    "prompt": "Mit jelent a CSMA/CD rövidítés CD része?",
+    "prompt": "Mit jelent a CSMA/CD rövidítés CD része? (2023, 2017)",
     "options": [
       "Ütközésérzékelés",
       "Vivőjel-érzékelés",
@@ -9479,7 +9479,7 @@
     ],
     "source": "exam",
     "topic": "Számítógép-hálózatok",
-    "prompt": "Melyik fogalom kapcsolódik WLAN-ok biztonságához?",
+    "prompt": "Melyik fogalom kapcsolódik WLAN-ok biztonságához? (2023)",
     "options": [
       "WAP",
       "VLAN",
@@ -9540,7 +9540,7 @@
     ],
     "source": "exam",
     "topic": "Számítógép-hálózatok",
-    "prompt": "Melyik az az üzenet, amelyet akkor küld egy állomás, ha ismert MAC-címhez keres IP-címet?",
+    "prompt": "Melyik az az üzenet, amelyet akkor küld egy állomás, ha ismert MAC-címhez keres IP-címet? (2023, 2022)",
     "options": [
       "ARP",
       "BOOTP",
@@ -9580,7 +9580,7 @@
     ],
     "source": "exam",
     "topic": "Számítógép-hálózatok",
-    "prompt": "Hogyan védekezhetünk konfigurálható kapcsolón a DHCP-kiéheztetéses támadások ellen?",
+    "prompt": "Hogyan védekezhetünk konfigurálható kapcsolón a DHCP-kiéheztetéses támadások ellen? (2023)",
     "options": [
       "Megbízható portok beállítása dhcp snooping opcióval",
       "Titkosított jelszavak használata a DHCP-kiszolgálón",
@@ -9600,7 +9600,7 @@
     ],
     "source": "exam",
     "topic": "Számítógép-hálózatok",
-    "prompt": "Mi az alapértelmezett útvonal a forgalomirányítón?",
+    "prompt": "Mi az alapértelmezett útvonal a forgalomirányítón? (2023)",
     "options": [
       "Az ismeretlen célcímekre küldött csomagokat erre továbbítja",
       "Olyan útvonal, ami az irányítótáblában nem jelenik meg (mert alapértelmezett)",
@@ -9621,7 +9621,7 @@
     ],
     "source": "exam",
     "topic": "Számítógép-hálózatok",
-    "prompt": "Mit tárol el egy kapcsoló a MAC-címekhez?",
+    "prompt": "Mit tárol el egy kapcsoló a MAC-címekhez? (2023, 2020)",
     "options": [
       "IP-címet",
       "A szomszéd kapcsoló MAC-címét",
@@ -9723,7 +9723,7 @@
     ],
     "source": "exam",
     "topic": "Számítógép-hálózatok",
-    "prompt": "Melyik az a címzési mód, amely létezik az IPv4-ben, de az IPv6-ban nem?",
+    "prompt": "Melyik az a címzési mód, amely létezik az IPv4-ben, de az IPv6-ban nem? (2023)",
     "options": [
       "Unicast",
       "Anycast",
@@ -9764,7 +9764,7 @@
     ],
     "source": "exam",
     "topic": "Programozás és adatbázis-kezelés",
-    "prompt": "Melyik állítás igaz a következő kettes, tízes és tizenhatos számrendszerbeli számokra?",
+    "prompt": "Melyik állítás igaz a következő kettes, tízes és tizenhatos számrendszerbeli számokra? (2023)",
     "options": [
       "133 10 > 86 16",
       "10110100 2 < 180 10",
@@ -9804,7 +9804,7 @@
     ],
     "source": "exam",
     "topic": "Programozás és adatbázis-kezelés",
-    "prompt": "Melyik állítás IGAZ a tanult adatbázis-kezelő alkalmazásban?",
+    "prompt": "Melyik állítás IGAZ a tanult adatbázis-kezelő alkalmazásban? (2023)",
     "options": [
       "A BETWEEN utasítással két logikai feltételt kapcsolhatunk össze.",
       "Az INSERT INTO a frissítő lekérdezés SQL utasítása.",
@@ -9924,7 +9924,7 @@
     ],
     "source": "exam",
     "topic": "Programozás és adatbázis-kezelés",
-    "prompt": "Az alábbiak közül melyik nem része a HTML5 szemantikus szerkezetének?",
+    "prompt": "Az alábbiak közül melyik nem része a HTML5 szemantikus szerkezetének? (2023)",
     "options": [
       "header",
       "main",
@@ -10086,7 +10086,7 @@
     ],
     "source": "exam",
     "topic": "Hálózatok konfigurálása és üzemeltetése",
-    "prompt": "Milyen szolgáltatás a GRE protokoll?",
+    "prompt": "Milyen szolgáltatás a GRE protokoll? (2023)",
     "options": [
       "Web",
       "Fájlmegosztó",
@@ -10127,7 +10127,7 @@
     ],
     "source": "exam",
     "topic": "Hálózatok konfigurálása és üzemeltetése",
-    "prompt": "HSRPv1 esetén hány másodperc a hello időzítő alapértelmezett értéke?",
+    "prompt": "HSRPv1 esetén hány másodperc a hello időzítő alapértelmezett értéke? (2023, 2019)",
     "options": [
       "2",
       "3",
@@ -10270,7 +10270,7 @@
     ],
     "source": "exam",
     "topic": "Hálózatok konfigurálása és üzemeltetése",
-    "prompt": "Melyik protokoll biztosítja a folyamatos multimédia (videó és hang) adatok gyors továbbítását?",
+    "prompt": "Melyik protokoll biztosítja a folyamatos multimédia (videó és hang) adatok gyors továbbítását? (2023)",
     "options": [
       "RSTP",
       "SNMP",
@@ -10312,7 +10312,7 @@
     ],
     "source": "exam",
     "topic": "Hálózatok konfigurálása és üzemeltetése",
-    "prompt": "Melyik VLAN-ok engedélyezettek egy trönk kapcsolaton alapértelmezés szerint?",
+    "prompt": "Melyik VLAN-ok engedélyezettek egy trönk kapcsolaton alapértelmezés szerint? (2023)",
     "options": [
       "Csak a VLAN 1 engedélyezett a trönkön.",
       "Az összes VLAN engedélyezett a trönkön.",
@@ -10413,7 +10413,7 @@
     ],
     "source": "exam",
     "topic": "Hálózatok konfigurálása és üzemeltetése",
-    "prompt": "Melyik alhálózati maszk segítségével darabolhatunk C osztályú tartományt 4 egyenlő nagyságú alhálózatra?",
+    "prompt": "Melyik alhálózati maszk segítségével darabolhatunk C osztályú tartományt 4 egyenlő nagyságú alhálózatra? (2023)",
     "options": [
       "255.255.255.0",
       "255.255.255.128",
@@ -10433,7 +10433,7 @@
     ],
     "source": "exam",
     "topic": "Hálózatok konfigurálása és üzemeltetése",
-    "prompt": "Milyen időközönként küldenek az OSPF forgalomirányítók egymásnak \"Hello\" üzeneteket?",
+    "prompt": "Milyen időközönként küldenek az OSPF forgalomirányítók egymásnak \"Hello\" üzeneteket? (2023)",
     "options": [
       "5 másodperc",
       "10 másodperc",
@@ -11008,7 +11008,7 @@
     ],
     "source": "exam",
     "topic": "Hálózatok konfigurálása és üzemeltetése",
-    "prompt": "Milyen típusú cím szükséges legalább egy IPv6-interface-en?",
+    "prompt": "Milyen típusú cím szükséges legalább egy IPv6-interface-en? (2023)",
     "options": [
       "Globális egyedi (global unicast)",
       "Egyedi hely (unique local)",
@@ -11048,7 +11048,7 @@
     ],
     "source": "exam",
     "topic": "Hálózatok konfigurálása és üzemeltetése",
-    "prompt": "Melyik hozzáférési lista engedélyezi a 10.1.17.18-nak a 195.199.1.18-as IP című WEB kiszolgáló elérését?",
+    "prompt": "Melyik hozzáférési lista engedélyezi a 10.1.17.18-nak a 195.199.1.18-as IP című WEB kiszolgáló elérését? (2023)",
     "options": [
       "access-list 10 permit 10.1.17.18 0.0.0.17 any eq www",
       "access-list 100 permit tcp host 10.1.17.18 195.199.1.18 0.0.0.0 eq 80",
@@ -11477,7 +11477,7 @@
     ],
     "source": "exam",
     "topic": "Számítógép-hálózatok",
-    "prompt": "Melyik fogalom kapcsolódik WLAN-ok biztonságához?",
+    "prompt": "Melyik fogalom kapcsolódik WLAN-ok biztonságához? (2022)",
     "options": [
       "WAP",
       "VLAN",
@@ -11823,7 +11823,7 @@
     ],
     "source": "exam",
     "topic": "Számítógép-hálózatok",
-    "prompt": "Melyik az a címzési mód, amely létezik az IPv4-ben, de az IPv6-ban nem?",
+    "prompt": "Melyik az a címzési mód, amely létezik az IPv4-ben, de az IPv6-ban nem? (2022)",
     "options": [
       "Unicast",
       "Anicast",
@@ -12326,7 +12326,7 @@
     ],
     "source": "exam",
     "topic": "Programozás és adatbázis-kezelés",
-    "prompt": "Milyen osztályok alkalmazásával lehet tárolóegységet létrehozni Bootstrap használata esetén?",
+    "prompt": "Milyen osztályok alkalmazásával lehet tárolóegységet létrehozni Bootstrap használata esetén? (2022)",
     "options": [
       ".area és.area fluid",
       ".container és.container-fluid",
@@ -13212,7 +13212,7 @@
     ],
     "source": "exam",
     "topic": "Információtechnológiai alapok",
-    "prompt": "Mi jellemzi a vékony klienseket?",
+    "prompt": "Mi jellemzi a vékony klienseket? (2020)",
     "options": [
       "Egyidejűleg több operációs rendszert futtathatnak",
       "Nagy méretű háttértároló szükséges a működésükhöz",
@@ -13251,7 +13251,7 @@
     ],
     "source": "exam",
     "topic": "Információtechnológiai alapok",
-    "prompt": "Milyen kábellel csatlakoztathatunk monitort a számítógéphez?",
+    "prompt": "Milyen kábellel csatlakoztathatunk monitort a számítógéphez? (2020)",
     "options": [
       "HDMI",
       "Firewire",
@@ -13372,7 +13372,7 @@
     ],
     "source": "exam",
     "topic": "Információtechnológiai alapok",
-    "prompt": "Melyik billentyű vagy billentyűkombináció lenyomásával léphetünk be a BIOS-ba leggyakrabban?",
+    "prompt": "Melyik billentyű vagy billentyűkombináció lenyomásával léphetünk be a BIOS-ba leggyakrabban? (2020)",
     "options": [
       "Shift-Del",
       "F8",
@@ -13392,7 +13392,7 @@
     ],
     "source": "exam",
     "topic": "Információtechnológiai alapok",
-    "prompt": "Operációs rendszer telepítése előtt milyen előzetes beállítást szükséges elvégezni a BIOS-ban?",
+    "prompt": "Operációs rendszer telepítése előtt milyen előzetes beállítást szükséges elvégezni a BIOS-ban? (2020)",
     "options": [
       "Boot sorrend beállítása",
       "Rendszer idő- és dátum beállítása",
@@ -13629,7 +13629,7 @@
     ],
     "source": "exam",
     "topic": "Számítógép-hálózatok",
-    "prompt": "Mit jelent a CSMA/CD rövidítés CD része?",
+    "prompt": "Mit jelent a CSMA/CD rövidítés CD része? (2020)",
     "options": [
       "Szomszéd felderítés",
       "Ütközés detektálás",
@@ -13730,7 +13730,7 @@
     ],
     "source": "exam",
     "topic": "Számítógép-hálózatok",
-    "prompt": "Mi az EUI-64?",
+    "prompt": "Mi az EUI-64? (2020)",
     "options": [
       "Az IPv6 elődje 64 bites címekkel",
       "Egy WAN-oknál használatos, 64 byte-os csomagokkal dolgozó pont-pont",
@@ -13851,7 +13851,7 @@
     ],
     "source": "exam",
     "topic": "Számítógép-hálózatok",
-    "prompt": "Melyik üzenettel kezdi egy állomás a DHCP címbérletének hosszabbítását?",
+    "prompt": "Melyik üzenettel kezdi egy állomás a DHCP címbérletének hosszabbítását? (2020)",
     "options": [
       "DHCPDISCOVER",
       "DHCPINFORM",
@@ -13911,7 +13911,7 @@
     ],
     "source": "exam",
     "topic": "Programozás és adatbázis-kezelés",
-    "prompt": "Jelölje meg az összes igaz állítást a következők közül!",
+    "prompt": "Jelölje meg az összes igaz állítást a következők közül! (2020, 41. feladat)",
     "options": [
       "a gépi kódú program a hardver szerves része",
       "a natív kód az ember számára könnyen értelmezhető programkód",
@@ -13932,7 +13932,7 @@
     ],
     "source": "exam",
     "topic": "Programozás és adatbázis-kezelés",
-    "prompt": "Jelölje meg az összes igaz állítást a következők közül!",
+    "prompt": "Jelölje meg az összes igaz állítást a következők közül! (2020, 42. feladat)",
     "options": [
       "az algoritmus olyan instrukciók sorozata, amely egy feladat megoldásához vezet",
       "az algoritmus akárhány részből állhat",
@@ -13953,7 +13953,7 @@
     ],
     "source": "exam",
     "topic": "Programozás és adatbázis-kezelés",
-    "prompt": "Jelölje meg az összes igaz állítást a következők közül!",
+    "prompt": "Jelölje meg az összes igaz állítást a következők közül! (2020, 43. feladat)",
     "options": [
       "Szekvencia esetén feltételtől függően egy vagy több tevékenység közül választhatunk",
       "a léptető ciklus hátul tesztel",
@@ -13973,7 +13973,7 @@
     ],
     "source": "exam",
     "topic": "Programozás és adatbázis-kezelés",
-    "prompt": "Jelölje meg az összes igaz állítást a következők közül!",
+    "prompt": "Jelölje meg az összes igaz állítást a következők közül! (2020, 44. feladat)",
     "options": [
       "10101100112 = 69110",
       "39A16> 92210",
@@ -13995,7 +13995,7 @@
     ],
     "source": "exam",
     "topic": "Programozás és adatbázis-kezelés",
-    "prompt": "Jelölje meg az összes igaz állítást a következők közül!",
+    "prompt": "Jelölje meg az összes igaz állítást a következők közül! (2020, 45. feladat)",
     "options": [
       "a változó olyan memóriaterület, amely a program futása során változhat",
       "egy változónak többféle típusa is lehet",
@@ -14158,7 +14158,7 @@
     ],
     "source": "exam",
     "topic": "Programozás és adatbázis-kezelés",
-    "prompt": "Melyik HAMIS állítás a JAVA technológiára?",
+    "prompt": "Melyik HAMIS állítás a JAVA technológiára? (2020)",
     "options": [
       "Mobiltelefonon futó alkalmazásai is vannak",
       "Microsoft által fejlesztett programozási platform",
@@ -14217,7 +14217,7 @@
     ],
     "source": "exam",
     "topic": "Hálózatok konfigurálása és üzemeltetése",
-    "prompt": "HSRPv1 esetén hány másodperc a hello időzítő alapértelmezett értéke?",
+    "prompt": "HSRPv1 esetén hány másodperc a hello időzítő alapértelmezett értéke? (2020)",
     "options": [
       "2 sec",
       "3 sec",
@@ -14277,7 +14277,7 @@
     ],
     "source": "exam",
     "topic": "Hálózatok konfigurálása és üzemeltetése",
-    "prompt": "Milyen időközönként küldenek az OSPF forgalomirányítók egymásnak \"Hello\" üzeneteket?",
+    "prompt": "Milyen időközönként küldenek az OSPF forgalomirányítók egymásnak \"Hello\" üzeneteket? (2020)",
     "options": [
       "5 sec",
       "10 sec",
@@ -14540,7 +14540,7 @@
     ],
     "source": "exam",
     "topic": "Hálózatok konfigurálása és üzemeltetése",
-    "prompt": "STP esetén a gyökérponti híd az az eszköz lesz, aminek:",
+    "prompt": "STP esetén a gyökérponti híd az az eszköz lesz, aminek: (2020)",
     "options": [
       "A legnagyobb a MAC címe",
       "A legnagyobb az azonosítója (Bridge ID)",
@@ -14641,7 +14641,7 @@
     ],
     "source": "exam",
     "topic": "Hálózatok konfigurálása és üzemeltetése",
-    "prompt": "Milyen típusú cím szükséges legalább egy IPv6-interface-en?",
+    "prompt": "Milyen típusú cím szükséges legalább egy IPv6-interface-en? (2020)",
     "options": [
       "Visszahurkolásos (loopback cím)",
       "Globális egyedi (global unicast)",
@@ -14702,7 +14702,7 @@
     ],
     "source": "exam",
     "topic": "Hálózatok konfigurálása és üzemeltetése",
-    "prompt": "Melyik protokoll biztosítja a folyamatos multimédia (videó és hang) adatok gyors továbbítását?",
+    "prompt": "Melyik protokoll biztosítja a folyamatos multimédia (videó és hang) adatok gyors továbbítását? (2020)",
     "options": [
       "RTP",
       "PoE",
@@ -14801,7 +14801,7 @@
     ],
     "source": "exam",
     "topic": "Hálózatok konfigurálása és üzemeltetése",
-    "prompt": "Melyik VLAN-ok engedélyezettek egy trönk kapcsolaton alapértelmezés szerint?",
+    "prompt": "Melyik VLAN-ok engedélyezettek egy trönk kapcsolaton alapértelmezés szerint? (2020)",
     "options": [
       "Csak a VLAN 1 engedélyezett a trönkön",
       "Az összes VLAN engedélyezett a trönkön",
@@ -15321,7 +15321,7 @@
     ],
     "source": "exam",
     "topic": "Információtechnológiai alapok",
-    "prompt": "Mi jellemzi a vékony klienseket?",
+    "prompt": "Mi jellemzi a vékony klienseket? (2019)",
     "options": [
       "Egyidejűleg több operációs rendszert futtathatnak.",
       "Nagy mennyiségű gyors RAM-ot igényelnek.",
@@ -15401,7 +15401,7 @@
     ],
     "source": "exam",
     "topic": "Számítógép-hálózatok",
-    "prompt": "Mit jelent a CSMA/CD rövidítés CD része?",
+    "prompt": "Mit jelent a CSMA/CD rövidítés CD része? (2019)",
     "options": [
       "Szomszéd felderítés.",
       "Ütközés detektálás.",
@@ -15461,7 +15461,7 @@
     ],
     "source": "exam",
     "topic": "Számítógép-hálózatok",
-    "prompt": "Mit tárol el egy kapcsoló a MAC-címekhez?",
+    "prompt": "Mit tárol el egy kapcsoló a MAC-címekhez? (2019)",
     "options": [
       "IP-címet.",
       "Portot.",
@@ -15521,7 +15521,7 @@
     ],
     "source": "exam",
     "topic": "Számítógép-hálózatok",
-    "prompt": "Mik vannak egy forgalomirányító irányítótáblájában?",
+    "prompt": "Mik vannak egy forgalomirányító irányítótáblájában? (2019)",
     "options": [
       "TCP portok és IP-címek.",
       "Alhálózatok és következő ugrás címek.",
@@ -15721,7 +15721,7 @@
     ],
     "source": "exam",
     "topic": "Számítógép-hálózatok",
-    "prompt": "Melyik az az üzenet, amelyet akkor küld egy állomás, ha ismert MAC-címhez keres IP-címet?",
+    "prompt": "Melyik az az üzenet, amelyet akkor küld egy állomás, ha ismert MAC-címhez keres IP-címet? (2019)",
     "options": [
       "ARP.",
       "SNMP.",
@@ -15841,7 +15841,7 @@
     ],
     "source": "exam",
     "topic": "Programozás és adatbázis-kezelés",
-    "prompt": "Melyik állítás igaz a következő kettes, tízes és tizenhatos számrendszerbeli számokra?",
+    "prompt": "Melyik állítás igaz a következő kettes, tízes és tizenhatos számrendszerbeli számokra? (2019)",
     "options": [
       "10010 = 6516",
       "22210 > 110111102",
@@ -16061,7 +16061,7 @@
     ],
     "source": "exam",
     "topic": "Programozás és adatbázis-kezelés",
-    "prompt": "Melyik HAMIS állítás a JAVA technológiára?",
+    "prompt": "Melyik HAMIS állítás a JAVA technológiára? (2019)",
     "options": [
       "Mobiltelefonon, kéziszámítógépen futó alkalmazásai is vannak.",
       "Az osztály (class) alapvető építőeleme az objektumorientált nyelveknek.",
@@ -16181,7 +16181,7 @@
     ],
     "source": "exam",
     "topic": "Programozás és adatbázis-kezelés",
-    "prompt": "Mit jelent a dekompozíció művelet?",
+    "prompt": "Mit jelent a dekompozíció művelet? (2019)",
     "options": [
       "A 2NF relációból az 1NF reláció szétbontással lesz előállítható.",
       "A 3NF relációból a 2NF reláció szétbontással lesz előállítható.",
@@ -16221,7 +16221,7 @@
     ],
     "source": "exam",
     "topic": "Programozás és adatbázis-kezelés",
-    "prompt": "Melyik állítás igaz a buborékos rendezésre?",
+    "prompt": "Melyik állítás igaz a buborékos rendezésre? (2019)",
     "options": [
       "A tömb elemei közül kiválasztjuk a legnagyobbat és az első helyre tesszük. Ezután a következő legkisebbet tesszük a második helyre, és így tovább.",
       "A rendezendő számok listáját két részre bontja, majd ezeket a részeket rekurzívan rendezi.",
@@ -16241,7 +16241,7 @@
     ],
     "source": "exam",
     "topic": "Programozás és adatbázis-kezelés",
-    "prompt": "Miért kell a funkcionális függőségek okozta redundanciát csökkenteni?",
+    "prompt": "Miért kell a funkcionális függőségek okozta redundanciát csökkenteni? (2019)",
     "options": [
       "Mindhárom válasz (b, c, d) helyes.",
       "Mert törlési anomáliát okozhatnak.",
@@ -16703,7 +16703,7 @@
     ],
     "source": "exam",
     "topic": "Információtechnológiai alapok",
-    "prompt": "Melyik billentyű vagy billentyűkombináció lenyomásával léphetünk be a BIOS-ba leggyakrabban?",
+    "prompt": "Melyik billentyű vagy billentyűkombináció lenyomásával léphetünk be a BIOS-ba leggyakrabban? (2017)",
     "options": [
       "Ctrl-Alt-Del.",
       "F8.",
@@ -16744,7 +16744,7 @@
     ],
     "source": "exam",
     "topic": "Információtechnológiai alapok",
-    "prompt": "Melyik állítás helyes az NTFS fájlrendszerre?",
+    "prompt": "Melyik állítás helyes az NTFS fájlrendszerre? (2017)",
     "options": [
       "Az NTFS észleli a hibás szektorokat.",
       "Könnyebb konfigurálni.",
@@ -16829,7 +16829,7 @@
     ],
     "source": "exam",
     "topic": "Információtechnológiai alapok",
-    "prompt": "Milyen kábellel csatlakoztathatunk monitort a számítógéphez?",
+    "prompt": "Milyen kábellel csatlakoztathatunk monitort a számítógéphez? (2017)",
     "options": [
       "HDMI",
       "Firewire",
@@ -17213,7 +17213,7 @@
     ],
     "source": "exam",
     "topic": "Számítógép-hálózatok",
-    "prompt": "Hogyan védekezhetünk konfigurálható kapcsolón a DHCP-kiéheztetéses támadások ellen?",
+    "prompt": "Hogyan védekezhetünk konfigurálható kapcsolón a DHCP-kiéheztetéses támadások ellen? (2017)",
     "options": [
       "Megbízható portok beállítása dhcp snooping opcióval.",
       "Titkosított jelszavak használatával a DHCP-kiszolgálón.",
@@ -17233,7 +17233,7 @@
     ],
     "source": "exam",
     "topic": "Programozás és adatbázis-kezelés",
-    "prompt": "Mit jelent a dekompozíció művelet?",
+    "prompt": "Mit jelent a dekompozíció művelet? (2017)",
     "options": [
       "A 3NF relációból a 2NF reláció szétbontással lesz előállítható.",
       "Az 1NF relációból 2NF reláció az úgynevezett szétbontással lesz előállítható.",
@@ -17394,7 +17394,7 @@
     ],
     "source": "exam",
     "topic": "Programozás és adatbázis-kezelés",
-    "prompt": "Melyik állítás IGAZ a tanult adatbázis-kezelő alkalmazásban?",
+    "prompt": "Melyik állítás IGAZ a tanult adatbázis-kezelő alkalmazásban? (2017, 39. feladat)",
     "options": [
       "Az SQL nézet a táblák nézetéből választható.",
       "Az INSERT INTO a frissítő lekérdezés SQL utasítása.",
@@ -17414,7 +17414,7 @@
     ],
     "source": "exam",
     "topic": "Programozás és adatbázis-kezelés",
-    "prompt": "Melyik állítás IGAZ a tanult adatbázis-kezelő alkalmazásban?",
+    "prompt": "Melyik állítás IGAZ a tanult adatbázis-kezelő alkalmazásban? (2017, 40. feladat)",
     "options": [
       "Az 1:M:N kapcsolattípus a leggyakoribb a kapcsolatokban.",
       "Az elsődleges kulcs bizonyos esetekben tartalmazhat azonos értékeket.",
@@ -17534,7 +17534,7 @@
     ],
     "source": "exam",
     "topic": "Programozás és adatbázis-kezelés",
-    "prompt": "Melyik állítás igaz a buborékos rendezésre?",
+    "prompt": "Melyik állítás igaz a buborékos rendezésre? (2017)",
     "options": [
       "A tömb elemei közül kiválasztjuk a legnagyobbat és az első helyre tesszük. Ezután a következő legkisebbet tesszük a második helyre, és így tovább.",
       "A rendezendő számok listáját két részre bontja, majd ezeket a részeket rekurzívan rendezi.",
@@ -17724,7 +17724,7 @@
     ],
     "source": "exam",
     "topic": "Hálózatok konfigurálása és üzemeltetése",
-    "prompt": "STP esetén a gyökérponti híd az az eszköz lesz, aminek:",
+    "prompt": "STP esetén a gyökérponti híd az az eszköz lesz, aminek: (2017)",
     "options": [
       "A legnagyobb a MAC címe.",
       "A legkisebb a MAC címe.",
@@ -17787,7 +17787,7 @@
     ],
     "source": "exam",
     "topic": "Hálózatok konfigurálása és üzemeltetése",
-    "prompt": "Melyik hozzáférési lista engedélyezi a 10.1.17.18-nak a 195.199.1.18-as IP című WEB kiszolgáló elérését?",
+    "prompt": "Melyik hozzáférési lista engedélyezi a 10.1.17.18-nak a 195.199.1.18-as IP című WEB kiszolgáló elérését? (2017)",
     "options": [
       "access-list 10 permit 10.1.17.18 0.0.0.17 any eq www",
       "access-list 100 permit ip host 10.1.17.18 195.199.1.18 eq 80",
@@ -18061,7 +18061,7 @@
     ],
     "source": "exam",
     "topic": "Számítógép-hálózatok",
-    "prompt": "Mik vannak egy forgalomirányító irányítótáblájában?",
+    "prompt": "Mik vannak egy forgalomirányító irányítótáblájában? (2016)",
     "options": [
       "MAC-címek",
       "portok",
@@ -18183,7 +18183,7 @@
     ],
     "source": "exam",
     "topic": "Számítógép-hálózatok",
-    "prompt": "Melyik alhálózati maszk segítségével darabolhatunk C osztályú tartományt 4 egyenlő nagyságú alhálózatra?",
+    "prompt": "Melyik alhálózati maszk segítségével darabolhatunk C osztályú tartományt 4 egyenlő nagyságú alhálózatra? (2016)",
     "options": [
       "/26",
       "255.255.255.240",
@@ -18244,7 +18244,7 @@
     ],
     "source": "exam",
     "topic": "Számítógép-hálózatok",
-    "prompt": "Mi az EUI-64?",
+    "prompt": "Mi az EUI-64? (2016)",
     "options": [
       "az IPv6 elődje 64 bites címekkel, amelyet nem vezettek be végül",
       "IPv6-címek interfész részének előállítása fizikai címből",
@@ -18430,7 +18430,7 @@
     ],
     "source": "exam",
     "topic": "Programozás és adatbázis-kezelés",
-    "prompt": "Mit jelent a dekompozíció művelet?",
+    "prompt": "Mit jelent a dekompozíció művelet? (2016)",
     "options": [
       "A 2NF relációból az 1NF reláció szétbontással lesz előállítható.",
       "A 3NF relációból az 2NF reláció szétbontással lesz előállítható.",
@@ -18510,7 +18510,7 @@
     ],
     "source": "exam",
     "topic": "Programozás és adatbázis-kezelés",
-    "prompt": "Melyik állítás igaz a következő kettes, tízes és tizenhatos számrendszerbeli számokra?",
+    "prompt": "Melyik állítás igaz a következő kettes, tízes és tizenhatos számrendszerbeli számokra? (2016)",
     "options": [
       "101010102 < 17010",
       "17010 > AA16",
