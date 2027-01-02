@@ -8,6 +8,9 @@
   const FOCUS_MODE_KEY = 'szakmasztar_focus_v1';
   const BREAK_CUE_KEY = 'szakmasztar_break_cue_v1';
   const SHORTCUTS_KEY = 'szakmasztar_shortcuts_v1';
+  const HAPTICS_KEY = 'szakmasztar_haptics_v1';
+  const REMINDER_KEY = 'szakmasztar_reminder_v1';
+  const REMINDER_NOTIFICATION_ID = 1042;
   const DAILY_KEY = 'szakmasztar_daily_v1';
   const GOAL_KEY = 'szakmasztar_goal_v1';
   const TRACK_KEY = 'szakmasztar_track_v1';
@@ -21,6 +24,9 @@
   const MAX_IMPORT_KEYS = 100000;
   const MAX_IMPORT_ENTRIES = 5000;
   const MAX_IMPORT_KEY_LEN = 256;
+  const SYNC_CODE_PREFIX_GZIP = 'SZ1.';
+  const SYNC_CODE_PREFIX_RAW = 'SZ0.';
+  const MAX_SYNC_CODE_CHARS = 256 * 1024;
   const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 
   const EXAM_TRACKS = {
@@ -471,12 +477,287 @@
     );
   }
 
+  function bytesToBase64Url(bytes) {
+    let bin = '';
+    const chunk = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunk) {
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
+  function base64UrlToBytes(b64u) {
+    if (typeof b64u !== 'string' || !b64u || !/^[A-Za-z0-9\-_]+$/.test(b64u)) return null;
+    const pad = b64u.length % 4 === 0 ? '' : '='.repeat(4 - (b64u.length % 4));
+    let bin;
+    try {
+      bin = atob(b64u.replace(/-/g, '+').replace(/_/g, '/') + pad);
+    } catch {
+      return null;
+    }
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  function packTransferPayload(state = {}) {
+    const safeState = state && typeof state === 'object' ? state : {};
+    const safeProgress = safeState.progress && typeof safeState.progress === 'object' ? safeState.progress : {};
+    const safeGoal = safeState.goal && typeof safeState.goal === 'object' ? safeState.goal : {};
+    const entries = [];
+    for (const id of Object.keys(safeProgress)) {
+      if (FORBIDDEN_KEYS.has(id) || id.length === 0 || id.length > MAX_IMPORT_KEY_LEN) continue;
+      if (entries.length >= MAX_IMPORT_ENTRIES) break;
+      const rec = safeProgress[id];
+      if (!rec || typeof rec !== 'object') continue;
+      const reps = Number.isFinite(Number(rec.reps)) ? Math.max(0, Math.round(Number(rec.reps))) : 0;
+      const intervalMin = Number.isFinite(Number(rec.intervalMin)) ? Math.max(0, Math.min(MAX_INTERVAL_MIN, Math.round(Number(rec.intervalMin)))) : 0;
+      const easeCenti = Number.isFinite(Number(rec.ease)) ? Math.round(Math.min(3.0, Math.max(1.3, Number(rec.ease))) * 100) : 250;
+      const dueMin = Number.isFinite(Number(rec.dueAt)) ? Math.round(Number(rec.dueAt) / MIN_MS) : 0;
+      const flags = (rec.lastCorrect === true ? 1 : rec.lastCorrect === false ? 2 : 0) |
+        (rec.lastConf === 'high' ? 4 : rec.lastConf === 'low' ? 8 : 0);
+      const lapses = Number.isFinite(Number(rec.lapses)) ? Math.max(0, Math.round(Number(rec.lapses))) : 0;
+      const seen = Number.isFinite(Number(rec.seen)) ? Math.max(0, Math.round(Number(rec.seen))) : 0;
+      entries.push([id, reps, intervalMin, easeCenti, dueMin, flags, lapses, seen]);
+    }
+    const examDate = parseDateKeyUtc(safeGoal.examDate) !== null ? safeGoal.examDate : '';
+    return {
+      v: 1,
+      t: normalizeTrackId(safeState.track),
+      g: [clampDailyGoal(safeGoal.dailyGoal), examDate],
+      p: entries,
+    };
+  }
+
+  function unpackTransferPayload(packed) {
+    if (!packed || typeof packed !== 'object' || Array.isArray(packed) || packed.v !== 1 || !Array.isArray(packed.p)) {
+      return null;
+    }
+    const progress = Object.create(null);
+    for (const tuple of packed.p) {
+      if (!Array.isArray(tuple) || tuple.length < 8) continue;
+      const [id, reps, intervalMin, easeCenti, dueMin, flags, lapses, seen] = tuple;
+      if (typeof id !== 'string' || FORBIDDEN_KEYS.has(id) || id.length === 0 || id.length > MAX_IMPORT_KEY_LEN) continue;
+      const flagNum = Number(flags);
+      const lastCorrect = (flagNum & 1) ? true : (flagNum & 2) ? false : null;
+      const lastConf = (flagNum & 4) ? 'high' : (flagNum & 8) ? 'low' : null;
+      progress[id] = {
+        reps: Number(reps),
+        intervalMin: Number(intervalMin),
+        ease: Number(easeCenti) / 100,
+        dueAt: Number(dueMin) * MIN_MS,
+        lastCorrect,
+        lastConf,
+        lapses: Number(lapses),
+        seen: Number(seen),
+      };
+    }
+    const goal = Array.isArray(packed.g) && packed.g.length >= 2
+      ? { dailyGoal: clampDailyGoal(packed.g[0]), examDate: parseDateKeyUtc(packed.g[1]) !== null ? packed.g[1] : '' }
+      : null;
+    const track = typeof packed.t === 'string' && hasOwn(EXAM_TRACKS, packed.t) ? packed.t : null;
+    return { track, goal, progress };
+  }
+
+  async function encodeSyncCode(state, opts = {}) {
+    const useCompression = opts.useCompression !== false && typeof CompressionStream === 'function';
+    const jsonBytes = new TextEncoder().encode(JSON.stringify(packTransferPayload(state)));
+    if (!useCompression) {
+      return SYNC_CODE_PREFIX_RAW + bytesToBase64Url(jsonBytes);
+    }
+    const cs = new CompressionStream('gzip');
+    const writer = cs.writable.getWriter();
+    const writePromise = writer.write(jsonBytes).then(() => writer.close());
+    const reader = cs.readable.getReader();
+    const chunks = [];
+    let total = 0;
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      chunks.push(value);
+      total += value.byteLength;
+    }
+    await writePromise;
+    const merged = new Uint8Array(total);
+    let offset = 0;
+    for (const c of chunks) {
+      merged.set(c, offset);
+      offset += c.byteLength;
+    }
+    return SYNC_CODE_PREFIX_GZIP + bytesToBase64Url(merged);
+  }
+
+  async function decodeSyncCode(rawCode, validIdsSet = null) {
+    if (typeof rawCode !== 'string') {
+      return { ok: false, error: 'A kód üres.' };
+    }
+    const cleanedCode = rawCode.replace(/\s+/g, '');
+    if (!cleanedCode) {
+      return { ok: false, error: 'A kód üres.' };
+    }
+    if (cleanedCode.length > MAX_SYNC_CODE_CHARS) {
+      return { ok: false, error: 'A kód túl hosszú.' };
+    }
+    const isGzip = cleanedCode.startsWith(SYNC_CODE_PREFIX_GZIP);
+    const isRaw = cleanedCode.startsWith(SYNC_CODE_PREFIX_RAW);
+    if (!isGzip && !isRaw) {
+      return { ok: false, error: 'Érvénytelen kódformátum (SZ1. vagy SZ0. szükséges).' };
+    }
+    const body = cleanedCode.slice(4);
+    const rawBytes = base64UrlToBytes(body);
+    if (!rawBytes || rawBytes.byteLength === 0) {
+      return { ok: false, error: 'Sérült vagy hiányos átviteli kód.' };
+    }
+
+    let utf8Bytes = rawBytes;
+    if (isGzip) {
+      if (typeof DecompressionStream !== 'function') {
+        return { ok: false, error: 'Ez a böngésző nem támogatja a tömörített kód (SZ1.) olvasását.' };
+      }
+      try {
+        const ds = new DecompressionStream('gzip');
+        const writer = ds.writable.getWriter();
+        const writePromise = writer.write(rawBytes).then(() => writer.close()).catch((err) => err);
+        const reader = ds.readable.getReader();
+        const chunks = [];
+        let total = 0;
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          total += value.byteLength;
+          if (total > MAX_IMPORT_BYTES) {
+            await reader.cancel('decompressed size limit exceeded').catch(() => {});
+            await writePromise;
+            return { ok: false, error: 'A kibontott adat túl nagy (maximum 5 MB).' };
+          }
+          chunks.push(value);
+        }
+        const writeErr = await writePromise;
+        if (writeErr instanceof Error) {
+          return { ok: false, error: 'Sérült tömörített adat a kódban.' };
+        }
+        utf8Bytes = new Uint8Array(total);
+        let offset = 0;
+        for (const c of chunks) {
+          utf8Bytes.set(c, offset);
+          offset += c.byteLength;
+        }
+      } catch {
+        return { ok: false, error: 'Sérült tömörített adat a kódban.' };
+      }
+    } else if (utf8Bytes.byteLength > MAX_IMPORT_BYTES) {
+      return { ok: false, error: 'A kibontott adat túl nagy (maximum 5 MB).' };
+    }
+
+    let packed;
+    try {
+      packed = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(utf8Bytes));
+    } catch {
+      return { ok: false, error: 'Érvénytelen kód tartalom.' };
+    }
+    const envelope = unpackTransferPayload(packed);
+    if (!envelope) {
+      return { ok: false, error: 'Ismeretlen vagy sérült átviteli kód verzió.' };
+    }
+    return parseImportedProgress(JSON.stringify(envelope), validIdsSet);
+  }
+
+  function buildWeakStudySheetItems(questions, progress = {}) {
+    if (!Array.isArray(questions)) return [];
+    const safeProgress = progress && typeof progress === 'object' ? progress : {};
+    const weak = questions.filter((q) => q && typeof q === 'object' && isWeakRecord(hasOwn(safeProgress, q.id) ? safeProgress[q.id] : null));
+    const maxYear = (q) => (Array.isArray(q.years) ? q.years.reduce((m, y) => (typeof y === 'number' && y > m ? y : m), -1) : -1);
+    weak.sort((a, b) => {
+      const tCmp = String(a.topic || '').localeCompare(String(b.topic || ''), 'hu');
+      if (tCmp !== 0) return tCmp;
+      return maxYear(b) - maxYear(a);
+    });
+    return weak.map((q) => {
+      const yrs = Array.isArray(q.years) ? q.years.slice().sort((a, b) => (typeof b === 'number' ? b : -1) - (typeof a === 'number' ? a : -1)).join(', ') : '';
+      const src = q.source === 'predicted' ? 'Várható kérdés (2027+)' : `OSZTV ${yrs}`;
+      const opts = Array.isArray(q.options) ? q.options : [];
+      const corr = Array.isArray(q.correct) ? q.correct : [];
+      const correctAnswers = corr
+        .filter((idx) => Number.isInteger(idx) && idx >= 0 && idx < opts.length)
+        .map((idx) => opts[idx]);
+      return {
+        id: q.id,
+        topic: String(q.topic || ''),
+        sourceLabel: src,
+        prompt: String(q.prompt || ''),
+        correctAnswers,
+        explanation: String(q.explanation || ''),
+      };
+    });
+  }
+
+  function normalizeReminderSettings(raw) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+      return { enabled: false, hour: 18, minute: 0 };
+    }
+    const hRaw = Number(raw.hour);
+    const mRaw = Number(raw.minute);
+    const hour = Number.isInteger(hRaw) && hRaw >= 0 && hRaw <= 23 ? hRaw : 18;
+    const minute = Number.isInteger(mRaw) && mRaw >= 0 && mRaw <= 59 ? mRaw : 0;
+    return { enabled: Boolean(raw.enabled), hour, minute };
+  }
+
+  function formatReminderTime(hour, minute) {
+    const safe = normalizeReminderSettings({ hour, minute });
+    return `${String(safe.hour).padStart(2, '0')}:${String(safe.minute).padStart(2, '0')}`;
+  }
+
+  function parseReminderTime(str) {
+    if (typeof str !== 'string') return null;
+    const m = str.trim().match(/^(\d{2}):(\d{2})$/);
+    if (!m) return null;
+    const hour = Number(m[1]);
+    const minute = Number(m[2]);
+    if (hour < 0 || hour > 23 || minute < 0 || minute > 59) return null;
+    return { hour, minute };
+  }
+
+  function buildReminderContent(dueCount, dailyGoal = DEFAULT_DAILY_GOAL, doneToday = 0) {
+    const due = Math.max(0, Math.round(Number(dueCount) || 0));
+    const goal = clampDailyGoal(dailyGoal);
+    const done = Math.max(0, Math.round(Number(doneToday) || 0));
+    if (due > 0) {
+      return {
+        title: 'Szakma Sztár ismétlés',
+        body: `${due} esedékes kérdés vár. Pár perc aktív ismétlés ma is számít.`,
+      };
+    }
+    if (done < goal) {
+      return {
+        title: 'Szakma Sztár napi cél',
+        body: `Még ${goal - done} kérdés van hátra a mai célból (${goal} kérdés).`,
+      };
+    }
+    return {
+      title: 'Szakma Sztár gyakorlás',
+      body: 'Ideje néhány rövid ismétlő kérdésnek a biztos vizsgatudásért.',
+    };
+  }
+
+  function computeNextReminderDate(hour, minute, now = new Date()) {
+    const safe = normalizeReminderSettings({ hour, minute });
+    const base = now instanceof Date && Number.isFinite(now.getTime()) ? new Date(now.getTime()) : new Date();
+    const target = new Date(base.getFullYear(), base.getMonth(), base.getDate(), safe.hour, safe.minute, 0, 0);
+    if (target.getTime() - base.getTime() < MIN_MS) {
+      target.setDate(target.getDate() + 1);
+    }
+    return target;
+  }
+
   const LearnCore = {
     STORAGE_KEY,
     DAILY_KEY,
     GOAL_KEY,
     TRACK_KEY,
     SHORTCUTS_KEY,
+    HAPTICS_KEY,
+    REMINDER_KEY,
+    REMINDER_NOTIFICATION_ID,
     EXAM_TRACKS,
     EYE_BREAK_MS,
     DEFAULT_DAILY_GOAL,
@@ -485,6 +766,7 @@
     MAX_IMPORT_BYTES,
     MAX_IMPORT_KEYS,
     MAX_IMPORT_ENTRIES,
+    MAX_SYNC_CODE_CHARS,
     normalizeTrackId,
     isWeakRecord,
     localDateKey,
@@ -494,6 +776,14 @@
     scheduleReview,
     filterQuestions,
     parseImportedProgress,
+    encodeSyncCode,
+    decodeSyncCode,
+    buildWeakStudySheetItems,
+    normalizeReminderSettings,
+    formatReminderTime,
+    parseReminderTime,
+    buildReminderContent,
+    computeNextReminderDate,
     getQuestionPriority,
     selectNextQuestion,
     formatIntervalHu,
@@ -563,6 +853,11 @@
     const dismissBreakBtn = document.getElementById('dismissBreakBtn');
     const breakCueToggle = document.getElementById('breakCueToggle');
     const shortcutsToggle = document.getElementById('shortcutsToggle');
+    const hapticsToggle = document.getElementById('hapticsToggle');
+    const reminderSettingBlock = document.getElementById('reminderSettingBlock');
+    const reminderToggle = document.getElementById('reminderToggle');
+    const reminderTimeRow = document.getElementById('reminderTimeRow');
+    const reminderTimeInput = document.getElementById('reminderTimeInput');
     const controlsHint = document.getElementById('controlsHint');
     const modeButtons = Array.from(document.querySelectorAll('.seg-btn[data-mode]'));
     const weakCountBadge = document.getElementById('weakCountBadge');
@@ -625,8 +920,17 @@
     const examPacingText = document.getElementById('examPacingText');
     const applyPacingBtn = document.getElementById('applyPacingBtn');
     const practiceWeakBtn = document.getElementById('practiceWeakBtn');
+    const printWeakBtn = document.getElementById('printWeakBtn');
+    const printSheet = document.getElementById('printSheet');
     const progressTopicList = document.getElementById('progressTopicList');
 
+    const openSyncCodeBtn = document.getElementById('openSyncCodeBtn');
+    const syncCodeDialog = document.getElementById('syncCodeDialog');
+    const syncCodeOutput = document.getElementById('syncCodeOutput');
+    const copySyncCodeBtn = document.getElementById('copySyncCodeBtn');
+    const shareSyncCodeBtn = document.getElementById('shareSyncCodeBtn');
+    const syncCodeInput = document.getElementById('syncCodeInput');
+    const applySyncCodeBtn = document.getElementById('applySyncCodeBtn');
     const exportButtons = Array.from(document.querySelectorAll('[data-export-progress]'));
     const importBtn = document.getElementById('importProgressBtn');
     const importFileInput = document.getElementById('importFileInput');
@@ -656,7 +960,10 @@
     let focusMode = getFlag(FOCUS_MODE_KEY);
     let breakCueEnabled = readBreakPref();
     let shortcutsEnabled = readShortcutsPref();
+    let hapticsEnabled = readHapticsPref();
+    let reminderSettings = readReminderSettings();
     let studyStartMs = Date.now();
+    let swReloading = false;
 
     function readBreakPref() {
       try {
@@ -687,6 +994,40 @@
         localStorage.setItem(SHORTCUTS_KEY, enabled ? '1' : '0');
       } catch {
         // Storage unavailable; keep state in memory only.
+      }
+    }
+
+    function readHapticsPref() {
+      try {
+        return localStorage.getItem(HAPTICS_KEY) !== '0';
+      } catch {
+        return true;
+      }
+    }
+
+    function writeHapticsPref(enabled) {
+      try {
+        localStorage.setItem(HAPTICS_KEY, enabled ? '1' : '0');
+      } catch {
+        // Storage unavailable; keep state in memory only.
+      }
+    }
+
+    function readReminderSettings() {
+      try {
+        const raw = localStorage.getItem(REMINDER_KEY);
+        if (!raw) return normalizeReminderSettings(null);
+        return normalizeReminderSettings(JSON.parse(raw));
+      } catch {
+        return normalizeReminderSettings(null);
+      }
+    }
+
+    function writeReminderSettings() {
+      try {
+        localStorage.setItem(REMINDER_KEY, JSON.stringify(reminderSettings));
+      } catch {
+        warnStorageFailure();
       }
     }
 
@@ -842,6 +1183,241 @@
       }, 4500);
     }
 
+    function triggerHaptic(kind) {
+      if (!hapticsEnabled) return;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const cap = root.Capacitor;
+      const hapticsPlugin = cap && cap.Plugins ? cap.Plugins.Haptics : null;
+      if (isNativeAndroid() && hapticsPlugin && typeof hapticsPlugin.impact === 'function') {
+        hapticsPlugin.impact({ style: kind === 'wrong' ? 'MEDIUM' : 'LIGHT' }).catch(() => {});
+        return;
+      }
+      if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+        try {
+          navigator.vibrate(kind === 'wrong' ? [18, 35, 18] : 12);
+        } catch {
+          // Vibration blocked or unsupported.
+        }
+      }
+    }
+
+    function hasLocalNotifications() {
+      const cap = root.Capacitor;
+      return isNativeAndroid() && Boolean(cap && cap.Plugins && cap.Plugins.LocalNotifications);
+    }
+
+    function syncHapticsUi() {
+      if (hapticsToggle) {
+        hapticsToggle.checked = hapticsEnabled;
+        hapticsToggle.setAttribute('aria-checked', hapticsEnabled ? 'true' : 'false');
+      }
+    }
+
+    function syncReminderUi() {
+      if (reminderSettingBlock) {
+        reminderSettingBlock.hidden = !hasLocalNotifications();
+      }
+      if (reminderToggle) {
+        reminderToggle.checked = reminderSettings.enabled;
+        reminderToggle.setAttribute('aria-checked', reminderSettings.enabled ? 'true' : 'false');
+      }
+      if (reminderTimeRow) {
+        reminderTimeRow.hidden = !reminderSettings.enabled;
+      }
+      if (reminderTimeInput && document.activeElement !== reminderTimeInput) {
+        reminderTimeInput.value = formatReminderTime(reminderSettings.hour, reminderSettings.minute);
+      }
+    }
+
+    async function syncAndroidReminder(opts = {}) {
+      const { requestPerm = false } = opts && typeof opts === 'object' ? opts : {};
+      if (!hasLocalNotifications()) return false;
+      const ln = root.Capacitor.Plugins.LocalNotifications;
+      try {
+        await ln.cancel({ notifications: [{ id: REMINDER_NOTIFICATION_ID }] });
+      } catch {
+        // Ignore cancel failure when no reminder is scheduled yet.
+      }
+      if (!reminderSettings.enabled) return true;
+      try {
+        let perm = await ln.checkPermissions();
+        if (perm && perm.display !== 'granted') {
+          if (!requestPerm) return false;
+          perm = await ln.requestPermissions();
+        }
+        if (!perm || perm.display !== 'granted') {
+          reminderSettings.enabled = false;
+          writeReminderSettings();
+          syncReminderUi();
+          if (requestPerm) {
+            showNotice('Az értesítési engedély nélkül nem állítható be emlékeztető.', 'error');
+          }
+          return false;
+        }
+        ensureCurrentDay();
+        const stats = computeStats(allQuestions, progress, Date.now());
+        const content = buildReminderContent(stats.dueCount, goalSettings.dailyGoal, daily.answered);
+        await ln.schedule({
+          notifications: [{
+            id: REMINDER_NOTIFICATION_ID,
+            title: content.title,
+            body: content.body,
+            schedule: {
+              on: { hour: reminderSettings.hour, minute: reminderSettings.minute },
+              repeats: true,
+              allowWhileIdle: true,
+            },
+          }],
+        });
+        return true;
+      } catch (err) {
+        console.warn('Emlékeztető ütemezése sikertelen:', err);
+        if (requestPerm) {
+          showNotice('Nem sikerült beállítani a napi emlékeztetőt.', 'error');
+        }
+        return false;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getActiveTrackLabel() {
+      const track = EXAM_TRACKS[activeTrack];
+      return track && track.label ? track.label : 'Szakma Sztár';
+    }
+
+    function populatePrintSheet() {
+      if (!printSheet) return [];
+      const items = buildWeakStudySheetItems(allQuestions, progress);
+      printSheet.textContent = '';
+
+      const head = document.createElement('header');
+      head.className = 'print-sheet-head';
+      const title = document.createElement('h1');
+      title.textContent = 'Gyenge pontok tanuló lap';
+      const sub = document.createElement('p');
+      const dateStr = new Date().toLocaleDateString('hu-HU');
+      sub.textContent = `${getActiveTrackLabel()} | ${items.length} kérdés | ${dateStr}`;
+      head.appendChild(title);
+      head.appendChild(sub);
+      printSheet.appendChild(head);
+
+      if (items.length === 0) {
+        const empty = document.createElement('p');
+        empty.className = 'print-explanation';
+        empty.textContent = 'Jelenleg nincs gyenge pontként jelölt kérdés.';
+        printSheet.appendChild(empty);
+        return items;
+      }
+
+      items.forEach((item, idx) => {
+        const article = document.createElement('article');
+        article.className = 'print-item';
+
+        const meta = document.createElement('p');
+        meta.className = 'print-meta';
+        meta.textContent = `${idx + 1}. ${item.topic} | ${item.sourceLabel}`;
+        article.appendChild(meta);
+
+        const prompt = document.createElement('p');
+        prompt.className = 'print-prompt';
+        prompt.textContent = item.prompt;
+        article.appendChild(prompt);
+
+        const answer = document.createElement('p');
+        answer.className = 'print-answer';
+        answer.textContent = `Helyes válasz: ${item.correctAnswers.join('; ')}`;
+        article.appendChild(answer);
+
+        if (item.explanation) {
+          const expl = document.createElement('p');
+          expl.className = 'print-explanation';
+          expl.textContent = item.explanation;
+          article.appendChild(expl);
+        }
+
+        printSheet.appendChild(article);
+      });
+      return items;
+    }
+
+    function buildStandaloneWeakHtml(items, trackLabel) {
+      const dateStr = new Date().toLocaleDateString('hu-HU');
+      const body = items.map((item, idx) => {
+        const explHtml = item.explanation
+          ? `<p class="expl">${escapeHtml(item.explanation)}</p>`
+          : '';
+        return `<article class="item"><p class="meta">${idx + 1}. ${escapeHtml(item.topic)} | ${escapeHtml(item.sourceLabel)}</p><p class="prompt">${escapeHtml(item.prompt)}</p><p class="ans">Helyes válasz: ${escapeHtml(item.correctAnswers.join('; '))}</p>${explHtml}</article>`;
+      }).join('\n');
+      return `<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gyenge pontok | ${escapeHtml(trackLabel)}</title>
+<style>
+body{font-family:system-ui,-apple-system,sans-serif;max-width:780px;margin:0 auto;padding:20px;color:#111;background:#fff;line-height:1.45}
+header{border-bottom:2px solid #222;padding-bottom:10px;margin-bottom:14px}
+h1{font-size:20px;margin:0 0 4px}
+header p{margin:0;font-size:13px;color:#444}
+.item{break-inside:avoid;padding:10px 0;border-bottom:1px solid #d0d5ce}
+.meta{margin:0 0 4px;font-size:12px;font-weight:600;color:#444}
+.prompt{margin:0 0 5px;font-size:15px;font-weight:600}
+.ans{margin:0 0 4px;font-size:14px;font-weight:600;color:#144d28}
+.expl{margin:0;font-size:14px;color:#222}
+@media print{body{padding:0}@page{margin:14mm}}
+</style>
+</head>
+<body>
+<header><h1>Gyenge pontok tanuló lap</h1><p>${escapeHtml(trackLabel)} | ${items.length} kérdés | ${escapeHtml(dateStr)}</p></header>
+${body}
+</body>
+</html>`;
+    }
+
+    async function handlePrintWeak() {
+      const items = buildWeakStudySheetItems(allQuestions, progress);
+      if (items.length === 0) {
+        showNotice('Nincs gyenge pont a nyomtatáshoz.', 'error');
+        return;
+      }
+      const cap = root.Capacitor;
+      const plugins = cap && cap.Plugins ? cap.Plugins : null;
+      if (isNativeAndroid() && plugins && plugins.Filesystem && plugins.Share) {
+        try {
+          const html = buildStandaloneWeakHtml(items, getActiveTrackLabel());
+          const written = await plugins.Filesystem.writeFile({
+            path: 'exports/szakmasztar-gyenge-pontok.html',
+            data: html,
+            directory: 'CACHE',
+            encoding: 'utf8',
+            recursive: true,
+          });
+          await plugins.Share.share({
+            title: 'Szakma Sztár gyenge pontok',
+            text: `Gyenge pontok tanuló lap (${items.length} kérdés).`,
+            url: written.uri,
+            dialogTitle: 'Gyenge pontok mentése vagy megosztása',
+          });
+          showNotice('Gyenge pontok tanuló lap előkészítve megosztásra.', 'ok');
+          return;
+        } catch (err) {
+          const msg = err && err.message ? String(err.message).toLowerCase() : '';
+          if (msg.includes('cancel')) return;
+          // Fall through to window.print() if plugin share fails.
+        }
+      }
+      populatePrintSheet();
+      window.print();
+    }
+
     function makeIconSvg(kind, size = 16) {
       const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
       svg.setAttribute('width', String(size));
@@ -949,6 +1525,7 @@
       syncFilterControls();
       showNextQuestion();
       renderTopicsView();
+      syncAndroidReminder({ requestPerm: false });
       if (announceChange) {
         const track = EXAM_TRACKS[activeTrack];
         announce(`Vizsgasor váltva: ${track.label} (${allQuestions.length} kérdés).`);
@@ -1268,6 +1845,12 @@
       practiceWeakBtn.textContent = stats.weakCount > 0
         ? `Gyenge pontok gyakorlása (${stats.weakCount})`
         : 'Nincs gyenge pont még';
+      if (printWeakBtn) {
+        printWeakBtn.disabled = stats.weakCount === 0;
+        printWeakBtn.textContent = stats.weakCount > 0
+          ? `Gyenge pontok nyomtatása (${stats.weakCount})`
+          : 'Gyenge pontok nyomtatása';
+      }
 
       progressTopicList.textContent = '';
       for (const item of stats.perTopic) {
@@ -1517,6 +2100,7 @@
       const updatedRec = scheduleReview(progress[activeQuestion.id], res.isCorrect, confidence, Date.now());
       progress[activeQuestion.id] = updatedRec;
       saveProgress();
+      triggerHaptic(res.isCorrect ? 'ok' : 'wrong');
 
       ensureCurrentDay();
       daily.answered += 1;
@@ -1527,6 +2111,7 @@
       }
       saveDailyState();
       renderTelemetry();
+      syncAndroidReminder({ requestPerm: false });
       if (hitGoalNow) {
         showNotice(`Elérted a mai tanulási célt (${goalSettings.dailyGoal} kérdés)!`, 'ok');
       }
@@ -1596,7 +2181,9 @@
         quizExplanationDetails.hidden = true;
       }
 
-      quizFeedbackSchedule.textContent = `Következő ismétlés: ${formatIntervalHu(updatedRec.intervalMin)}`;
+      const isCoarsePointer = Boolean(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+      const swipeHint = isCoarsePointer ? ' · Balra húzással tovább' : '';
+      quizFeedbackSchedule.textContent = `Következő ismétlés: ${formatIntervalHu(updatedRec.intervalMin)}${swipeHint}`;
       quizFeedbackSchedule.hidden = false;
 
       quizFeedback.className = res.isCorrect ? 'quiz-feedback is-correct' : 'quiz-feedback is-wrong';
@@ -1758,6 +2345,40 @@
         syncShortcutsUi();
       });
     }
+    syncHapticsUi();
+    if (hapticsToggle) {
+      hapticsToggle.addEventListener('change', () => {
+        hapticsEnabled = hapticsToggle.checked;
+        writeHapticsPref(hapticsEnabled);
+        syncHapticsUi();
+        if (hapticsEnabled) triggerHaptic('ok');
+      });
+    }
+    syncReminderUi();
+    if (reminderToggle) {
+      reminderToggle.addEventListener('change', () => {
+        reminderSettings.enabled = reminderToggle.checked;
+        writeReminderSettings();
+        syncReminderUi();
+        syncAndroidReminder({ requestPerm: reminderSettings.enabled });
+      });
+    }
+    if (reminderTimeInput) {
+      reminderTimeInput.addEventListener('change', () => {
+        const parsed = parseReminderTime(reminderTimeInput.value);
+        if (!parsed) {
+          reminderTimeInput.value = formatReminderTime(reminderSettings.hour, reminderSettings.minute);
+          return;
+        }
+        reminderSettings.hour = parsed.hour;
+        reminderSettings.minute = parsed.minute;
+        writeReminderSettings();
+        syncReminderUi();
+        if (reminderSettings.enabled) {
+          syncAndroidReminder({ requestPerm: true });
+        }
+      });
+    }
     if (dismissBreakBtn) {
       dismissBreakBtn.addEventListener('click', () => {
         studyStartMs = Date.now();
@@ -1837,6 +2458,179 @@
     btnDontKnow.addEventListener('click', () => submitAnswer('low', true));
     btnNextQuestion.addEventListener('click', () => showNextQuestion({ moveFocus: true }));
 
+    function applyImportedData(res) {
+      progress = res.progress;
+      saveProgress();
+      if (res.goal) {
+        goalSettings = res.goal;
+        saveGoalSettings();
+      }
+      if (res.track && res.track !== activeTrack) {
+        switchTrack(res.track, { announceChange: false });
+      } else {
+        showNextQuestion();
+        if (activeView === 'topics') renderTopicsView();
+        syncAndroidReminder({ requestPerm: false });
+      }
+      const extra = res.skippedCount > 0 ? ` (${res.skippedCount} ismeretlen bejegyzés kihagyva)` : '';
+      showNotice(`Betöltve: ${res.importedCount} kérdés haladása${extra}.`, 'ok');
+    }
+
+    async function populateSyncCodeOutput() {
+      if (!syncCodeOutput) return;
+      syncCodeOutput.value = 'Kód készítése...';
+      try {
+        syncCodeOutput.value = await encodeSyncCode({
+          track: activeTrack,
+          goal: goalSettings,
+          progress,
+        });
+      } catch {
+        syncCodeOutput.value = '';
+        showNotice('Nem sikerült elkészíteni az átviteli kódot.', 'error');
+      }
+    }
+
+    async function copySyncCode() {
+      const code = syncCodeOutput ? syncCodeOutput.value.trim() : '';
+      if (!code || code === 'Kód készítése...') return;
+      let copied = false;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        try {
+          await navigator.clipboard.writeText(code);
+          copied = true;
+        } catch {
+          copied = false;
+        }
+      }
+      if (!copied && syncCodeOutput) {
+        try {
+          syncCodeOutput.focus();
+          syncCodeOutput.select();
+          copied = typeof document.execCommand === 'function' && document.execCommand('copy');
+        } catch {
+          copied = false;
+        }
+      }
+      showNotice(
+        copied ? 'Átviteli kód kimásolva a vágólapra.' : 'Nem sikerült másolni. Jelöld ki a kódot és másold ki kézzel.',
+        copied ? 'ok' : 'error'
+      );
+    }
+
+    if (openSyncCodeBtn) {
+      openSyncCodeBtn.addEventListener('click', () => {
+        if (syncCodeInput) syncCodeInput.value = '';
+        if (shareSyncCodeBtn) {
+          const cap = root.Capacitor;
+          const canShare = isNativeAndroid() && Boolean(cap && cap.Plugins && cap.Plugins.Share);
+          shareSyncCodeBtn.hidden = !canShare;
+        }
+        populateSyncCodeOutput();
+      });
+    }
+
+    if (copySyncCodeBtn && syncCodeOutput) {
+      document.addEventListener('command', (e) => {
+        if (e.command === '--copy' && e.target === syncCodeOutput) {
+          copySyncCode();
+        }
+      }, true);
+      if (!('CommandEvent' in window)) {
+        copySyncCodeBtn.addEventListener('click', copySyncCode);
+      }
+    }
+
+    if (shareSyncCodeBtn) {
+      shareSyncCodeBtn.addEventListener('click', async () => {
+        const code = syncCodeOutput ? syncCodeOutput.value.trim() : '';
+        const cap = root.Capacitor;
+        const sharePlugin = cap && cap.Plugins ? cap.Plugins.Share : null;
+        if (!code || code === 'Kód készítése...' || !sharePlugin) return;
+        try {
+          await sharePlugin.share({
+            title: 'Szakma Sztár átviteli kód',
+            text: code,
+            dialogTitle: 'Átviteli kód megosztása',
+          });
+        } catch (err) {
+          const msg = err && err.message ? String(err.message).toLowerCase() : '';
+          if (!msg.includes('cancel')) {
+            showNotice('Nem sikerült megosztani az átviteli kódot.', 'error');
+          }
+        }
+      });
+    }
+
+    if (applySyncCodeBtn) {
+      applySyncCodeBtn.addEventListener('click', async () => {
+        const rawCode = syncCodeInput ? syncCodeInput.value : '';
+        const res = await decodeSyncCode(rawCode, validIds);
+        if (!res.ok) {
+          showNotice(`Sikertelen betöltés: ${res.error}`, 'error');
+          return;
+        }
+        applyImportedData(res);
+        if (syncCodeInput) syncCodeInput.value = '';
+        if (syncCodeDialog && syncCodeDialog.open) syncCodeDialog.close();
+      });
+    }
+
+    if (printWeakBtn) {
+      printWeakBtn.addEventListener('click', handlePrintWeak);
+    }
+    window.addEventListener('beforeprint', populatePrintSheet);
+    window.addEventListener('afterprint', () => {
+      if (printSheet) printSheet.textContent = '';
+    });
+
+    if (quizCard) {
+      let swipe = null;
+      const clearSwipe = () => {
+        swipe = null;
+        quizCard.classList.remove('is-swiping');
+        quizCard.style.removeProperty('transform');
+        quizCard.style.removeProperty('opacity');
+      };
+      quizCard.addEventListener('touchstart', (e) => {
+        if (!graded || activeView !== 'practice' || e.touches.length !== 1) return;
+        const target = e.target;
+        if (target && typeof target.closest === 'function' && target.closest('a, button, summary, input, textarea, select')) {
+          return;
+        }
+        const t = e.touches[0];
+        swipe = { x: t.clientX, y: t.clientY, t0: Date.now(), dx: 0, dy: 0 };
+      }, { passive: true });
+      quizCard.addEventListener('touchmove', (e) => {
+        if (!swipe || e.touches.length !== 1) return;
+        const t = e.touches[0];
+        const dx = t.clientX - swipe.x;
+        const dy = t.clientY - swipe.y;
+        if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx) * 1.15) {
+          clearSwipe();
+          return;
+        }
+        swipe.dx = dx;
+        swipe.dy = dy;
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (dx < -10 && !reduced) {
+          quizCard.classList.add('is-swiping');
+          quizCard.style.transform = `translateX(${Math.max(-140, dx)}px)`;
+          quizCard.style.opacity = String(Math.max(0.55, 1 + dx / 260));
+        }
+      }, { passive: true });
+      quizCard.addEventListener('touchend', () => {
+        if (!swipe) return;
+        const { dx, dy, t0 } = swipe;
+        const elapsed = Date.now() - t0;
+        clearSwipe();
+        if (graded && activeView === 'practice' && dx <= -68 && Math.abs(dy) < 55 && elapsed < 700) {
+          showNextQuestion({ moveFocus: true });
+        }
+      }, { passive: true });
+      quizCard.addEventListener('touchcancel', clearSwipe, { passive: true });
+    }
+
     for (const btn of exportButtons) {
       btn.addEventListener('click', exportProgressJson);
     }
@@ -1860,20 +2654,7 @@
           showNotice(`Sikertelen importálás: ${res.error}`, 'error');
           return;
         }
-        progress = res.progress;
-        saveProgress();
-        if (res.goal) {
-          goalSettings = res.goal;
-          saveGoalSettings();
-        }
-        if (res.track && res.track !== activeTrack) {
-          switchTrack(res.track, { announceChange: false });
-        } else {
-          showNextQuestion();
-          if (activeView === 'topics') renderTopicsView();
-        }
-        const extra = res.skippedCount > 0 ? ` (${res.skippedCount} ismeretlen bejegyzés kihagyva)` : '';
-        showNotice(`Betöltve: ${res.importedCount} kérdés haladása${extra}.`, 'ok');
+        applyImportedData(res);
       } catch {
         showNotice('Sikertelen importálás: a fájl nem olvasható.', 'error');
       }
@@ -1886,6 +2667,7 @@
       saveDailyState();
       if (resetDialog && resetDialog.open) resetDialog.close();
       resetAllFilters();
+      syncAndroidReminder({ requestPerm: false });
       showNotice('A tanulási haladás törölve lett ebből a böngészőből.', 'ok');
     });
 
@@ -1968,6 +2750,13 @@
           breakCueToggle.setAttribute('aria-checked', breakCueEnabled ? 'true' : 'false');
         }
         if (!breakCueEnabled && eyeBreakBanner) eyeBreakBanner.hidden = true;
+      } else if (e.key === HAPTICS_KEY) {
+        hapticsEnabled = readHapticsPref();
+        syncHapticsUi();
+      } else if (e.key === REMINDER_KEY) {
+        reminderSettings = readReminderSettings();
+        syncReminderUi();
+        syncAndroidReminder({ requestPerm: false });
       }
     });
 
@@ -2009,7 +2798,18 @@
     }
 
     if ('serviceWorker' in navigator && !isNativeAndroid() && /^https?:$/.test(window.location.protocol)) {
+      const hadSwController = Boolean(navigator.serviceWorker.controller);
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!hadSwController || swReloading) return;
+        swReloading = true;
+        window.location.reload();
+      });
       const registerSw = () => navigator.serviceWorker.register('./sw.js')
+        .then((reg) => {
+          if (reg && typeof reg.update === 'function') {
+            reg.update().catch(() => {});
+          }
+        })
         .catch((err) => console.warn('Service Worker regisztráció sikertelen:', err));
       if (document.readyState === 'complete') registerSw();
       else window.addEventListener('load', registerSw, { once: true });
@@ -2029,6 +2829,9 @@
     syncTrackUi();
     showNextQuestion();
     renderTopicsView();
+    if (reminderSettings.enabled) {
+      syncAndroidReminder({ requestPerm: false });
+    }
     if (VALID_VIEWS.has(initialHash)) {
       switchView(initialHash, { push: false, focusHeading: false });
     } else {

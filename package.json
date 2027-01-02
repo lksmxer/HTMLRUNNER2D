@@ -1,6 +1,6 @@
 {
   "name": "szakmasztar-gyakorlo",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "private": true,
   "license": "SEE LICENSE IN LICENSE",
   "description": "Offline adaptive exam-prep app for Hungarian Szakma Sztar Infokommunikacios halozatepito and Informatikai rendszeruzemelteto written exams.",
@@ -18,6 +18,8 @@
     "@capacitor/app": "^9.0.3",
     "@capacitor/core": "^9.2.1",
     "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/haptics": "^9.0.0",
+    "@capacitor/local-notifications": "^9.0.1",
     "@capacitor/share": "^9.0.3"
   },
   "devDependencies": {

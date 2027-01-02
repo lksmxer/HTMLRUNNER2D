@@ -308,6 +308,7 @@
 
       <div class="progress-actions">
         <button type="button" id="practiceWeakBtn" class="btn-primary">Gyenge pontok gyakorlása</button>
+        <button type="button" id="printWeakBtn" class="btn-secondary">Gyenge pontok nyomtatása</button>
         <button type="button" class="btn-secondary" data-export-progress>Exportálás (JSON)</button>
       </div>
 
@@ -448,6 +449,26 @@
               </label>
               <input type="checkbox" id="shortcutsToggle" role="switch" aria-checked="true" class="m3-switch" checked>
             </div>
+            <div class="setting-toggle-row">
+              <label for="hapticsToggle" class="setting-toggle-copy">
+                <span class="type-body">Rezgő visszajelzés (mobil)</span>
+                <span class="type-body-sm">Finom rezgés a válasz ellenőrzésekor támogatott telefonokon.</span>
+              </label>
+              <input type="checkbox" id="hapticsToggle" role="switch" aria-checked="true" class="m3-switch" checked>
+            </div>
+            <div id="reminderSettingBlock" hidden>
+              <div class="setting-toggle-row">
+                <label for="reminderToggle" class="setting-toggle-copy">
+                  <span class="type-body">Napi tanulási emlékeztető</span>
+                  <span class="type-body-sm">Helyi értesítés az Android APK-ban, internetkapcsolat nélkül.</span>
+                </label>
+                <input type="checkbox" id="reminderToggle" role="switch" aria-checked="false" class="m3-switch">
+              </div>
+              <div id="reminderTimeRow" class="setting-sub-row" hidden>
+                <label for="reminderTimeInput" class="goal-label">Emlékeztető időpontja</label>
+                <input type="time" id="reminderTimeInput" class="date-input" value="18:00">
+              </div>
+            </div>
           </div>
         </section>
 
@@ -455,10 +476,11 @@
           <div class="settings-card-head">
             <p class="type-mono">Adatok</p>
             <h3 id="dataHeading" class="type-title">Biztonsági mentés és visszaállítás</h3>
-            <p class="type-body-sm">Minden eredmény kizárólag ebben a böngészőben tárolódik. JSON fájllal átviheted másik eszközre.</p>
+            <p class="type-body-sm">Minden eredmény kizárólag ebben a böngészőben tárolódik. JSON fájllal vagy átviteli kóddal átviheted másik eszközre.</p>
           </div>
 
           <div class="settings-actions">
+            <button type="button" id="openSyncCodeBtn" class="btn-tonal" command="show-modal" commandfor="syncCodeDialog">Átviteli kód</button>
             <button type="button" id="exportProgressBtn" class="btn-secondary" data-export-progress>Exportálás (JSON)</button>
             <button type="button" id="importProgressBtn" class="btn-secondary">Importálás (JSON)</button>
             <button type="button" class="btn-danger" command="show-modal" commandfor="resetDialog">Haladás törlése</button>
@@ -493,6 +515,8 @@
       <a href="https://github.com/lksmxer/szakmasztar-gyakorlo" target="_blank" rel="noopener noreferrer">GitHub</a>
     </div>
   </footer>
+
+  <section id="printSheet" class="print-sheet" aria-hidden="true"></section>
 
   <!-- Sticky BottomActionBar (Practice view only, matches KineticLog) -->
   <div id="practiceActionBar" class="bottom-action-bar kinetic-solid-bar shadow-up-bar">
@@ -617,6 +641,35 @@
         <button type="submit" class="btn-secondary" autofocus>Mégse</button>
       </form>
       <button type="button" id="confirmResetBtn" class="btn-danger">Törlés véglegesítése</button>
+    </div>
+  </dialog>
+
+  <dialog id="syncCodeDialog" closedby="any" aria-labelledby="syncCodeDialogTitle" aria-describedby="syncCodeDialogDesc">
+    <div class="dialog-head">
+      <h2 id="syncCodeDialogTitle" class="type-title dialog-title" tabindex="-1" autofocus>Átviteli kód (szerver nélkül)</h2>
+    </div>
+    <div class="dialog-body">
+      <p id="syncCodeDialogDesc">Másold ki a tömörített kódot a jelenlegi eszközről, és illeszd be a másik eszközön (telefon APK vagy böngésző).</p>
+      <div class="sync-section">
+        <label for="syncCodeOutput" class="sync-label">Saját átviteli kód</label>
+        <textarea id="syncCodeOutput" class="sync-code-area" rows="3" readonly spellcheck="false"></textarea>
+        <div class="sync-actions-row">
+          <button type="button" id="copySyncCodeBtn" class="btn-primary" command="--copy" commandfor="syncCodeOutput">Kód másolása</button>
+          <button type="button" id="shareSyncCodeBtn" class="btn-secondary" hidden>Megosztás</button>
+        </div>
+      </div>
+      <div class="sync-section">
+        <label for="syncCodeInput" class="sync-label">Kód beillesztése másik eszközről</label>
+        <textarea id="syncCodeInput" class="sync-code-area" rows="3" placeholder="SZ1...." spellcheck="false" autocomplete="off"></textarea>
+        <div class="sync-actions-row">
+          <button type="button" id="applySyncCodeBtn" class="btn-tonal">Haladás betöltése kódból</button>
+        </div>
+      </div>
+    </div>
+    <div class="dialog-foot">
+      <form method="dialog">
+        <button type="submit" class="btn-secondary">Bezárás</button>
+      </form>
     </div>
   </dialog>
 </body>

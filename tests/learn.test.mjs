@@ -493,8 +493,8 @@ test('repo satisfies offline PWA, Capacitor APK, audit cleanup, attribution, and
   assert.ok(/<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 64 64">.*SZ<\/text><\/svg>/.test(themeContent), 'theme.js favicon builder must output a full SVG data URI');
 
   const swContent = fs.readFileSync(path.join(repoRoot, 'sw.js'), 'utf8');
-  assert.ok(swContent.includes("CACHE_NAME = 'szakmasztar-v3'"), 'sw.js cache version should be szakmasztar-v3');
-  assert.ok(swContent.includes("RUNTIME_CACHE = 'szakmasztar-runtime-v3'"), 'sw.js runtime cache should be szakmasztar-runtime-v3');
+  assert.ok(swContent.includes("CACHE_NAME = 'szakmasztar-v4'"), 'sw.js cache version should be szakmasztar-v4');
+  assert.ok(swContent.includes("RUNTIME_CACHE = 'szakmasztar-runtime-v4'"), 'sw.js runtime cache should be szakmasztar-runtime-v4');
   assert.ok(swContent.includes('Promise.allSettled'), 'sw.js install should use Promise.allSettled');
   assert.ok(swContent.includes("'./boot.js'"), 'sw.js must precache boot.js');
   assert.ok(swContent.includes("'./questions-rendszer.js'"), 'sw.js must precache questions-rendszer.js');
@@ -550,12 +550,29 @@ test('repo satisfies offline PWA, Capacitor APK, audit cleanup, attribution, and
   const learnContent = fs.readFileSync(path.join(repoRoot, 'learn.js'), 'utf8');
   assert.ok(learnContent.includes('e.ctrlKey || e.metaKey || e.altKey'), 'keyboard modifier guard missing');
   assert.ok(learnContent.includes('isWeakRecord'), 'shared isWeakRecord helper missing');
+  assert.ok(learnContent.includes('controllerchange'), 'SW controllerchange auto-reload handler missing');
+
+  const manifestXml = fs.readFileSync(path.join(repoRoot, 'android/app/src/main/AndroidManifest.xml'), 'utf8');
+  assert.ok(manifestXml.includes('android.permission.INTERNET') && manifestXml.includes('tools:node="remove"'), 'AndroidManifest must strip INTERNET permission');
+
+  assert.ok(packageJson.dependencies && packageJson.dependencies['@capacitor/haptics'], 'package.json missing @capacitor/haptics');
+  assert.ok(packageJson.dependencies && packageJson.dependencies['@capacitor/local-notifications'], 'package.json missing @capacitor/local-notifications');
+
+  for (const id of ['syncCodeDialog', 'openSyncCodeBtn', 'copySyncCodeBtn', 'applySyncCodeBtn', 'hapticsToggle', 'printWeakBtn', 'printSheet', 'reminderToggle', 'reminderTimeInput']) {
+    assert.ok(indexContent.includes(`id="${id}"`), `index.html missing #${id}`);
+  }
 
   const cssContent = fs.readFileSync(path.join(repoRoot, 'styles.css'), 'utf8');
   assert.ok(cssContent.includes('.visually-hidden {'), '.visually-hidden must not lift clip on :focus-within/:active');
   assert.ok(!cssContent.includes(':not(:focus-within, :active)'), 'legacy visually-hidden exception must be removed');
   assert.ok(/\.status-toast\s*\{[\s\S]*?border-radius:\s*20px;/.test(cssContent), '.status-toast must use 20px border-radius');
   assert.ok(cssContent.includes('.track-switcher {'), '.track-switcher CSS missing');
+  assert.ok(/\.option-card\s*\{[\s\S]*?position:\s*relative;/.test(cssContent), '.option-card must set position: relative');
+  assert.ok(cssContent.includes('.option-card > input[type="radio"]'), 'defensive .option-card radio input CSS missing');
+  assert.ok(cssContent.includes('overflow-wrap: break-word'), '.option-content must use overflow-wrap: break-word');
+  assert.ok(cssContent.includes('touch-action: pan-y'), '.quiz-card must set touch-action: pan-y');
+  assert.ok(cssContent.includes('@media print'), '@media print stylesheet missing');
+  assert.ok(cssContent.includes('.print-sheet'), '.print-sheet CSS missing');
   for (const accent of ['purple', 'blue', 'sage', 'terracotta']) {
     assert.ok(cssContent.includes(`[data-accent="${accent}"].dark`), `missing ${accent} dark palette`);
     assert.ok(cssContent.includes(`[data-accent="${accent}"].light`), `missing ${accent} light palette`);
@@ -577,4 +594,107 @@ test('repo satisfies offline PWA, Capacitor APK, audit cleanup, attribution, and
   ]) {
     assert.ok(!cssContent.includes(dead), `unused CSS token/selector still present: ${dead}`);
   }
+});
+
+test('encodeSyncCode and decodeSyncCode roundtrip SZ1./SZ0., strip __proto__, and reject bad inputs', async () => {
+  const validIds = new Set(['ru-2026-1', 'osz-2025-1']);
+  const progress = Object.create(null);
+  progress['ru-2026-1'] = {
+    reps: 2,
+    intervalMin: 2880,
+    ease: 2.6,
+    dueAt: 1700000040000,
+    lastConf: 'high',
+    lastCorrect: true,
+    lapses: 0,
+    seen: 2,
+  };
+  progress['__proto__'] = {
+    reps: 9,
+    intervalMin: 60,
+    ease: 2.5,
+    dueAt: 1700000040000,
+    lastConf: 'low',
+    lastCorrect: false,
+    lapses: 1,
+    seen: 1,
+  };
+  const state = {
+    track: 'rendszeruzemelteto',
+    goal: { dailyGoal: 35, examDate: '2027-04-20' },
+    progress,
+  };
+
+  const gzipCode = await LearnCore.encodeSyncCode(state);
+  assert.ok(gzipCode.startsWith('SZ1.'), 'default sync code must use SZ1. gzip prefix');
+  const spacedGzip = `${gzipCode.slice(0, 12)}\n  ${gzipCode.slice(12)}`;
+  const decodedGzip = await LearnCore.decodeSyncCode(spacedGzip, validIds);
+  assert.equal(decodedGzip.ok, true);
+  assert.equal(decodedGzip.track, 'rendszeruzemelteto');
+  assert.deepEqual(decodedGzip.goal, { dailyGoal: 35, examDate: '2027-04-20' });
+  assert.equal(decodedGzip.importedCount, 1);
+  assert.equal(decodedGzip.progress['ru-2026-1'].reps, 2);
+  assert.equal(decodedGzip.progress['ru-2026-1'].ease, 2.6);
+  assert.equal(decodedGzip.progress['ru-2026-1'].lastCorrect, true);
+  assert.equal(decodedGzip.progress['ru-2026-1'].lastConf, 'high');
+  assert.equal(({}).reps, undefined);
+
+  const rawCode = await LearnCore.encodeSyncCode(state, { useCompression: false });
+  assert.ok(rawCode.startsWith('SZ0.'), 'uncompressed fallback must use SZ0. prefix');
+  const decodedRaw = await LearnCore.decodeSyncCode(rawCode, validIds);
+  assert.equal(decodedRaw.ok, true);
+  assert.equal(decodedRaw.track, 'rendszeruzemelteto');
+  assert.deepEqual(decodedRaw.goal, { dailyGoal: 35, examDate: '2027-04-20' });
+  assert.equal(decodedRaw.importedCount, 1);
+
+  assert.equal((await LearnCore.decodeSyncCode('', validIds)).ok, false);
+  assert.equal((await LearnCore.decodeSyncCode('XX1.abc', validIds)).ok, false);
+  assert.equal((await LearnCore.decodeSyncCode('SZ1.not-valid-gzip!!!', validIds)).ok, false);
+  assert.equal((await LearnCore.decodeSyncCode('SZ1.' + 'A'.repeat(LearnCore.MAX_SYNC_CODE_CHARS), validIds)).ok, false);
+});
+
+test('buildWeakStudySheetItems returns only weak items sorted by Hungarian topic and descending year', () => {
+  const qs = [
+    { id: 'q-ok', topic: 'Hálózatok', years: [2026], source: 'exam', prompt: 'Ok?', options: ['A', 'B'], correct: [0], explanation: 'M1' },
+    { id: 'q-z', topic: 'Zaj', years: [2023], source: 'exam', prompt: 'Z?', options: ['X', 'Y'], correct: [1], explanation: 'MZ' },
+    { id: 'q-a-old', topic: 'Áramkörök', years: [2020], source: 'exam', prompt: 'Old?', options: ['1', '2'], correct: [0], explanation: 'M2' },
+    { id: 'q-a-new', topic: 'Áramkörök', years: [2025, 2026], source: 'exam', prompt: 'New?', options: ['1', '2', '3'], correct: [0, 2], explanation: 'M3' },
+  ];
+  const progress = {
+    'q-ok': { reps: 3, intervalMin: 1440, ease: 2.6, dueAt: 9999999999999, lastConf: 'high', lastCorrect: true, lapses: 0, seen: 3 },
+    'q-z': { reps: 0, intervalMin: 2, ease: 2.3, dueAt: 1000, lastConf: 'high', lastCorrect: false, lapses: 1, seen: 1 },
+    'q-a-old': { reps: 1, intervalMin: 60, ease: 2.5, dueAt: 1000, lastConf: 'low', lastCorrect: true, lapses: 0, seen: 1 },
+    'q-a-new': { reps: 0, intervalMin: 5, ease: 2.4, dueAt: 1000, lastConf: 'low', lastCorrect: false, lapses: 1, seen: 1 },
+  };
+  const items = LearnCore.buildWeakStudySheetItems(qs, progress);
+  assert.deepEqual(items.map((i) => i.id), ['q-a-new', 'q-a-old', 'q-z']);
+  assert.deepEqual(items[0].correctAnswers, ['1', '3']);
+  assert.equal(items[0].explanation, 'M3');
+  assert.ok(items[0].sourceLabel.includes('2026'));
+});
+
+test('reminder helpers normalize settings, format/parse times, build content, and compute next trigger date', () => {
+  assert.deepEqual(LearnCore.normalizeReminderSettings(null), { enabled: false, hour: 18, minute: 0 });
+  assert.deepEqual(LearnCore.normalizeReminderSettings({ enabled: true, hour: 99, minute: -1 }), { enabled: true, hour: 18, minute: 0 });
+  assert.deepEqual(LearnCore.normalizeReminderSettings({ enabled: true, hour: 7, minute: 5 }), { enabled: true, hour: 7, minute: 5 });
+
+  assert.equal(LearnCore.formatReminderTime(7, 5), '07:05');
+  assert.deepEqual(LearnCore.parseReminderTime('07:05'), { hour: 7, minute: 5 });
+  assert.equal(LearnCore.parseReminderTime('24:00'), null);
+  assert.equal(LearnCore.parseReminderTime('7:5'), null);
+
+  assert.ok(LearnCore.buildReminderContent(12, 20, 0).body.includes('12 esedékes'));
+  assert.ok(LearnCore.buildReminderContent(0, 20, 8).body.includes('12 kérdés'));
+  assert.ok(LearnCore.buildReminderContent(0, 20, 20).body.includes('ismétlő'));
+
+  const now = new Date(2027, 0, 2, 10, 0, 0, 0);
+  const laterToday = LearnCore.computeNextReminderDate(18, 30, now);
+  assert.equal(laterToday.getDate(), 2);
+  assert.equal(laterToday.getHours(), 18);
+  assert.equal(laterToday.getMinutes(), 30);
+
+  const tomorrow = LearnCore.computeNextReminderDate(9, 15, now);
+  assert.equal(tomorrow.getDate(), 3);
+  assert.equal(tomorrow.getHours(), 9);
+  assert.equal(tomorrow.getMinutes(), 15);
 });
